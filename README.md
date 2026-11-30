@@ -16,11 +16,11 @@ Selanjutnya, buka `http://localhost/phpmyadmin`, buat atau pilih database `posya
 
 Setelah import selesai, buka sekali `http://localhost/Posyandu_Desa_Tropodo/database/install_users.php`. Script tersebut membuat akun default menggunakan `password_hash()`. Demi keamanan, hapus atau pindahkan file `database/install_users.php` setelah akun berhasil dibuat.
 
-## Publikasi halaman informasi di GitHub Pages
+## Hosting aplikasi PHP
 
-Workflow `.github/workflows/pages.yml` memublikasikan halaman informasi statis yang sama dengan tampilan utama saat ada push ke branch `main` atau `master`. File `index.html` di root juga mengarahkan pengunjung ke halaman tersebut jika Pages masih memakai sumber branch. Di repositori GitHub, pilih **Settings → Pages → GitHub Actions** agar hanya workflow tersebut yang menerbitkan situs. Workflow juga dapat dijalankan manual dari tab **Actions**.
+Untuk hosting aplikasi, unggah isi proyek ke document root hosting yang mendukung PHP dan MySQL/MariaDB. `index.php` di root menjadi halaman utama; pastikan hosting mengatur `index.php` sebagai default directory index (umumnya sudah aktif), lalu sesuaikan konfigurasi database di `config/koneksi.php`.
 
-GitHub Pages hanya melayani file statis, jadi login, database, dan pengelolaan data PHP tidak akan berfungsi di sana. Untuk memakai fitur tersebut, jalankan aplikasi dengan PHP/MySQL seperti langkah XAMPP di atas.
+Workflow `.github/workflows/pages.yml` secara terpisah memublikasikan halaman informasi statis ke GitHub Pages saat ada push ke branch `main` atau `master`. Workflow membuat halaman redirect statisnya sendiri; halaman tersebut hanya untuk informasi dan tidak menjalankan login, database, atau fitur PHP. Pilih **Settings → Pages → GitHub Actions** untuk publikasi Pages, atau jalankan workflow manual dari tab **Actions**.
 
 ## Akun default
 

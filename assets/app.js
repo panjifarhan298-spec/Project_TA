@@ -1,4 +1,4 @@
-﻿// Versi statis untuk GitHub Pages.
+// Versi statis untuk GitHub Pages.
 // Data contoh disimpan di browser (localStorage), belum terhubung ke MySQL/Supabase.
 // Jangan gunakan data pribadi balita atau autentikasi ini untuk produksi.
 

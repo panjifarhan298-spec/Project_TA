@@ -26,7 +26,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p site/Posyandu_Desa_Tropodo/assets/js site/assets/css site/assets/img
-          cp index.html site/index.html
+          printf '%s\n' '<!DOCTYPE html>' '<html lang="id">' '<head>' '  <meta charset="UTF-8">' '  <meta name="viewport" content="width=device-width, initial-scale=1.0">' '  <meta http-equiv="refresh" content="0; url=./Posyandu_Desa_Tropodo/">' '  <title>Posyandu Desa Tropodo</title>' '</head>' '<body>' '  <p>Membuka <a href="./Posyandu_Desa_Tropodo/">Sistem Informasi Posyandu Desa Tropodo</a>...</p>' '</body>' '</html>' > site/index.html
           cp Posyandu_Desa_Tropodo/index.html site/Posyandu_Desa_Tropodo/index.html
           cp assets/css/style.css site/assets/css/style.css
           cp assets/img/logo-sidoarjo.png site/assets/img/logo-sidoarjo.png
