@@ -1,7 +1,7 @@
 <?php
 /**
  * Kumpulan fungsi bantu (helper functions)
- * Posyandu Desa Kemuning Tropodo
+ * Posyandu Tropodo
  */
 
 /**
@@ -148,4 +148,29 @@ function uploadFoto($fileInputName, $folderTujuan) {
  */
 function bersih($string) {
     return htmlspecialchars(trim($string ?? ''), ENT_QUOTES, 'UTF-8');
+}
+
+/**
+ * Format tanggal ke format bahasa Indonesia yang rapi (contoh: Senin, 01 Desember 2026)
+ */
+function formatTanggalIndo($tanggalStr, $denganHari = true) {
+    if (!$tanggalStr || $tanggalStr === '0000-00-00') return '-';
+    $timestamp = strtotime($tanggalStr);
+    if (!$timestamp) return $tanggalStr;
+    
+    $namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    $namaBulan = [
+        1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April', 5 => 'Mei', 6 => 'Juni',
+        7 => 'Juli', 8 => 'Agustus', 9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember'
+    ];
+    
+    $hari = $namaHari[(int)date('w', $timestamp)];
+    $tgl = date('j', $timestamp);
+    $bln = $namaBulan[(int)date('n', $timestamp)];
+    $thn = date('Y', $timestamp);
+    
+    if ($denganHari) {
+        return "$hari, $tgl $bln $thn";
+    }
+    return "$tgl $bln $thn";
 }

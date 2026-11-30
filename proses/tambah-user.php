@@ -27,8 +27,9 @@ if (!preg_match('/^[A-Za-z0-9._-]{3,50}$/', $username)) {
     exit;
 }
 
-if (!in_array($role, ['admin', 'bidan', 'petugas'], true)) {
-    $role = 'petugas';
+if (!in_array($role, ['bidan', 'petugas'], true)) {
+    header('Location: ' . $redirectError . 'role');
+    exit;
 }
 
 if (strlen($password) < 6 || $password !== $konfirmasi) {

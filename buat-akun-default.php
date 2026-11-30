@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * buat-akun-default.php
  * -----------------------------------------------------------
@@ -37,11 +37,11 @@ $username = 'admin'; $nama = 'Administrator'; $role = 'admin';
 mysqli_stmt_bind_param($stmt, "ssss", $username, $hashAdmin, $nama, $role);
 mysqli_stmt_execute($stmt);
 
-$username = 'bidan'; $nama = 'Bidan Desa Kemuning Tropodo'; $role = 'bidan';
+$username = 'bidan'; $nama = 'Bidan Tropodo'; $role = 'bidan';
 mysqli_stmt_bind_param($stmt, "ssss", $username, $hashBidan, $nama, $role);
 mysqli_stmt_execute($stmt);
 
-$username = 'petugas'; $nama = 'Petugas Posyandu Desa Kemuning Tropodo'; $role = 'petugas';
+$username = 'petugas'; $nama = 'Petugas Posyandu Tropodo'; $role = 'petugas';
 mysqli_stmt_bind_param($stmt, "ssss", $username, $hashPetugas, $nama, $role);
 mysqli_stmt_execute($stmt);
 

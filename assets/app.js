@@ -1,4 +1,4 @@
-// Versi statis untuk GitHub Pages.
+﻿// Versi statis untuk GitHub Pages.
 // Data contoh disimpan di browser (localStorage), belum terhubung ke MySQL/Supabase.
 // Jangan gunakan data pribadi balita atau autentikasi ini untuk produksi.
 
@@ -21,10 +21,10 @@ function loggedIn(){ return localStorage.getItem("pt_demo_user") !== null; }
 function esc(value){ return String(value ?? "-").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
 function welcome(){
-  return `<main class="splash"><div class="splash-logo"><div class="house-logo">⌂</div><b>PenTing Balita Desa Tropodo</b></div><a class="next-arrow" href="#intro" aria-label="Lanjut">→</a></main>`;
+  return `<main class="splash"><div class="splash-logo"><div class="house-logo">⌂</div><b>Posyandu Tropodo</b></div><a class="next-arrow" href="#intro" aria-label="Lanjut">→</a></main>`;
 }
 function intro(){
-  return `<main class="intro screen"><div class="intro-art">✚</div><div class="intro-copy"><h1>Posyandu Desa Tropodo</h1><p>Memantau data dan perkembangan balita secara digital.</p><a class="btn primary" href="#login">Mulai</a></div></main>`;
+  return `<main class="intro screen"><div class="intro-art">✚</div><div class="intro-copy"><h1>Posyandu Tropodo</h1><p>Memantau data dan perkembangan balita secara digital.</p><a class="btn primary" href="#login">Mulai</a></div></main>`;
 }
 function authPage(page){
   const signup = page === "signup";
@@ -35,7 +35,7 @@ function balitaPage(){
     const cls = b.status === "Berisiko" ? "berisiko" : b.status === "Stunting" ? "stunting" : "";
     return `<tr><td>${i+1}</td><td>${esc(b.nama)}</td><td>${esc(b.umur)}</td><td>${esc(b.jk)}</td><td>${esc(b.berat)} kg</td><td>${esc(b.tinggi)} cm</td><td><span class="status ${cls}">${esc(b.status)}</span></td></tr>`;
   }).join("");
-  return `<div class="app-shell"><header class="topbar"><div class="brand"><span class="brand-dot"></span><strong>PenTing Balita Desa Tropodo</strong></div><button class="btn primary" id="logoutBtn">Log Out</button></header><nav class="side-menu"><a class="active" href="#balita">Data Balita</a><a href="#balita">Dashboard</a></nav><main class="content"><section class="data-page"><div class="data-heading"><div><h1>Data Balita</h1><p>Daftar data balita Posyandu Desa Tropodo.</p></div><div class="total-card">Total Balita: ${getBalita().length}</div></div><div class="data-card"><div class="table-wrapper"><table class="table-balita"><thead><tr><th>No.</th><th>Nama Balita</th><th>Umur</th><th>Jenis Kelamin</th><th>Berat Badan</th><th>Tinggi Badan</th><th>Status</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="empty-data">Belum ada data balita.</td></tr>'}</tbody></table></div></div></section></main><footer>Posyandu | Desa Tropodo</footer></div>`;
+  return `<div class="app-shell"><header class="topbar"><div class="brand"><span class="brand-dot"></span><strong>Posyandu Tropodo</strong></div><button class="btn primary" id="logoutBtn">Log Out</button></header><nav class="side-menu"><a class="active" href="#balita">Data Balita</a><a href="#balita">Dashboard</a></nav><main class="content"><section class="data-page"><div class="data-heading"><div><h1>Data Balita</h1><p>Daftar data balita Posyandu Tropodo.</p></div><div class="total-card">Total Balita: ${getBalita().length}</div></div><div class="data-card"><div class="table-wrapper"><table class="table-balita"><thead><tr><th>No.</th><th>Nama Balita</th><th>Umur</th><th>Jenis Kelamin</th><th>Berat Badan</th><th>Tinggi Badan</th><th>Status</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="empty-data">Belum ada data balita.</td></tr>'}</tbody></table></div></div></section></main><footer>Posyandu | Desa Tropodo</footer></div>`;
 }
 function render(){
   let page = location.hash.replace("#","") || "welcome";

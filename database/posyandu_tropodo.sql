@@ -1,6 +1,6 @@
--- =========================================================
+﻿-- =========================================================
 -- Database: posyandu_tropodo
--- Sistem Informasi PenTing Balita Desa Kemuning Tropodo
+-- Sistem Informasi PenTing Balita Tropodo
 -- =========================================================
 
 CREATE DATABASE IF NOT EXISTS posyandu_tropodo

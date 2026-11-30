@@ -1,12 +1,12 @@
-# PENTING BALITA — Desa Tropodo
+﻿# PENTING BALITA — Desa Tropodo
 
 Website ini adalah Sistem Informasi Posyandu berbasis **PHP Native, MySQL/MariaDB, Bootstrap 5, Tailwind CSS, Chart.js, Font Awesome, dan JavaScript**. Source code disusun agar dapat langsung diletakkan di `C:\xampp\htdocs\Posyandu_Desa_Tropodo` dan dibuka melalui `http://localhost/Posyandu_Desa_Tropodo/`.
 
 ## Fitur utama
 
-Sistem menyediakan tepat **8 Posyandu Desa Tropodo**, data Balita, Ibu Hamil, dan Lansia terpisah berdasarkan Posyandu, dashboard Admin dan Bidan, pencarian serta filter data, detail dan edit data, upload foto, serta riwayat pengukuran Balita dan riwayat pemeriksaan Ibu Hamil/Lansia yang tersimpan per kunjungan.
+Sistem menyediakan tepat **8 Posyandu Tropodo**, data Balita, Ibu Hamil, dan Lansia terpisah berdasarkan Posyandu, dashboard Admin dan Bidan, pencarian serta filter data, detail dan edit data, upload foto, impor data CSV untuk ketiga kategori, serta riwayat pengukuran Balita dan riwayat pemeriksaan Ibu Hamil/Lansia yang tersimpan per kunjungan. Template CSV dan panduan kolom tersedia melalui tombol **Import CSV** pada masing-masing halaman data. Impor hanya memproses file dengan baris valid, maksimal 1.000 baris dan 5 MB.
 
-Hanya terdapat dua role: **Admin** dan **Bidan**. Admin dapat mengelola seluruh data serta akun Bidan. Bidan dapat mengelola data operasional balita dan pengukuran, tetapi tidak dapat mengakses manajemen user, menghapus balita, membuat Admin, atau mengubah struktur Posyandu.
+Terdapat tiga role: **Admin**, **Bidan**, dan **Petugas**. Admin dapat mengelola seluruh data serta akun pengguna. Bidan dapat mengelola data operasional dan layanan. Petugas hanya dapat mengakses data Balita, Ibu Hamil, dan Lansia beserta detail, tambah/edit, impor/ekspor, serta pemeriksaan terkait; modul lain dan penghapusan data tidak tersedia untuk Petugas.
 
 ## Instalasi melalui XAMPP
 

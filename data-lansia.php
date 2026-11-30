@@ -1,8 +1,10 @@
-<?php
+﻿<?php
 require_once 'includes/auth.php';
 require_once 'config/koneksi.php';
 require_once 'includes/functions.php';
 cekRoleAdminAtauBidan();
+if (empty($_SESSION['csrf_token'])) $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+$csrfToken = $_SESSION['csrf_token'];
 
 $posyanduFilter = (int)($_GET['posyandu_id'] ?? 0);
 $cari = trim($_GET['cari'] ?? '');
@@ -42,6 +44,9 @@ if ($tabelAda) {
 }
 
 $sukses = $_GET['sukses'] ?? '';
+$importResult = $_SESSION['import_result'] ?? null;
+if (($importResult['kategori'] ?? '') === 'lansia') unset($_SESSION['import_result']);
+else $importResult = null;
 $pageTitle = 'Data Lansia';
 require_once 'includes/header.php';
 require_once 'includes/navbar.php';
@@ -50,11 +55,55 @@ require_once 'includes/navbar.php';
   <div class="page-heading mb-4 d-flex flex-wrap justify-content-between align-items-end gap-2">
     <div>
       <h4 class="fw-bold mb-0" style="color: #123B70;"><i class="fa-solid fa-person-cane me-2" style="color: #60A5FA;"></i>Data Lansia</h4>
-      <p class="text-muted small mb-0">Pengelolaan data kesehatan dan penyakit kronis lansia Posyandu Desa Kemuning Tropodo</p>
+      <p class="text-muted small mb-0">Pengelolaan data kesehatan dan penyakit kronis lansia Posyandu Tropodo</p>
     </div>
     <div class="d-flex gap-2 flex-wrap">
       <a href="export-data.php?kategori=lansia&cari=<?= urlencode($cari) ?>&posyandu_id=<?= $posyanduFilter ?>" class="btn btn-outline-success btn-sm"><i class="fa-solid fa-file-excel me-1"></i> Rekap Excel</a>
+      <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#importLansiaModal"><i class="fa-solid fa-file-import me-1"></i> Import CSV</button>
       <a href="tambah-lansia.php" class="btn btn-primary-blue btn-3d"><i class="fa-solid fa-plus me-1"></i> Tambah Lansia</a>
+    </div>
+  </div>
+
+  <?php if ($importResult): ?>
+    <?php if (!empty($importResult['success'])): ?>
+      <div class="alert alert-success"><i class="fa-solid fa-circle-check me-2"></i><?= bersih($importResult['success']) ?></div>
+    <?php else: ?>
+      <div class="alert alert-danger">
+        <i class="fa-solid fa-triangle-exclamation me-2"></i><?= bersih($importResult['error'] ?? 'Impor gagal.') ?>
+        <?php if (!empty($importResult['errors'])): ?>
+          <ul class="mb-0 mt-2"><?php foreach ($importResult['errors'] as $error): ?><li><?= bersih($error) ?></li><?php endforeach; ?></ul>
+          <?php if (($importResult['error_count'] ?? 0) > count($importResult['errors'])): ?><small>Menampilkan <?= count($importResult['errors']) ?> dari <?= (int)$importResult['error_count'] ?> kesalahan.</small><?php endif; ?>
+        <?php endif; ?>
+      </div>
+    <?php endif; ?>
+  <?php endif; ?>
+
+  <div class="modal fade" id="importLansiaModal" tabindex="-1" aria-labelledby="importLansiaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <form action="proses/import-data.php" method="POST" enctype="multipart/form-data">
+          <div class="modal-header">
+            <h5 class="modal-title" id="importLansiaModalLabel">Import Data Lansia</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" name="kategori" value="lansia">
+            <input type="hidden" name="csrf_token" value="<?= bersih($csrfToken) ?>">
+            <label for="csvLansia" class="form-label">File CSV</label>
+            <input type="file" id="csvLansia" name="file_csv" class="form-control" accept=".csv,text/csv" required>
+            <div class="form-text">Maksimal 5 MB. Semua baris harus valid agar data diimpor.</div>
+            <p class="mt-3 mb-2"><a href="template-import.php?kategori=lansia"><i class="fa-solid fa-download me-1"></i>Unduh template CSV</a></p>
+            <div class="small text-muted">Gunakan posyandu_id berikut:
+              <?php foreach ($daftarPosyandu as $p): ?><span class="badge bg-light text-dark border"><?= (int)$p['id'] ?>: <?= bersih($p['nama']) ?></span> <?php endforeach; ?>
+            </div>
+            <div class="small text-muted mt-2">Tanggal gunakan YYYY-MM-DD atau DD/MM/YYYY; jenis kelamin L/P. NIK yang sudah terdaftar tidak dapat diimpor.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-file-import me-1"></i> Import Data</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 

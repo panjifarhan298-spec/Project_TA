@@ -1,6 +1,7 @@
-    <footer class="app-footer text-center py-4 mt-4">
+﻿    <footer class="app-footer text-center py-4 mt-4">
       <p class="mb-0 small text-muted">
-        &copy; <?= date('Y') ?> Posyandu Desa Kemuning Tropodo &mdash; Sistem Informasi Posyandu.
+        &copy; <?= date('Y') ?> Posyandu Tropodo &mdash; Sistem Informasi Posyandu. <br>
+        Created by SMK KRIAN 1 SIDOARJO
       </p>
     </footer>
 

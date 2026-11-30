@@ -1,16 +1,16 @@
-<?php
+﻿<?php
 /**
  * Header umum (dipakai oleh semua halaman internal setelah login)
  * Variabel opsional: $pageTitle
  */
-if (!isset($pageTitle)) $pageTitle = "Sistem Posyandu Desa Kemuning Tropodo";
+if (!isset($pageTitle)) $pageTitle = "Sistem Posyandu Tropodo";
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= bersih($pageTitle) ?> - Posyandu Desa Kemuning Tropodo</title>
+<title><?= bersih($pageTitle) ?> - Posyandu Tropodo</title>
 
 <!-- Bootstrap 5 -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">

@@ -1,5 +1,5 @@
-/**
- * PenTing Balita Desa Tropodo - Script Umum
+﻿/**
+ * Posyandu Tropodo - Script Umum
  */
 document.addEventListener('DOMContentLoaded', function () {
 

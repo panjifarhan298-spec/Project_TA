@@ -17,7 +17,7 @@ require_once 'includes/navbar.php';
         <a href="manajemen-user.php" class="btn btn-sm btn-light" aria-label="Kembali ke manajemen user"><i class="fa-solid fa-arrow-left"></i></a>
         <h4 class="fw-bold mb-0" style="color: #123B70;">Tambah Pengguna Baru</h4>
       </div>
-      <p class="text-muted small mb-0">Buat akun pengguna baru dengan pilihan hak akses Admin, Bidan, atau Petugas.</p>
+      <p class="text-muted small mb-0">Buat akun pengguna baru dengan pilihan hak akses Bidan atau Petugas.</p>
     </div>
   </div>
 
@@ -60,9 +60,8 @@ require_once 'includes/navbar.php';
             <select id="role" name="role" class="form-select" required>
               <option value="petugas" selected>Petugas (Kader / Petugas Lapangan)</option>
               <option value="bidan">Bidan (Tenaga Kesehatan / Bidan Desa)</option>
-              <option value="admin">Admin (Administrator Utama)</option>
             </select>
-            <div class="form-text">Pilih salah satu dari 3 role: Admin, Bidan, atau Petugas.</div>
+            <div class="form-text">Pilih salah satu dari 2 role: Bidan atau Petugas.</div>
           </div>
           <div class="row g-3">
             <div class="col-md-6">
@@ -83,18 +82,14 @@ require_once 'includes/navbar.php';
     </div>
     <div class="col-lg-5">
       <div class="chart-card h-100">
-        <h6 class="fw-bold mb-3" style="color: #123B70;"><i class="fa-solid fa-shield-halved me-1" style="color: #60A5FA;"></i> Pembagian 3 Role Pengguna</h6>
+        <h6 class="fw-bold mb-3" style="color: #123B70;"><i class="fa-solid fa-shield-halved me-1" style="color: #60A5FA;"></i> Pembagian Role Pengguna</h6>
         <div class="small text-muted d-flex flex-column gap-3">
-          <div class="p-2 rounded bg-light border-start border-3 border-primary">
-            <strong class="text-primary d-block mb-1"><i class="fa-solid fa-user-gear me-1"></i> 1. Admin</strong>
-            Memiliki hak akses penuh untuk mengelola pengguna, menghapus data, melihat laporan, dan log aktivitas login sistem.
-          </div>
           <div class="p-2 rounded bg-light border-start border-3 border-danger">
-            <strong class="text-danger d-block mb-1"><i class="fa-solid fa-user-doctor me-1"></i> 2. Bidan</strong>
+            <strong class="text-danger d-block mb-1"><i class="fa-solid fa-user-doctor me-1"></i> 1. Bidan</strong>
             Tenaga medis posyandu untuk mencatat pelayanan klinis, imunisasi balita, dan pemeriksaan kesehatan ibu hamil.
           </div>
           <div class="p-2 rounded bg-light border-start border-3 border-success">
-            <strong class="text-success d-block mb-1"><i class="fa-solid fa-user-check me-1"></i> 3. Petugas</strong>
+            <strong class="text-success d-block mb-1"><i class="fa-solid fa-user-check me-1"></i> 2. Petugas</strong>
             Kader posyandu untuk pendataan dan monitoring balita, ibu hamil, lansia, dan jadwal posyandu di wilayah desa.
           </div>
         </div>

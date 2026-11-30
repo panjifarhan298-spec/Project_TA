@@ -5,7 +5,8 @@
  */
 $aktif = basename($_SERVER['PHP_SELF']);
 $userRole = $_SESSION['role'] ?? 'petugas';
-$dashboardUrl = $userRole === 'admin' ? 'dashboard-admin.php' : 'dashboard-bidan.php';
+$isPetugas = $userRole === 'petugas';
+$dashboardUrl = $userRole === 'admin' ? 'dashboard-admin.php' : ($isPetugas ? 'data-balita.php' : 'dashboard-bidan.php');
 $isDashboard = $aktif === 'dashboard-admin.php' || $aktif === 'dashboard-bidan.php';
 if ($userRole === 'admin') {
     $roleTitle = 'ADMIN UTAMA';
@@ -27,7 +28,7 @@ if ($userRole === 'admin') {
     </button>
     <a class="app-brand" href="<?= $dashboardUrl ?>">
       <img class="app-brand-logo" src="assets/img/logo-sidoarjo.png" alt="Lambang Kabupaten Sidoarjo">
-      <span>POSYANDU DESA KEMUNING TROPODO</span>
+      <span>POSYANDU TROPODO</span>
     </a>
     <a class="btn-logout top-logout" href="logout.php" title="Logout" aria-label="Logout"><i class="fa-solid fa-right-from-bracket"></i></a>
   </header>
@@ -40,7 +41,7 @@ if ($userRole === 'admin') {
     <div class="sidebar-head">
       <a class="sidebar-brand" href="<?= $dashboardUrl ?>">
         <span class="sidebar-brand-icon"><img src="assets/img/logo-sidoarjo.png" alt="Lambang Kabupaten Sidoarjo"></span>
-        <span class="sidebar-brand-text" style="font-size: 0.8rem; line-height: 1.25;">POSYANDU KEMUNING TROPODO<small style="color: #60A5FA; font-weight: 700; letter-spacing: 0.5px;">Role: <?= $roleTitle ?></small></span>
+        <span class="sidebar-brand-text" style="font-size: 0.8rem; line-height: 1.25;">POSYANDU TROPODO<small style="color: #60A5FA; font-weight: 700; letter-spacing: 0.5px;">Role: <?= $roleTitle ?></small></span>
       </a>
       <button class="sidebar-close d-lg-none" type="button" id="sidebarClose" aria-label="Tutup menu">
         <i class="fa-solid fa-xmark"></i>
@@ -48,11 +49,13 @@ if ($userRole === 'admin') {
     </div>
 
     <nav class="sidebar-nav" aria-label="Navigasi utama">
-      <!-- Menu Dashboard -->
-      <a class="sidebar-link <?= $isDashboard ? 'active' : '' ?>" href="<?= $dashboardUrl ?>">
-        <span class="sidebar-link-icon"><i class="fa-solid fa-chart-pie"></i></span>
-        <span class="sidebar-link-label">Dashboard</span>
-      </a>
+      <?php if (!$isPetugas): ?>
+        <!-- Menu Dashboard -->
+        <a class="sidebar-link <?= $isDashboard ? 'active' : '' ?>" href="<?= $dashboardUrl ?>">
+          <span class="sidebar-link-icon"><i class="fa-solid fa-chart-pie"></i></span>
+          <span class="sidebar-link-label">Dashboard</span>
+        </a>
+      <?php endif; ?>
 
       <!-- SECTION: DATA MASTER -->
       <div class="sidebar-section-title">DATA MASTER</div>
@@ -69,31 +72,33 @@ if ($userRole === 'admin') {
         <span class="sidebar-link-label">Data Lansia</span>
       </a>
 
-      <!-- SECTION: PELAYANAN -->
-      <div class="sidebar-section-title">PELAYANAN</div>
-      <a class="sidebar-link <?= $aktif === 'riwayat-pengukuran.php' ? 'active' : '' ?>" href="riwayat-pengukuran.php">
-        <span class="sidebar-link-icon"><i class="fa-solid fa-stethoscope"></i></span>
-        <span class="sidebar-link-label">Pemeriksaan</span>
-      </a>
-      <a class="sidebar-link <?= $aktif === 'imunisasi.php' ? 'active' : '' ?>" href="imunisasi.php">
-        <span class="sidebar-link-icon"><i class="fa-solid fa-syringe"></i></span>
-        <span class="sidebar-link-label">Imunisasi</span>
-      </a>
-      <a class="sidebar-link <?= $aktif === 'jadwal-posyandu.php' ? 'active' : '' ?>" href="jadwal-posyandu.php">
-        <span class="sidebar-link-icon"><i class="fa-solid fa-calendar-days"></i></span>
-        <span class="sidebar-link-label">Jadwal Kegiatan</span>
-      </a>
+      <?php if (!$isPetugas): ?>
+        <!-- SECTION: PELAYANAN -->
+        <div class="sidebar-section-title">PELAYANAN</div>
+        <a class="sidebar-link <?= $aktif === 'riwayat-pengukuran.php' ? 'active' : '' ?>" href="riwayat-pengukuran.php">
+          <span class="sidebar-link-icon"><i class="fa-solid fa-stethoscope"></i></span>
+          <span class="sidebar-link-label">Pemeriksaan</span>
+        </a>
+        <a class="sidebar-link <?= $aktif === 'imunisasi.php' ? 'active' : '' ?>" href="imunisasi.php">
+          <span class="sidebar-link-icon"><i class="fa-solid fa-syringe"></i></span>
+          <span class="sidebar-link-label">Imunisasi</span>
+        </a>
+        <a class="sidebar-link <?= $aktif === 'jadwal-posyandu.php' ? 'active' : '' ?>" href="jadwal-posyandu.php">
+          <span class="sidebar-link-icon"><i class="fa-solid fa-calendar-days"></i></span>
+          <span class="sidebar-link-label">Jadwal Kegiatan</span>
+        </a>
 
-      <!-- SECTION: INFORMASI & PUBLIKASI -->
-      <div class="sidebar-section-title">INFORMASI &amp; PUBLIKASI</div>
-      <a class="sidebar-link <?= $aktif === 'data-posyandu.php' ? 'active' : '' ?>" href="data-posyandu.php">
-        <span class="sidebar-link-icon"><i class="fa-solid fa-house-medical"></i></span>
-        <span class="sidebar-link-label">Data 8 Posyandu</span>
-      </a>
-      <a class="sidebar-link <?= $aktif === 'laporan.php' ? 'active' : '' ?>" href="laporan.php">
-        <span class="sidebar-link-icon"><i class="fa-solid fa-file-lines"></i></span>
-        <span class="sidebar-link-label">Laporan</span>
-      </a>
+        <!-- SECTION: INFORMASI & PUBLIKASI -->
+        <div class="sidebar-section-title">INFORMASI &amp; PUBLIKASI</div>
+        <a class="sidebar-link <?= $aktif === 'data-posyandu.php' ? 'active' : '' ?>" href="data-posyandu.php">
+          <span class="sidebar-link-icon"><i class="fa-solid fa-house-medical"></i></span>
+          <span class="sidebar-link-label">Data 8 Posyandu</span>
+        </a>
+        <a class="sidebar-link <?= $aktif === 'laporan.php' ? 'active' : '' ?>" href="laporan.php">
+          <span class="sidebar-link-icon"><i class="fa-solid fa-file-lines"></i></span>
+          <span class="sidebar-link-label">Laporan</span>
+        </a>
+      <?php endif; ?>
 
       <?php if ($userRole === 'admin'): ?>
         <a class="sidebar-link <?= in_array($aktif, ['manajemen-user.php', 'tambah-user.php'], true) ? 'active' : '' ?>" href="manajemen-user.php">
@@ -125,6 +130,5 @@ if ($userRole === 'admin') {
           <?= strtolower(substr($_SESSION['username'] ?? 'a', 0, 1)) ?>
         </div>
         <span class="fw-semibold small" style="color: #123B70;"><?= bersih($_SESSION['username'] ?? 'admin') ?></span>
-        <a href="logout.php" class="text-muted ms-2" title="Logout"><i class="fa-solid fa-chevron-down small"></i></a>
       </div>
     </div>

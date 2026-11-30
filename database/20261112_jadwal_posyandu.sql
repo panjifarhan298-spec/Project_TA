@@ -1,4 +1,4 @@
--- Jalankan sekali pada database PenTing Balita Desa Tropodo.
+﻿-- Jalankan sekali pada database Posyandu Tropodo.
 -- Tabel ini sengaja tidak menambahkan foreign key agar kompatibel dengan
 -- instalasi lama yang mungkin memakai tipe kolom ID berbeda.
 CREATE TABLE IF NOT EXISTS jadwal_posyandu (

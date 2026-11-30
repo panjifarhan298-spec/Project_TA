@@ -1,13 +1,13 @@
 
 const posyanduList = [
-    { id: 1, nama: "Posyandu Tropodo 1", alamat: "Dusun Tropodo 1, Desa Tropodo" },
-    { id: 2, nama: "Posyandu Tropodo 2", alamat: "Dusun Tropodo 2, Desa Tropodo" },
-    { id: 3, nama: "Posyandu Tropodo 3", alamat: "Dusun Tropodo 3, Desa Tropodo" },
-    { id: 4, nama: "Posyandu Tropodo 4", alamat: "Dusun Tropodo 4, Desa Tropodo" },
-    { id: 5, nama: "Posyandu Tropodo 5", alamat: "Dusun Tropodo 5, Desa Tropodo" },
-    { id: 6, nama: "Posyandu Tropodo 6", alamat: "Dusun Tropodo 6, Desa Tropodo" },
-    { id: 7, nama: "Posyandu Tropodo 7", alamat: "Dusun Tropodo 7, Desa Tropodo" },
-    { id: 8, nama: "Posyandu Tropodo 8", alamat: "Dusun Tropodo 8, Desa Tropodo" }
+    { id: 1, nama: "Posyandu Kemuning Tropodo 1", alamat: "Dusun Tropodo 1, Desa Tropodo" },
+    { id: 2, nama: "Posyandu Kemuning Tropodo 2", alamat: "Dusun Tropodo 2, Desa Tropodo" },
+    { id: 3, nama: "Posyandu Kemuning Tropodo 3", alamat: "Dusun Tropodo 3, Desa Tropodo" },
+    { id: 4, nama: "Posyandu Kemuning Tropodo 4", alamat: "Dusun Tropodo 4, Desa Tropodo" },
+    { id: 5, nama: "Posyandu Kemuning Tropodo 5", alamat: "Dusun Tropodo 5, Desa Tropodo" },
+    { id: 6, nama: "Posyandu Kemuning Tropodo 6", alamat: "Dusun Tropodo 6, Desa Tropodo" },
+    { id: 7, nama: "Posyandu Kemuning Tropodo 7", alamat: "Dusun Tropodo 7, Desa Tropodo" },
+    { id: 8, nama: "Posyandu Kemuning Tropodo 8", alamat: "Dusun Tropodo 8, Desa Tropodo" }
 ];
 
 const icons = [

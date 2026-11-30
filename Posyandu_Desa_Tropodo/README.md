@@ -1,6 +1,6 @@
-# PenTing Balita Desa Tropodo — Website Posyandu Desa Tropodo
+﻿# Posyandu Tropodo — Website Posyandu Tropodo
 
-Website Posyandu Desa Tropodo digital bergaya seperti desain referensi yang diberikan, menggunakan:
+Website Posyandu Tropodo digital bergaya seperti desain referensi yang diberikan, menggunakan:
 - HTML
 - CSS
 - JavaScript

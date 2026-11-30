@@ -1,4 +1,4 @@
--- Jalankan sekali pada database PenTing Balita Desa Tropodo.
+﻿-- Jalankan sekali pada database Posyandu Tropodo.
 CREATE TABLE IF NOT EXISTS aktivitas_login (
   id INT NOT NULL AUTO_INCREMENT,
   user_id INT NULL,

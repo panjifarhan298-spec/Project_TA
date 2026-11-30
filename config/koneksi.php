@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 /**
- * Koneksi Database - PenTing Balita Desa Tropodo
+ * Koneksi Database - Posyandu Tropodo
  * Menggunakan MySQLi dengan Prepared Statement
  */
 

@@ -8,16 +8,21 @@ $jadwal = [];
 $tabelSiap = false;
 $cekTabel = mysqli_query($koneksi, "SHOW TABLES LIKE 'jadwal_posyandu'");
 $tabelSiap = $cekTabel && mysqli_num_rows($cekTabel) > 0;
+$bidanPosyanduId = isBidan() ? getAssignedPosyanduId() : null;
+
 if ($tabelSiap) {
+    $whereBidan = $bidanPosyanduId ? " WHERE j.posyandu_id = $bidanPosyanduId " : "";
     $sql = "SELECT j.*, p.nama AS nama_posyandu, p.alamat
             FROM jadwal_posyandu j
             JOIN posyandu p ON p.id = j.posyandu_id
+            $whereBidan
             ORDER BY j.tanggal ASC, j.waktu_mulai ASC, p.nama ASC";
     $res = mysqli_query($koneksi, $sql);
     while ($row = mysqli_fetch_assoc($res)) $jadwal[] = $row;
 }
 $daftarPosyandu = [];
-$resP = mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY nama ASC");
+$sqlP = "SELECT id, nama FROM posyandu " . ($bidanPosyanduId ? "WHERE id = $bidanPosyanduId " : "") . "ORDER BY nama ASC";
+$resP = mysqli_query($koneksi, $sqlP);
 while ($row = mysqli_fetch_assoc($resP)) $daftarPosyandu[] = $row;
 $pageTitle = 'Jadwal Posyandu';
 require_once 'includes/header.php';
@@ -43,7 +48,12 @@ require_once 'includes/navbar.php';
         <div class="chart-card schedule-card h-100">
           <div class="d-flex justify-content-between align-items-start gap-2">
             <div><span class="section-badge"><i class="fa-regular fa-calendar me-1"></i><?= date('d M Y', strtotime($j['tanggal'])) ?></span><h5 class="fw-bold mt-3 mb-1"><?= bersih($j['nama_posyandu']) ?></h5></div>
+            <?php 
+            $bisaKelola = isAdmin() || ($bidanPosyanduId && (int)$j['posyandu_id'] === (int)$bidanPosyanduId);
+            if ($bisaKelola): 
+            ?>
             <div class="d-flex gap-1"><button class="btn btn-sm btn-outline-pink" data-bs-toggle="modal" data-bs-target="#modalJadwal" data-jadwal='<?= htmlspecialchars(json_encode($j), ENT_QUOTES, 'UTF-8') ?>' title="Ubah"><i class="fa-solid fa-pen"></i></button><form method="POST" action="proses/simpan-jadwal-posyandu.php" onsubmit="return confirm('Hapus jadwal ini?');"><input type="hidden" name="aksi" value="hapus"><input type="hidden" name="id" value="<?= (int)$j['id'] ?>"><button class="btn btn-sm btn-outline-danger" title="Hapus"><i class="fa-solid fa-trash"></i></button></form></div>
+            <?php endif; ?>
           </div>
           <div class="schedule-detail"><div><i class="fa-regular fa-clock"></i><?= date('H:i', strtotime($j['waktu_mulai'])) ?><?= $j['waktu_selesai'] ? ' - '.date('H:i', strtotime($j['waktu_selesai'])) : '' ?> WIB</div><div><i class="fa-solid fa-location-dot"></i><?= bersih($j['lokasi'] ?: $j['alamat']) ?></div><?php if ($j['keterangan']): ?><div><i class="fa-regular fa-note-sticky"></i><?= bersih($j['keterangan']) ?></div><?php endif; ?></div>
         </div>
