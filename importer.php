@@ -18,7 +18,7 @@
 
 // ====== KONFIGURASI DATABASE: UBAH BAGIAN INI ======
 $db_host = "localhost";
-$db_name = "w12posyandu_tropodo"; // Sesuaikan jika nama database hosting berbeda
+$db_name = "w12posyandu_tropodo_baru"; // Sesuaikan jika nama database hosting berbeda
 $db_user = "w12db_posyandu";
 $db_pass = "!@#$%^&*()_+";
 
