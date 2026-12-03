@@ -157,7 +157,7 @@ if ($resG) {
       <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
         <li class="nav-item"><a class="nav-link nav-pill-active" href="#beranda">Beranda</a></li>
         <li class="nav-item"><a class="nav-link" href="#tentang">Profil &amp; Program</a></li>
-        <li class="nav-item"><a class="nav-link" href="#jadwal">Dashboard <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="#jadwal">Jadwal Kegiatan <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></li>
         <li class="nav-item"><a class="nav-link" href="#kategori">Layanan &amp; Bantuan</a></li>
         <li class="nav-item"><a class="nav-link" href="#posyandu">Panduan</a></li>
       </ul>
@@ -187,22 +187,6 @@ if ($resG) {
           <a href="#jadwal" class="btn btn-hero-white">
             <i class="fa-solid fa-calendar-check me-2"></i>Jelajahi Layanan
           </a>
-          <a href="#posyandu" class="btn btn-hero-glass">
-            <i class="fa-solid fa-chart-column me-2"></i>Dashboard Statistik
-          </a>
-          <a href="login.php" class="btn btn-hero-accent">
-            <i class="fa-solid fa-user-shield me-2"></i>Akses Akun
-          </a>
-        </div>
-
-        <div class="hero-service-tags" aria-label="Kategori pelayanan">
-          <small>Layanan &amp; cakupan pelayanan</small>
-          <div>
-            <span><i class="fa-solid fa-graduation-cap"></i> Pendidikan</span>
-            <span><i class="fa-solid fa-heart-pulse"></i> Kesehatan</span>
-            <span><i class="fa-solid fa-people-group"></i> Keluarga</span>
-            <span><i class="fa-solid fa-person-pregnant"></i> Ibu &amp; Anak</span>
-          </div>
         </div>
 
         <!-- 4 Kartu Statistik Live -->
