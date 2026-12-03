@@ -229,7 +229,7 @@ if ($resG) {
       <div class="col-lg-5 hero-new-panel-wrap">
         <div class="hero-feature-panel" aria-label="Informasi layanan Posyandu">
           <div class="hero-feature-photo">
-            <img src="assets/img/posyandu-tropodo-aktual.jpeg" alt="Kegiatan Posyandu Kemuning Tropodo bersama warga">
+            <img src="assets/img/posyandu-tropodo-aktual.jpeg?v=<?= filemtime(__DIR__ . '/assets/img/posyandu-tropodo-aktual.jpeg') ?>" alt="Kegiatan Posyandu Kemuning Tropodo bersama warga" loading="eager" fetchpriority="high">
             <div class="hero-feature-badge"><i class="fa-solid fa-house-medical me-1"></i> POSYANDU</div>
           </div>
           <div class="hero-feature-caption">
