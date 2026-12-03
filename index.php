@@ -159,19 +159,19 @@ if ($resG) {
 <!-- ================= HERO MODERN GLASS ================= -->
 <header id="beranda" class="hero-modern-section">
   <div class="container position-relative" style="z-index: 2;">
-    <div class="row align-items-center g-4 g-lg-5">
+    <div class="row align-items-center g-4 g-xl-5 hero-new-layout">
       <!-- Kiri: Sambutan, CTA, & 4 Stat Glass Cards -->
-      <div class="col-lg-7">
+      <div class="col-lg-7 hero-new-copy">
         <div class="hero-pill-badge">
           <span class="hero-pill-dot"></span>
-          <span>Pelayanan warga Desa Tropodo</span>
+          <span>Satu layanan untuk semua keluarga</span>
         </div>
         <h1 class="hero-modern-title">
-          Kesehatan warga<br>
-          <span class="hero-highlight">lebih dekat dari sini.</span>
+          Tumbuh sehat,<br>
+          <span class="hero-highlight">bersama Posyandu Tropodo.</span>
         </h1>
         <p class="hero-modern-desc">
-          Informasi pelayanan, jadwal kegiatan, pemantauan balita, ibu hamil, lansia, serta ringkasan 8 wilayah posyandu tersedia melalui menu navigasi atau pintasan di bawah ini.
+          Temukan jadwal pemeriksaan, layanan kesehatan keluarga, dan informasi setiap wilayah Posyandu dalam satu tampilan yang mudah digunakan.
         </p>
 
         <div class="d-flex flex-wrap gap-3">
@@ -225,36 +225,26 @@ if ($resG) {
       </div>
 
       <!-- Kanan: Card Glass Layanan Cepat -->
-      <div class="col-lg-5">
-        <div class="hero-quick-card hero-community-card">
-          <div class="community-card-head">
-            <div>
-              <span class="hero-quick-eyebrow">Pusat layanan warga</span>
-              <h2 class="hero-quick-title">Apa yang ingin dilihat?</h2>
-            </div>
-            <div class="community-card-mark"><i class="fa-solid fa-hands-holding-child"></i></div>
+      <div class="col-lg-5 hero-new-panel-wrap">
+        <div class="hero-quick-card hero-community-card hero-day-panel">
+          <div class="day-panel-top">
+            <span class="hero-quick-eyebrow">Ringkasan layanan</span>
+            <span class="day-panel-status"><i class="fa-solid fa-circle"></i> Aktif</span>
           </div>
-          <div class="community-quick-grid">
-            <a href="#jadwal" class="community-quick-item">
-              <i class="fa-regular fa-calendar-days"></i>
-              <span>Jadwal</span>
-              <small><?= $totalJadwalMendatang ?> agenda aktif</small>
-            </a>
-            <a href="#posyandu" class="community-quick-item">
-              <i class="fa-solid fa-location-dot"></i>
-              <span>Posyandu</span>
-              <small>8 wilayah Tropodo</small>
-            </a>
-            <a href="#kategori" class="community-quick-item">
-              <i class="fa-solid fa-heart-pulse"></i>
-              <span>Layanan</span>
-              <small>Balita, bumil, lansia</small>
-            </a>
-            <a href="#tentang" class="community-quick-item">
-              <i class="fa-solid fa-circle-info"></i>
-              <span>Profil</span>
-              <small>Tentang posyandu</small>
-            </a>
+          <h2 class="hero-quick-title">Jelajahi Posyandu Tropodo</h2>
+
+          <div class="day-panel-focus">
+            <div class="day-panel-focus-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div>
+              <strong>8 wilayah pelayanan</strong>
+              <span>Temukan data dan jadwal terdekat</span>
+            </div>
+          </div>
+
+          <div class="day-panel-links">
+            <a href="#jadwal"><i class="fa-regular fa-calendar-days"></i><span>Jadwal</span><b><?= $totalJadwalMendatang ?></b></a>
+            <a href="#posyandu"><i class="fa-solid fa-location-dot"></i><span>Wilayah</span><b>8</b></a>
+            <a href="#kategori"><i class="fa-solid fa-heart-pulse"></i><span>Layanan</span><b>3</b></a>
           </div>
         </div>
       </div>
