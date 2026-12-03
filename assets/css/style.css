@@ -2252,6 +2252,236 @@ img, canvas, video { max-width: 100%; height: auto; }
   }
 }
 
+/* ===== Final polish: premium, balanced, and mobile-first ===== */
+.landing-navbar {
+  min-height: 68px;
+}
+.landing-navbar .container {
+  min-height: 52px;
+}
+.landing-navbar .navbar-brand {
+  gap: 9px;
+}
+.landing-navbar .app-brand-logo {
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #eef5fd;
+  border: 1px solid #dce8f7;
+}
+.landing-navbar .nav-link {
+  position: relative;
+  border: 1px solid transparent;
+  transition: 0.2s ease;
+}
+.landing-navbar .nav-link:hover,
+.landing-navbar .nav-link.nav-pill-active {
+  border-color: #bfd4ed;
+  background: #edf5fe;
+}
+.nav-login-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.hero-modern-section {
+  border-bottom: 1px solid rgba(18, 59, 112, 0.06);
+}
+.hero-new-layout {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.hero-new-copy {
+  padding-right: clamp(0px, 3vw, 34px);
+}
+.hero-pill-badge {
+  margin-bottom: 16px;
+}
+.hero-modern-title {
+  text-wrap: balance;
+  margin-bottom: 17px;
+}
+.hero-highlight {
+  color: #245f96;
+  background: linear-gradient(100deg, rgba(96, 165, 250, 0.14), rgba(96, 165, 250, 0));
+  border-radius: 8px;
+  margin-left: -8px;
+  padding: 2px 8px 6px;
+}
+.hero-modern-desc {
+  max-width: 590px;
+  margin-bottom: 22px;
+}
+.hero-modern-section .d-flex.gap-3 {
+  margin-bottom: 2px;
+}
+.btn-hero-white,
+.btn-hero-glass {
+  min-width: 152px;
+  transition: 0.22s ease;
+}
+.hero-stat-glass {
+  position: relative;
+  overflow: hidden;
+  min-height: 82px;
+  box-shadow: 0 9px 24px rgba(49, 91, 133, 0.07);
+}
+.hero-stat-glass::after {
+  content: '';
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  right: -18px;
+  bottom: -20px;
+  border: 9px solid rgba(96, 165, 250, 0.08);
+  border-radius: 50%;
+}
+.hero-stat-top {
+  height: 34px;
+  align-items: flex-start;
+  gap: 6px;
+}
+.hero-stat-top i {
+  font-size: 0.96rem;
+  padding-top: 3px;
+}
+.hero-stat-value {
+  line-height: 1.05;
+}
+.hero-stat-label {
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.hero-new-panel-wrap {
+  align-self: stretch;
+  align-items: center;
+  padding-left: 8px;
+}
+.hero-day-panel {
+  position: relative;
+  max-width: 390px;
+  border: 1px solid rgba(191, 219, 254, 0.42);
+  outline: 8px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 28px 55px rgba(28, 70, 112, 0.22),
+    0 8px 18px rgba(28, 70, 112, 0.12);
+  transform: none;
+}
+.day-panel-focus {
+  border: 1px solid rgba(18, 59, 112, 0.06);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+.day-panel-links a {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+.day-panel-links a::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  right: -12px;
+  bottom: -12px;
+  border-radius: 50%;
+  background: rgba(147, 197, 253, 0.10);
+}
+
+.explore-section {
+  box-shadow: 0 -12px 30px rgba(18, 59, 112, 0.025);
+}
+.explore-feature-card {
+  position: relative;
+  overflow: hidden;
+}
+.explore-feature-card::after {
+  content: '';
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  right: -34px;
+  bottom: -34px;
+  border: 10px solid rgba(96, 165, 250, 0.05);
+  border-radius: 50%;
+}
+.explore-icon-box {
+  box-shadow: 0 7px 16px rgba(37, 99, 235, 0.07);
+}
+
+@media (max-width: 991.98px) {
+  .hero-new-copy {
+    padding-right: 0;
+  }
+  .hero-new-panel-wrap {
+    padding-left: 0;
+  }
+  .hero-day-panel {
+    max-width: none;
+  }
+  .landing-navbar .navbar-collapse {
+    background: #ffffff;
+    border: 1px solid #e2ebf6;
+    border-radius: 14px;
+    box-shadow: 0 14px 30px rgba(18, 59, 112, 0.10);
+    padding: 8px;
+    margin-top: 10px;
+  }
+  .landing-navbar .nav-link {
+    padding: 9px 12px !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .landing-navbar {
+    min-height: 60px;
+  }
+  .landing-navbar .app-brand-logo {
+    width: 34px;
+    height: 34px;
+  }
+  .landing-navbar .navbar-brand span {
+    max-width: 170px;
+  }
+  .hero-modern-section {
+    padding: 28px 0 30px;
+  }
+  .hero-modern-title {
+    font-size: 1.75rem;
+  }
+  .hero-highlight {
+    margin-left: -5px;
+    padding-left: 5px;
+  }
+  .hero-modern-desc {
+    margin-bottom: 18px;
+  }
+  .hero-modern-section .d-flex.gap-3 {
+    gap: 8px !important;
+  }
+  .btn-hero-white,
+  .btn-hero-glass {
+    min-width: 0;
+  }
+  .hero-stat-glass {
+    min-height: 72px;
+  }
+  .hero-stat-top {
+    height: 31px;
+  }
+  .hero-day-panel {
+    outline: 5px solid rgba(255, 255, 255, 0.28);
+  }
+  .day-panel-focus {
+    margin-bottom: 8px;
+  }
+  .explore-feature-card {
+    border-radius: 10px 10px 22px 10px;
+  }
+}
+
 
 /* =========================================
    POSYANDU TROPO﻿DO
@@ -2686,5 +2916,191 @@ body.landing-body {
 
     .hero-stat-glass {
         padding: 9px !important;
+    }
+}
+
+/* ===== Final responsive balance =====
+   Latar hero tetap sama; penyesuaian hanya pada hierarki visual dan proporsi. */
+.landing-navbar {
+    min-height: 64px;
+}
+
+.landing-navbar .nav-link {
+    border: 1px solid transparent;
+}
+
+.landing-navbar .nav-link:hover,
+.landing-navbar .nav-pill-active {
+    border-color: #c8ddf2;
+}
+
+.hero-modern-section {
+    padding: 56px 0 60px;
+}
+
+.hero-new-layout {
+    align-items: center;
+}
+
+.hero-modern-title {
+    max-width: 650px;
+    font-size: clamp(2.15rem, 4.25vw, 3.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    margin-bottom: 16px;
+}
+
+.hero-highlight {
+    display: block;
+    color: #245f96;
+    background: linear-gradient(100deg, rgba(96, 165, 250, 0.13), rgba(96, 165, 250, 0));
+    width: fit-content;
+    max-width: 100%;
+    border-radius: 8px;
+    padding: 2px 8px 6px;
+}
+
+.hero-modern-desc {
+    max-width: 600px;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    margin-bottom: 20px;
+}
+
+.hero-stat-glass {
+    min-height: 78px;
+}
+
+.hero-stat-top {
+    height: 32px;
+}
+
+.hero-stat-label {
+    white-space: normal;
+}
+
+.hero-day-panel {
+    max-width: 400px;
+    margin-left: auto;
+}
+
+.day-panel-focus {
+    min-height: 84px;
+}
+
+.day-panel-links a {
+    min-height: 78px;
+}
+
+.explore-feature-card {
+    box-shadow: 0 8px 22px rgba(18, 59, 112, 0.055);
+}
+
+@media (max-width: 991.98px) {
+    .hero-modern-section {
+        padding: 42px 0;
+    }
+
+    .hero-modern-title {
+        max-width: 620px;
+        font-size: clamp(2.05rem, 6vw, 3.15rem);
+    }
+
+    .hero-day-panel {
+        max-width: none;
+        margin: 4px 0 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .landing-navbar {
+        min-height: 58px;
+        padding: 7px 0;
+    }
+
+    .landing-navbar .navbar-brand span {
+        max-width: 176px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .hero-modern-section {
+        padding: 30px 0 32px;
+    }
+
+    .hero-modern-title {
+        font-size: 1.72rem;
+        line-height: 1.1;
+        letter-spacing: -0.035em;
+    }
+
+    .hero-highlight {
+        padding: 2px 5px 5px;
+    }
+
+    .hero-modern-desc {
+        font-size: 0.79rem;
+        line-height: 1.55;
+        margin-bottom: 16px;
+    }
+
+    .hero-modern-section .d-flex.gap-3 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px !important;
+    }
+
+    .hero-modern-section .d-flex.gap-3 .btn {
+        min-width: 0;
+        width: 100%;
+        padding: 9px 7px;
+        font-size: 0.72rem;
+    }
+
+    .hero-stat-glass {
+        min-height: 70px;
+        padding: 10px 9px !important;
+    }
+
+    .hero-stat-value {
+        font-size: 1.08rem;
+    }
+
+    .hero-stat-label {
+        font-size: 0.59rem;
+        line-height: 1.2;
+    }
+
+    .hero-day-panel {
+        border-radius: 16px;
+        padding: 15px !important;
+    }
+
+    .day-panel-focus {
+        min-height: 72px;
+        padding: 10px;
+    }
+
+    .day-panel-focus-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .day-panel-links {
+        gap: 5px;
+    }
+
+    .day-panel-links a {
+        min-height: 68px;
+    }
+
+    .explore-section,
+    .tentang-section {
+        padding: 38px 0 !important;
+    }
+
+    .explore-feature-card {
+        padding: 14px 12px !important;
     }
 }
