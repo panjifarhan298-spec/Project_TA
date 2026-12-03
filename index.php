@@ -57,7 +57,6 @@ foreach ($posyanduList as $pItem) {
 $jadwalList = [];
 $jadwalPerPosyandu = [];
 $totalJadwalMendatang = 0;
-$hariIniDate = date('Y-m-d');
 $cekTabelJadwal = mysqli_query($koneksi, "SHOW TABLES LIKE 'jadwal_posyandu'");
 $hasJadwalTbl = $cekTabelJadwal && mysqli_num_rows($cekTabelJadwal) > 0;
 if ($hasJadwalTbl) {
@@ -71,9 +70,7 @@ if ($hasJadwalTbl) {
             $pid = (int)$rowJ['posyandu_id'];
             $rowJ['nama_posyandu'] = 'Posyandu Kemuning Tropodo ' . $pid;
             $jadwalList[] = $rowJ;
-            if ($rowJ['tanggal'] >= $hariIniDate) {
-                $totalJadwalMendatang++;
-            }
+            $totalJadwalMendatang++;
             if (!isset($jadwalPerPosyandu[$pid])) {
                 $jadwalPerPosyandu[$pid] = [];
             }
@@ -519,10 +516,6 @@ if ($resG) {
                 <!-- Footer Kartu -->
                 <div class="pt-2 border-top d-flex justify-content-between align-items-center mt-auto">
                   <span class="small text-muted" style="font-size: 0.75rem;"><i class="fa-solid fa-user-doctor text-success me-1"></i>Bidan Terjadwal</span>
-                  <button type="button" class="btn btn-sm btn-link text-decoration-none fw-semibold p-0" style="color: #3B82F6;"
-                          data-bs-toggle="modal" data-bs-target="#modalPosyandu<?= $pid ?>">
-                    Lihat Detail <i class="fa-solid fa-chevron-right ms-1" style="font-size: 0.75rem;"></i>
-                  </button>
                 </div>
 
               </div>
