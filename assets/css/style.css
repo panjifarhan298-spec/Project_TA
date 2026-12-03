@@ -3105,6 +3105,37 @@ body.landing-body {
     }
 }
 
+/* ===== Hero text visibility guard =====
+   Pastikan konten kiri tidak pernah hilang karena animasi atau CSS override lama. */
+.hero-new-copy,
+.hero-new-copy > *,
+.hero-new-copy .hero-stat-glass,
+.hero-new-copy .hero-stat-glass * {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.hero-new-copy {
+    position: relative;
+    z-index: 5;
+    transform: none !important;
+}
+
+.hero-new-copy .hero-pill-badge,
+.hero-new-copy .hero-modern-title,
+.hero-new-copy .hero-modern-desc,
+.hero-new-copy .d-flex.gap-3,
+.hero-new-copy .hero-stat-glass {
+    transform: none !important;
+    animation: none !important;
+}
+
+.hero-new-copy .hero-modern-title,
+.hero-new-copy .hero-modern-desc,
+.hero-new-copy .hero-pill-badge {
+    display: block;
+}
+
 /* ===== Tropodo service-board redesign =====
    Komposisi baru: hero editorial dengan papan informasi 3D, bukan kartu kaca referensi. */
 .hero-modern-section {
