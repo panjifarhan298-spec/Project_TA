@@ -226,25 +226,44 @@ if ($resG) {
 
       <!-- Kanan: Card Glass Layanan Cepat -->
       <div class="col-lg-5 hero-new-panel-wrap">
-        <div class="hero-quick-card hero-community-card hero-day-panel">
-          <div class="day-panel-top">
-            <span class="hero-quick-eyebrow">Ringkasan layanan</span>
-            <span class="day-panel-status"><i class="fa-solid fa-circle"></i> Aktif</span>
-          </div>
-          <h2 class="hero-quick-title">Jelajahi Posyandu Tropodo</h2>
-
-          <div class="day-panel-focus">
-            <div class="day-panel-focus-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <div class="hero-service-board" aria-label="Ringkasan layanan Posyandu">
+          <div class="service-board-orbit orbit-one"></div>
+          <div class="service-board-orbit orbit-two"></div>
+          <div class="service-board-head">
             <div>
-              <strong>8 wilayah pelayanan</strong>
-              <span>Temukan data dan jadwal terdekat</span>
+              <span>PUSAT INFORMASI</span>
+              <strong>Posyandu Tropodo</strong>
+            </div>
+            <div class="service-board-live"><i class="fa-solid fa-circle"></i> Siaga</div>
+          </div>
+
+          <div class="service-board-main">
+            <div class="service-board-main-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <span>Wilayah terpadu</span>
+              <strong>8 Posyandu</strong>
+              <small>Melayani keluarga Desa Tropodo</small>
             </div>
           </div>
 
-          <div class="day-panel-links">
-            <a href="#jadwal"><i class="fa-regular fa-calendar-days"></i><span>Jadwal</span><b><?= $totalJadwalMendatang ?></b></a>
-            <a href="#posyandu"><i class="fa-solid fa-location-dot"></i><span>Wilayah</span><b>8</b></a>
-            <a href="#kategori"><i class="fa-solid fa-heart-pulse"></i><span>Layanan</span><b>3</b></a>
+          <div class="service-board-menu">
+            <a href="#jadwal">
+              <i class="fa-regular fa-calendar-days"></i>
+              <span><strong>Jadwal</strong><small><?= $totalJadwalMendatang ?> agenda aktif</small></span>
+              <b><i class="fa-solid fa-arrow-right"></i></b>
+            </a>
+            <a href="#posyandu">
+              <i class="fa-solid fa-house-medical"></i>
+              <span><strong>Data wilayah</strong><small>Pilih salah satu posyandu</small></span>
+              <b><i class="fa-solid fa-arrow-right"></i></b>
+            </a>
+            <a href="#kategori">
+              <i class="fa-solid fa-hand-holding-heart"></i>
+              <span><strong>Layanan sehat</strong><small>Balita, bumil &amp; lansia</small></span>
+              <b><i class="fa-solid fa-arrow-right"></i></b>
+            </a>
           </div>
         </div>
       </div>

@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (window.matchMedia('(pointer: fine)').matches &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const tiltTargets = document.querySelectorAll(
-      '.hero-day-panel, .hero-stat-glass, .explore-feature-card, .posyandu-landing-card'
+      '.hero-service-board, .hero-stat-glass, .explore-feature-card, .posyandu-landing-card'
     );
 
     tiltTargets.forEach(function (target) {
@@ -56,8 +56,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const rect = target.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width - 0.5;
         const y = (event.clientY - rect.top) / rect.height - 0.5;
-        const rotateY = x * (target.classList.contains('hero-day-panel') ? 7 : 5);
-        const rotateX = y * (target.classList.contains('hero-day-panel') ? -7 : -5);
+        const rotateY = x * (target.classList.contains('hero-service-board') ? 7 : 5);
+        const rotateX = y * (target.classList.contains('hero-service-board') ? -7 : -5);
 
         target.style.transform =
           'perspective(900px) translateY(-4px) rotateX(' + rotateX +

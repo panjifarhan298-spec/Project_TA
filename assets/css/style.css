@@ -3105,6 +3105,398 @@ body.landing-body {
     }
 }
 
+/* ===== Tropodo service-board redesign =====
+   Komposisi baru: hero editorial dengan papan informasi 3D, bukan kartu kaca referensi. */
+.hero-modern-section {
+    background:
+        linear-gradient(118deg, rgba(8, 38, 82, 0.97) 0%, rgba(18, 67, 123, 0.92) 58%, rgba(31, 111, 173, 0.75) 100%),
+        url('../img/tropodo-hero.jpg') center 42% / cover no-repeat;
+    min-height: 530px;
+    padding: 50px 0 54px;
+    perspective: 1400px;
+}
+
+.hero-modern-section::before {
+    width: 360px;
+    height: 360px;
+    right: -175px;
+    top: -140px;
+    bottom: auto;
+    border: 1px solid rgba(186, 230, 253, 0.18);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 48px rgba(186, 230, 253, 0.025),
+        0 0 0 96px rgba(186, 230, 253, 0.018);
+    transform: none;
+    animation: serviceOrbit 12s ease-in-out infinite alternate;
+}
+
+.hero-modern-section::after {
+    background:
+        linear-gradient(90deg, transparent 0 78%, rgba(125, 211, 252, 0.06) 78% 78.15%, transparent 78.15%),
+        linear-gradient(0deg, rgba(56, 189, 248, 0.04), transparent 45%);
+}
+
+.hero-new-layout {
+    max-width: 1180px;
+}
+
+.hero-pill-badge {
+    background: rgba(219, 234, 254, 0.11);
+    border: 1px solid rgba(186, 230, 253, 0.22);
+    color: #dbeafe;
+    border-radius: 8px;
+    border-left: 3px solid #38bdf8;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+}
+
+.hero-pill-dot {
+    background: #38bdf8;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+}
+
+.hero-modern-title {
+    max-width: 660px;
+    color: #ffffff;
+    font-size: clamp(2.35rem, 4.6vw, 4.15rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+}
+
+.hero-highlight {
+    display: inline;
+    color: #7dd3fc;
+    background: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.hero-modern-desc {
+    max-width: 590px;
+    color: rgba(226, 232, 240, 0.78);
+    font-size: 0.91rem;
+    line-height: 1.7;
+}
+
+.hero-modern-section .btn-hero-white,
+.hero-modern-section .btn-hero-glass {
+    min-height: 44px;
+    border-radius: 9px;
+    padding: 10px 17px;
+    text-transform: none;
+}
+
+.hero-modern-section .btn-hero-white {
+    background: #ffffff;
+    color: #123b70;
+    border: 0;
+}
+
+.hero-modern-section .btn-hero-glass {
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    border: 1px solid rgba(191, 219, 254, 0.28);
+}
+
+.hero-stat-glass {
+    min-height: 76px;
+    background: rgba(13, 51, 95, 0.58);
+    border: 1px solid rgba(147, 197, 253, 0.16);
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(4, 30, 66, 0.12);
+    backdrop-filter: blur(8px);
+}
+
+.hero-stat-top i {
+    width: auto;
+}
+
+.hero-stat-value {
+    color: #ffffff;
+}
+
+.hero-stat-label {
+    color: rgba(219, 234, 254, 0.72);
+}
+
+.hero-new-panel-wrap {
+    padding-left: 28px;
+}
+
+.hero-service-board {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin-left: auto;
+    overflow: hidden;
+    border: 1px solid rgba(191, 219, 254, 0.24);
+    border-radius: 20px;
+    background:
+        linear-gradient(145deg, rgba(239, 246, 255, 0.14), rgba(224, 242, 254, 0.07)),
+        rgba(8, 47, 92, 0.82);
+    box-shadow:
+        22px 28px 60px rgba(3, 30, 66, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    padding: 20px;
+    transform-style: preserve-3d;
+}
+
+.service-board-orbit {
+    position: absolute;
+    border: 1px solid rgba(125, 211, 252, 0.11);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orbit-one {
+    width: 150px;
+    height: 150px;
+    right: -92px;
+    top: -92px;
+}
+
+.orbit-two {
+    width: 84px;
+    height: 84px;
+    right: -58px;
+    top: -58px;
+}
+
+.service-board-head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(191, 219, 254, 0.12);
+    padding-bottom: 14px;
+    margin-bottom: 12px;
+}
+
+.service-board-head span,
+.service-board-head strong {
+    display: block;
+}
+
+.service-board-head span {
+    color: #93c5fd;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 3px;
+}
+
+.service-board-head strong {
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.service-board-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(186, 230, 253, 0.16);
+    border-radius: 999px;
+    color: #dbeafe;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 5px 8px;
+    font-size: 0.62rem;
+}
+
+.service-board-live i {
+    color: #86efac;
+    font-size: 0.42rem;
+}
+
+.service-board-main {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 92px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eef6ff 0%, #cfe4fb 100%);
+    color: #123b70;
+    padding: 13px;
+    margin-bottom: 10px;
+    box-shadow: 0 12px 24px rgba(4, 30, 66, 0.14);
+    transform: translateZ(18px);
+}
+
+.service-board-main-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #2563eb;
+    box-shadow: 0 8px 18px rgba(18, 59, 112, 0.12);
+    flex-shrink: 0;
+    font-size: 1.15rem;
+}
+
+.service-board-main span,
+.service-board-main strong,
+.service-board-main small {
+    display: block;
+}
+
+.service-board-main span {
+    color: #67839d;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.service-board-main strong {
+    font-size: 1.18rem;
+    margin: 2px 0;
+}
+
+.service-board-main small {
+    color: #66809a;
+    font-size: 0.68rem;
+}
+
+.service-board-menu {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 7px;
+    transform: translateZ(10px);
+}
+
+.service-board-menu a {
+    min-height: 60px;
+    display: grid;
+    grid-template-columns: 34px 1fr 28px;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid rgba(191, 219, 254, 0.12);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.055);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 9px;
+    transition: 0.22s ease;
+}
+
+.service-board-menu a > i {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: rgba(147, 197, 253, 0.12);
+    color: #93c5fd;
+}
+
+.service-board-menu a span strong,
+.service-board-menu a span small {
+    display: block;
+}
+
+.service-board-menu a span strong {
+    font-size: 0.78rem;
+}
+
+.service-board-menu a span small {
+    color: rgba(219, 234, 254, 0.64);
+    font-size: 0.62rem;
+    margin-top: 2px;
+}
+
+.service-board-menu a b {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #dbeafe;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.62rem;
+}
+
+.service-board-menu a:hover {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(147, 197, 253, 0.28);
+    transform: translateX(5px);
+}
+
+.explore-section {
+    background: #f7faff;
+}
+
+.explore-feature-card {
+    border-radius: 16px 16px 30px 16px;
+    border-color: #dde9f5;
+}
+
+.explore-feature-card:nth-child(1) {
+    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.07);
+}
+
+@keyframes serviceOrbit {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-18px, 12px, 0) scale(1.05); }
+}
+
+@media (max-width: 991.98px) {
+    .hero-modern-section {
+        min-height: auto;
+    }
+    .hero-new-panel-wrap {
+        padding-left: 0;
+    }
+    .hero-service-board {
+        max-width: none;
+        margin: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-modern-section {
+        padding: 28px 0 32px;
+    }
+    .hero-modern-title {
+        font-size: 1.78rem;
+        line-height: 1.09;
+    }
+    .hero-modern-desc {
+        font-size: 0.78rem;
+    }
+    .hero-stat-glass {
+        min-height: 68px;
+    }
+    .hero-service-board {
+        border-radius: 15px;
+        padding: 14px;
+    }
+    .service-board-head {
+        padding-bottom: 10px;
+        margin-bottom: 8px;
+    }
+    .service-board-main {
+        min-height: 78px;
+        padding: 10px;
+    }
+    .service-board-main-icon {
+        width: 44px;
+        height: 44px;
+    }
+    .service-board-menu a {
+        min-height: 56px;
+    }
+    .service-board-menu a span small {
+        font-size: 0.58rem;
+    }
+}
+
 /* ===== 3D motion & entrance effects ===== */
 .hero-modern-section {
     isolation: isolate;
