@@ -164,11 +164,11 @@ if ($resG) {
       <div class="col-lg-7">
         <div class="hero-pill-badge">
           <span class="hero-pill-dot"></span>
-          <span>Portal kesehatan warga Tropodo</span>
+          <span>Pelayanan warga Desa Tropodo</span>
         </div>
         <h1 class="hero-modern-title">
-          Wujudkan keluarga sehat,<br>
-          <span class="hero-highlight">mulai dari lingkungan.</span>
+          Kesehatan warga<br>
+          <span class="hero-highlight">lebih dekat dari sini.</span>
         </h1>
         <p class="hero-modern-desc">
           Informasi pelayanan, jadwal kegiatan, pemantauan balita, ibu hamil, lansia, serta ringkasan 8 wilayah posyandu tersedia melalui menu navigasi atau pintasan di bawah ini.
@@ -232,7 +232,7 @@ if ($resG) {
               <span class="hero-quick-eyebrow">Pusat layanan warga</span>
               <h2 class="hero-quick-title">Apa yang ingin dilihat?</h2>
             </div>
-            <div class="community-card-mark"><i class="fa-solid fa-leaf"></i></div>
+            <div class="community-card-mark"><i class="fa-solid fa-hands-holding-child"></i></div>
           </div>
           <div class="community-quick-grid">
             <a href="#jadwal" class="community-quick-item">
