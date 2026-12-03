@@ -4229,14 +4229,36 @@ body.landing-body {
   transform: none;
 }
 .public-summary-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
 .public-summary-card {
-  min-height: 132px;
+  min-height: 142px;
   border: 1px solid #e6eef7;
   border-radius: 16px;
   box-shadow: 0 10px 28px rgba(18, 59, 112, 0.055);
   padding: 15px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.public-summary-card::after {
+  content: '';
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  right: -28px;
+  bottom: -30px;
+  border: 9px solid rgba(96, 165, 250, 0.08);
+  border-radius: 50%;
+}
+.public-summary-card:hover {
+  transform: translateY(-5px);
+  border-color: #cbdcf2;
+  box-shadow: 0 15px 32px rgba(18, 59, 112, 0.11);
+}
+.public-summary-card:nth-child(1) {
+  border-top: 3px solid #123b70;
 }
 .public-summary-card:nth-child(2) {
   border-top: 3px solid #60a5fa;
@@ -4247,11 +4269,22 @@ body.landing-body {
 .public-summary-card:nth-child(4) {
   border-top: 3px solid #2563eb;
 }
+.public-summary-card:nth-child(5) {
+  border-top: 3px solid #38bdf8;
+}
+.public-summary-card-head {
+  color: #1d4ed8;
+  letter-spacing: 0.04em;
+}
 .public-summary-card-head i {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
   background: #edf5ff;
+}
+.public-summary-value {
+  font-size: 2rem;
+  margin: 12px 0 7px;
 }
 .public-summary-card p {
   color: #8495a7;
@@ -4292,6 +4325,9 @@ body.landing-body {
   }
   .public-summary-wrap {
     padding-top: 18px;
+  }
+  .public-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .explore-section {
     padding-top: 46px !important;

@@ -156,9 +156,7 @@ if ($resG) {
     <div class="collapse navbar-collapse order-lg-2" id="navLanding">
       <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
         <li class="nav-item"><a class="nav-link nav-pill-active" href="#beranda">Beranda</a></li>
-        <li class="nav-item"><a class="nav-link" href="#tentang">Profil &amp; Program</a></li>
         <li class="nav-item"><a class="nav-link" href="#jadwal">Jadwal Kegiatan <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></li>
-        <li class="nav-item"><a class="nav-link" href="#kategori">Layanan &amp; Bantuan</a></li>
         <li class="nav-item"><a class="nav-link" href="#posyandu">Panduan</a></li>
       </ul>
     </div>
@@ -279,6 +277,14 @@ if ($resG) {
         </div>
         <strong class="public-summary-value"><?= $totalBumil ?></strong>
         <p>Data pemantauan ibu hamil aktif.</p>
+      </article>
+      <article class="public-summary-card">
+        <div class="public-summary-card-head">
+          <span>TOTAL DATA LANSIA</span>
+          <i class="fa-solid fa-person-cane"></i>
+        </div>
+        <strong class="public-summary-value"><?= $totalLansia ?></strong>
+        <p>Data pemeriksaan lansia terdaftar.</p>
       </article>
       <article class="public-summary-card">
         <div class="public-summary-card-head">
