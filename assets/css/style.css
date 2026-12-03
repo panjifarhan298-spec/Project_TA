@@ -2254,8 +2254,9 @@ img, canvas, video { max-width: 100%; height: auto; }
 
 
 /* =========================================
-   POSYANDU TROPO﻿DO - DESAIN ALTERNATIF
-   Clean Blue / Modern / Responsive
+   POSYANDU TROPO﻿DO
+   MODERN BLUE - RESPONSIVE - 3D
+   BACKGROUND ASLI TETAP DIPERTAHANKAN
 ========================================= */
 
 :root {
@@ -2276,17 +2277,19 @@ html {
 }
 
 body.landing-body {
-    background: #f5f9fd;
     color: var(--dark);
     font-family: 'Poppins', sans-serif;
 }
 
-/* NAVBAR */
+/* =========================================
+   NAVBAR
+========================================= */
+
 .landing-navbar {
-    background: rgba(255,255,255,.96) !important;
     padding: 15px 0;
     box-shadow: 0 4px 20px rgba(20,60,100,.06);
     border-bottom: 1px solid #e9f1f8;
+    backdrop-filter: blur(12px);
 }
 
 .landing-navbar .container {
@@ -2317,40 +2320,24 @@ body.landing-body {
     color: white;
     border-radius: 12px;
     text-decoration: none;
+    transition: .3s;
 }
 
-/* HERO */
+.nav-login-icon:hover {
+    background: var(--primary-dark);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   HERO
+   BACKGROUND TIDAK DIUBAH
+========================================= */
+
 .hero-modern-section {
     position: relative;
     overflow: hidden;
     padding: 90px 0 85px;
-    background:
-        radial-gradient(circle at 85% 15%, rgba(67,198,232,.30), transparent 27%),
-        radial-gradient(circle at 5% 95%, rgba(65,145,220,.22), transparent 30%),
-        linear-gradient(125deg, #103b68 0%, #1769aa 58%, #168eb9 100%);
-    color: white;
-}
-
-.hero-modern-section::before {
-    content: "";
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 50%;
-    right: -130px;
-    top: -180px;
-}
-
-.hero-modern-section::after {
-    content: "";
-    position: absolute;
-    width: 260px;
-    height: 260px;
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 50%;
-    left: -100px;
-    bottom: -150px;
 }
 
 .hero-modern-section .container {
@@ -2388,7 +2375,6 @@ body.landing-body {
     line-height: 1.17;
     font-weight: 800;
     letter-spacing: -1.8px;
-    color: white;
     max-width: 700px;
     margin-bottom: 22px;
 }
@@ -2398,7 +2384,6 @@ body.landing-body {
 }
 
 .hero-modern-desc {
-    color: #d7eafa;
     font-size: 14px;
     line-height: 1.9;
     max-width: 570px;
@@ -2406,6 +2391,7 @@ body.landing-body {
 }
 
 /* TOMBOL HERO */
+
 .hero-modern-section .btn {
     border-radius: 13px;
     padding: 12px 21px;
@@ -2416,38 +2402,41 @@ body.landing-body {
 
 .hero-modern-section .btn:hover {
     transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0,0,0,.13);
 }
 
-/* PANEL LAYANAN */
+/* =========================================
+   PANEL LAYANAN
+========================================= */
+
 .hero-quick-card {
-    background: rgba(255,255,255,.13) !important;
     border: 1px solid rgba(255,255,255,.25) !important;
     border-radius: 25px !important;
     padding: 27px !important;
     box-shadow: 0 20px 50px rgba(0,0,0,.13);
     backdrop-filter: blur(15px);
-    color: white;
+    transition: .3s;
 }
 
-.hero-quick-card h3,
-.hero-quick-card h4,
-.hero-quick-card h5,
-.hero-quick-card h6 {
-    color: white;
-}
-
-.hero-quick-card p,
-.hero-quick-card small {
-    color: #d9efff;
+.hero-quick-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 55px rgba(0,0,0,.18);
 }
 
 .hero-quick-card > div {
     border-radius: 15px;
+    transition: .3s;
 }
 
-/* STATISTIK */
+.hero-quick-card > div:hover {
+    transform: translateX(5px);
+}
+
+/* =========================================
+   STATISTIK
+========================================= */
+
 .hero-stat-glass {
-    background: rgba(255,255,255,.13) !important;
     border: 1px solid rgba(255,255,255,.19) !important;
     border-radius: 17px !important;
     padding: 17px !important;
@@ -2456,23 +2445,18 @@ body.landing-body {
 }
 
 .hero-stat-glass:hover {
-    background: rgba(255,255,255,.22) !important;
     transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,.13);
 }
 
-.hero-stat-glass strong,
-.hero-stat-glass b {
-    color: white;
-}
+/* =========================================
+   SECTION UMUM
+   BACKGROUND ASLI TETAP
+========================================= */
 
-/* SECTION UMUM */
 .explore-section,
 .tentang-section {
     padding: 75px 0 !important;
-}
-
-.explore-section {
-    background: #f5f9fd !important;
 }
 
 .section-badge {
@@ -2494,12 +2478,14 @@ body.landing-body {
     font-weight: 800;
 }
 
-/* KARTU FITUR */
+/* =========================================
+   KARTU FITUR
+========================================= */
+
 .explore-feature-card,
 .stat-card,
 .schedule-public-card,
 .posyandu-landing-card {
-    background: white !important;
     border: 1px solid #e8f0f7 !important;
     border-radius: var(--radius) !important;
     box-shadow: var(--shadow);
@@ -2523,7 +2509,10 @@ body.landing-body {
     font-size: 25px;
 }
 
-/* KARTU POSYANDU */
+/* =========================================
+   KARTU POSYANDU
+========================================= */
+
 .posyandu-landing-card {
     overflow: hidden;
 }
@@ -2542,13 +2531,22 @@ body.landing-body {
     color: var(--primary);
     border-radius: 18px;
     font-size: 23px;
+    box-shadow: 0 7px 15px rgba(23,105,170,.12);
+    transition: .3s;
+}
+
+.posyandu-landing-card:hover .posyandu-icon {
+    transform: rotate(-6deg) scale(1.08);
 }
 
 .posyandu-landing-card h6 {
     font-weight: 700;
 }
 
-/* JADWAL */
+/* =========================================
+   JADWAL
+========================================= */
+
 .schedule-public-card {
     padding: 22px !important;
 }
@@ -2559,7 +2557,10 @@ body.landing-body {
     font-weight: 700;
 }
 
-/* MODAL */
+/* =========================================
+   MODAL
+========================================= */
+
 .posyandu-modal-content {
     border: none !important;
     border-radius: 24px !important;
@@ -2568,33 +2569,35 @@ body.landing-body {
 }
 
 .posyandu-modal-content .modal-header {
-    background: linear-gradient(120deg, #103b68, #168eb9);
-    color: white;
     padding: 22px;
 }
 
 .posyandu-modal-content .modal-title {
-    color: white;
     font-weight: 700;
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+   BACKGROUND ASLI TETAP
+========================================= */
+
 .app-footer {
-    background: #103b68 !important;
-    color: #d9eafa;
     padding: 45px 0 25px;
 }
 
 .app-footer a {
-    color: white;
     text-decoration: none;
+    transition: .3s;
 }
 
 .app-footer a:hover {
-    color: #65ddf5;
+    opacity: .75;
 }
 
-/* RESPONSIVE TABLET */
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
 @media (max-width: 991px) {
     .hero-modern-section {
         padding: 70px 0;
@@ -2607,9 +2610,16 @@ body.landing-body {
     .hero-quick-card {
         margin-top: 15px;
     }
+
+    .landing-navbar .nav-link {
+        margin-top: 5px;
+    }
 }
 
-/* RESPONSIVE HP */
+/* =========================================
+   RESPONSIVE HP
+========================================= */
+
 @media (max-width: 576px) {
     .landing-navbar {
         padding: 10px 0;
@@ -2648,5 +2658,33 @@ body.landing-body {
 
     .posyandu-landing-card .card-body {
         padding: 18px 10px;
+    }
+
+    .posyandu-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   LAYAR SANGAT KECIL
+========================================= */
+
+@media (max-width: 380px) {
+    .hero-modern-title {
+        font-size: 29px;
+    }
+
+    .hero-modern-desc {
+        font-size: 12px;
+    }
+
+    .hero-pill-badge {
+        font-size: 10px;
+    }
+
+    .hero-stat-glass {
+        padding: 9px !important;
     }
 }
