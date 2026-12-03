@@ -173,14 +173,14 @@ if ($resG) {
       <div class="col-lg-7 hero-new-copy">
         <div class="hero-pill-badge">
           <span class="hero-pill-dot"></span>
-          <span>Portal Resmi Posyandu Desa Tropodo</span>
+          <span>Informasi kesehatan keluarga Desa Tropodo</span>
         </div>
         <h1 class="hero-modern-title">
-          Pusat Informasi<br>
-          <span class="hero-highlight">Posyandu Desa Tropodo</span>
+          Sehat dimulai dari<br>
+          <span class="hero-highlight">yang paling dekat.</span>
         </h1>
         <p class="hero-modern-desc">
-          Platform terpadu untuk informasi pelayanan, jadwal pemeriksaan, pemantauan balita, ibu hamil, lansia, serta kegiatan Posyandu di seluruh wilayah Desa Tropodo.
+          Temukan jadwal layanan, pantau perkembangan kesehatan keluarga, dan kenali wilayah Posyandu Tropodo melalui satu layanan yang sederhana.
         </p>
 
         <div class="d-flex flex-wrap gap-3">
