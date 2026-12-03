@@ -3104,3 +3104,179 @@ body.landing-body {
         padding: 14px 12px !important;
     }
 }
+
+/* ===== 3D motion & entrance effects ===== */
+.hero-modern-section {
+    isolation: isolate;
+    perspective: 1200px;
+}
+
+.hero-modern-section .hero-pill-badge,
+.hero-modern-section .hero-modern-title,
+.hero-modern-section .hero-modern-desc,
+.hero-modern-section .d-flex.gap-3,
+.hero-modern-section .hero-stat-glass,
+.hero-modern-section .hero-day-panel {
+    opacity: 0;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+}
+
+.landing-ready .hero-modern-section .hero-pill-badge {
+    animation: tropodoEnterLeft 0.65s 0.08s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.landing-ready .hero-modern-section .hero-modern-title {
+    animation: tropodoEnterLeft 0.72s 0.18s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.landing-ready .hero-modern-section .hero-modern-desc {
+    animation: tropodoEnterLeft 0.72s 0.28s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.landing-ready .hero-modern-section .d-flex.gap-3 {
+    animation: tropodoEnterLeft 0.72s 0.38s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.landing-ready .hero-modern-section .hero-stat-glass {
+    animation: tropodoCardRise 0.65s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.landing-ready .hero-modern-section .col-6:nth-child(1) .hero-stat-glass { animation-delay: 0.48s; }
+.landing-ready .hero-modern-section .col-6:nth-child(2) .hero-stat-glass { animation-delay: 0.56s; }
+.landing-ready .hero-modern-section .col-6:nth-child(3) .hero-stat-glass { animation-delay: 0.64s; }
+.landing-ready .hero-modern-section .col-6:nth-child(4) .hero-stat-glass { animation-delay: 0.72s; }
+.landing-ready .hero-modern-section .hero-day-panel {
+    animation: tropodoPanelEnter 0.9s 0.24s cubic-bezier(.16,.78,.26,1) forwards;
+}
+
+.hero-modern-section::before {
+    animation: tropodoOrbit 14s ease-in-out infinite alternate;
+}
+.hero-pill-dot {
+    animation: tropodoPulse 1.8s ease-in-out infinite;
+}
+.day-panel-status i {
+    animation: tropodoStatusPulse 1.5s ease-in-out infinite;
+}
+.day-panel-focus-icon {
+    animation: tropodoFloat 3.2s ease-in-out infinite;
+}
+
+.hero-stat-glass,
+.hero-day-panel,
+.explore-feature-card,
+.stat-card,
+.posyandu-landing-card {
+    transform-style: preserve-3d;
+    transition:
+        transform 0.28s cubic-bezier(.2,.75,.25,1),
+        box-shadow 0.28s ease,
+        border-color 0.28s ease;
+}
+
+.hero-stat-glass:hover,
+.explore-feature-card:hover,
+.stat-card:hover,
+.posyandu-landing-card:hover {
+    box-shadow: 0 18px 38px rgba(18, 59, 112, 0.16);
+}
+
+.hero-stat-glass i,
+.hero-stat-value,
+.hero-stat-label {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-stat-glass:hover i {
+    transform: translateZ(18px) scale(1.08);
+}
+
+.hero-day-panel .day-panel-focus,
+.hero-day-panel .day-panel-links {
+    transform: translateZ(12px);
+}
+
+.explore-feature-card .explore-icon-box {
+    transition: transform 0.28s cubic-bezier(.2,.75,.25,1);
+}
+
+.explore-feature-card:hover .explore-icon-box {
+    transform: translateZ(24px) rotate(-5deg) scale(1.07);
+}
+
+.explore-feature-card,
+.stat-card,
+.posyandu-landing-card {
+    opacity: 0;
+}
+
+.landing-ready .explore-feature-card,
+.landing-ready .stat-card,
+.landing-ready .posyandu-landing-card {
+    animation: tropodoSectionRise 0.72s cubic-bezier(.2,.75,.25,1) forwards;
+}
+
+@keyframes tropodoEnterLeft {
+    from { opacity: 0; transform: translate3d(-24px, 16px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes tropodoPanelEnter {
+    from { opacity: 0; transform: translate3d(36px, 24px, -40px) rotateY(-10deg) rotateX(4deg); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0) rotateX(0); }
+}
+
+@keyframes tropodoCardRise {
+    from { opacity: 0; transform: translate3d(0, 18px, -18px) scale(.96); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes tropodoSectionRise {
+    from { opacity: 0; transform: translate3d(0, 24px, -20px) rotateX(4deg); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0); }
+}
+
+@keyframes tropodoOrbit {
+    from { transform: translate3d(0, 0, 0) rotate(0deg); }
+    to { transform: translate3d(-22px, 16px, 0) rotate(8deg); }
+}
+
+@keyframes tropodoPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.10); }
+    50% { transform: scale(.82); box-shadow: 0 0 0 8px rgba(96, 165, 250, 0.04); }
+}
+
+@keyframes tropodoStatusPulse {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 0 rgba(134, 239, 172, 0)); }
+    50% { opacity: .65; filter: drop-shadow(0 0 5px rgba(134, 239, 172, .8)); }
+}
+
+@keyframes tropodoFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(3deg); }
+}
+
+@media (max-width: 991.98px) {
+    .hero-modern-section {
+        perspective: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-modern-section *,
+    .explore-feature-card,
+    .stat-card,
+    .posyandu-landing-card {
+        animation: none !important;
+        transition: none !important;
+    }
+    .hero-modern-section .hero-pill-badge,
+    .hero-modern-section .hero-modern-title,
+    .hero-modern-section .hero-modern-desc,
+    .hero-modern-section .d-flex.gap-3,
+    .hero-modern-section .hero-stat-glass,
+    .hero-modern-section .hero-day-panel,
+    .explore-feature-card,
+    .stat-card,
+    .posyandu-landing-card {
+        opacity: 1;
+        transform: none;
+    }
+}
