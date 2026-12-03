@@ -171,8 +171,8 @@ if ($resG) {
           <span>Informasi kesehatan keluarga Desa Tropodo</span>
         </div>
         <h1 class="hero-modern-title">
-          Sehat dimulai dari<br>
-          <span class="hero-highlight">yang paling dekat.</span>
+          Selamat datang di<br>
+          <span class="hero-highlight">Posyandu Desa Tropodo.</span>
         </h1>
         <p class="hero-modern-desc">
           Temukan jadwal layanan, pantau perkembangan kesehatan keluarga, dan kenali wilayah Posyandu Tropodo melalui satu layanan yang sederhana.
