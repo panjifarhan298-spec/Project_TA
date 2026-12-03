@@ -163,12 +163,12 @@ if ($resG) {
       <!-- Kiri: Sambutan, CTA, & 4 Stat Glass Cards -->
       <div class="col-lg-7">
         <div class="hero-pill-badge">
-          <i class="fa-solid fa-heart-pulse text-info"></i>
-          <span>Pelayanan Kesehatan Masyarakat Desa</span>
+          <span class="hero-pill-dot"></span>
+          <span>Portal kesehatan warga Tropodo</span>
         </div>
         <h1 class="hero-modern-title">
-          Selamat Datang di <br class="d-none d-sm-inline">
-          <span class="hero-highlight">Posyandu Tropodo</span> untuk keluarga sehat.
+          Wujudkan keluarga sehat,<br>
+          <span class="hero-highlight">mulai dari lingkungan.</span>
         </h1>
         <p class="hero-modern-desc">
           Informasi pelayanan, jadwal kegiatan, pemantauan balita, ibu hamil, lansia, serta ringkasan 8 wilayah posyandu tersedia melalui menu navigasi atau pintasan di bawah ini.
@@ -226,32 +226,34 @@ if ($resG) {
 
       <!-- Kanan: Card Glass Layanan Cepat -->
       <div class="col-lg-5">
-        <div class="hero-quick-card">
-          <div class="hero-quick-eyebrow">Layanan Cepat</div>
-          <h2 class="hero-quick-title">Semua informasi dalam satu tempat</h2>
-          <p class="hero-quick-sub">Akses layanan posyandu dengan lebih mudah dan terarah.</p>
-
-          <div class="d-grid gap-3">
-            <a href="#jadwal" class="hero-quick-item">
-              <div class="hero-quick-icon"><i class="fa-regular fa-calendar-days"></i></div>
-              <div>
-                <div class="fw-semibold" style="font-size: 0.9rem;">Jadwal kegiatan</div>
-                <div style="font-size: 0.76rem; color: rgba(226, 232, 240, 0.78);">Pantau agenda pemeriksaan terdekat.</div>
-              </div>
+        <div class="hero-quick-card hero-community-card">
+          <div class="community-card-head">
+            <div>
+              <span class="hero-quick-eyebrow">Pusat layanan warga</span>
+              <h2 class="hero-quick-title">Apa yang ingin dilihat?</h2>
+            </div>
+            <div class="community-card-mark"><i class="fa-solid fa-leaf"></i></div>
+          </div>
+          <div class="community-quick-grid">
+            <a href="#jadwal" class="community-quick-item">
+              <i class="fa-regular fa-calendar-days"></i>
+              <span>Jadwal</span>
+              <small><?= $totalJadwalMendatang ?> agenda aktif</small>
             </a>
-            <a href="#posyandu" class="hero-quick-item">
-              <div class="hero-quick-icon" style="background: rgba(74, 222, 128, 0.2); color: #86efac;"><i class="fa-solid fa-house-medical"></i></div>
-              <div>
-                <div class="fw-semibold" style="font-size: 0.9rem;">8 Wilayah Posyandu</div>
-                <div style="font-size: 0.76rem; color: rgba(226, 232, 240, 0.78);">Ringkasan data &amp; grafik pertumbuhan.</div>
-              </div>
+            <a href="#posyandu" class="community-quick-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Posyandu</span>
+              <small>8 wilayah Tropodo</small>
             </a>
-            <a href="#tentang" class="hero-quick-item">
-              <div class="hero-quick-icon" style="background: rgba(250, 204, 21, 0.2); color: #fde047;"><i class="fa-solid fa-bullhorn"></i></div>
-              <div>
-                <div class="fw-semibold" style="font-size: 0.9rem;">Informasi &amp; profil</div>
-                <div style="font-size: 0.76rem; color: rgba(226, 232, 240, 0.78);">Kenali layanan kesehatan Posyandu Tropodo.</div>
-              </div>
+            <a href="#kategori" class="community-quick-item">
+              <i class="fa-solid fa-heart-pulse"></i>
+              <span>Layanan</span>
+              <small>Balita, bumil, lansia</small>
+            </a>
+            <a href="#tentang" class="community-quick-item">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>Profil</span>
+              <small>Tentang posyandu</small>
             </a>
           </div>
         </div>
