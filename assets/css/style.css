@@ -2251,3 +2251,402 @@ img, canvas, video { max-width: 100%; height: auto; }
     height: 36px;
   }
 }
+
+
+/* =========================================
+   POSYANDU TROPO﻿DO - DESAIN ALTERNATIF
+   Clean Blue / Modern / Responsive
+========================================= */
+
+:root {
+    --primary: #1769aa;
+    --primary-dark: #103b68;
+    --secondary: #39b8d8;
+    --light-blue: #eaf6ff;
+    --soft-blue: #f4faff;
+    --dark: #17324d;
+    --muted: #71849a;
+    --white: #ffffff;
+    --radius: 22px;
+    --shadow: 0 12px 35px rgba(24, 83, 130, .10);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.landing-body {
+    background: #f5f9fd;
+    color: var(--dark);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVBAR */
+.landing-navbar {
+    background: rgba(255,255,255,.96) !important;
+    padding: 15px 0;
+    box-shadow: 0 4px 20px rgba(20,60,100,.06);
+    border-bottom: 1px solid #e9f1f8;
+}
+
+.landing-navbar .container {
+    max-width: 1240px;
+}
+
+.landing-navbar .nav-link {
+    color: #526b82 !important;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 10px 16px !important;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.landing-navbar .nav-link:hover,
+.landing-navbar .nav-pill-active {
+    background: var(--light-blue);
+    color: var(--primary) !important;
+}
+
+.nav-login-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+}
+
+/* HERO */
+.hero-modern-section {
+    position: relative;
+    overflow: hidden;
+    padding: 90px 0 85px;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(67,198,232,.30), transparent 27%),
+        radial-gradient(circle at 5% 95%, rgba(65,145,220,.22), transparent 30%),
+        linear-gradient(125deg, #103b68 0%, #1769aa 58%, #168eb9 100%);
+    color: white;
+}
+
+.hero-modern-section::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    right: -130px;
+    top: -180px;
+}
+
+.hero-modern-section::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    left: -100px;
+    bottom: -150px;
+}
+
+.hero-modern-section .container {
+    max-width: 1240px;
+}
+
+.hero-new-layout {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+    font-size: 12px;
+    color: #e8f8ff;
+    margin-bottom: 22px;
+}
+
+.hero-pill-dot {
+    width: 8px;
+    height: 8px;
+    background: #55e5cf;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #55e5cf;
+}
+
+.hero-modern-title {
+    font-size: clamp(34px, 4.5vw, 57px);
+    line-height: 1.17;
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    color: white;
+    max-width: 700px;
+    margin-bottom: 22px;
+}
+
+.hero-highlight {
+    color: #65ddf5;
+}
+
+.hero-modern-desc {
+    color: #d7eafa;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 570px;
+    margin-bottom: 28px;
+}
+
+/* TOMBOL HERO */
+.hero-modern-section .btn {
+    border-radius: 13px;
+    padding: 12px 21px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.hero-modern-section .btn:hover {
+    transform: translateY(-3px);
+}
+
+/* PANEL LAYANAN */
+.hero-quick-card {
+    background: rgba(255,255,255,.13) !important;
+    border: 1px solid rgba(255,255,255,.25) !important;
+    border-radius: 25px !important;
+    padding: 27px !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,.13);
+    backdrop-filter: blur(15px);
+    color: white;
+}
+
+.hero-quick-card h3,
+.hero-quick-card h4,
+.hero-quick-card h5,
+.hero-quick-card h6 {
+    color: white;
+}
+
+.hero-quick-card p,
+.hero-quick-card small {
+    color: #d9efff;
+}
+
+.hero-quick-card > div {
+    border-radius: 15px;
+}
+
+/* STATISTIK */
+.hero-stat-glass {
+    background: rgba(255,255,255,.13) !important;
+    border: 1px solid rgba(255,255,255,.19) !important;
+    border-radius: 17px !important;
+    padding: 17px !important;
+    backdrop-filter: blur(10px);
+    transition: .3s;
+}
+
+.hero-stat-glass:hover {
+    background: rgba(255,255,255,.22) !important;
+    transform: translateY(-5px);
+}
+
+.hero-stat-glass strong,
+.hero-stat-glass b {
+    color: white;
+}
+
+/* SECTION UMUM */
+.explore-section,
+.tentang-section {
+    padding: 75px 0 !important;
+}
+
+.explore-section {
+    background: #f5f9fd !important;
+}
+
+.section-badge {
+    display: inline-block;
+    background: #e2f4ff;
+    color: var(--primary);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.explore-section h2,
+.explore-section h3,
+.tentang-section h2,
+.tentang-section h3 {
+    color: var(--dark);
+    font-weight: 800;
+}
+
+/* KARTU FITUR */
+.explore-feature-card,
+.stat-card,
+.schedule-public-card,
+.posyandu-landing-card {
+    background: white !important;
+    border: 1px solid #e8f0f7 !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.explore-feature-card:hover,
+.stat-card:hover,
+.schedule-public-card:hover,
+.posyandu-landing-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(24,83,130,.15);
+}
+
+.explore-feature-card {
+    padding: 25px !important;
+}
+
+.explore-feature-card i {
+    color: var(--primary);
+    font-size: 25px;
+}
+
+/* KARTU POSYANDU */
+.posyandu-landing-card {
+    overflow: hidden;
+}
+
+.posyandu-landing-card .card-body {
+    padding: 25px 16px;
+}
+
+.posyandu-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 15px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #e2f5ff, #c8e9ff);
+    color: var(--primary);
+    border-radius: 18px;
+    font-size: 23px;
+}
+
+.posyandu-landing-card h6 {
+    font-weight: 700;
+}
+
+/* JADWAL */
+.schedule-public-card {
+    padding: 22px !important;
+}
+
+.schedule-public-card h5,
+.schedule-public-card h6 {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+/* MODAL */
+.posyandu-modal-content {
+    border: none !important;
+    border-radius: 24px !important;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.15);
+}
+
+.posyandu-modal-content .modal-header {
+    background: linear-gradient(120deg, #103b68, #168eb9);
+    color: white;
+    padding: 22px;
+}
+
+.posyandu-modal-content .modal-title {
+    color: white;
+    font-weight: 700;
+}
+
+/* FOOTER */
+.app-footer {
+    background: #103b68 !important;
+    color: #d9eafa;
+    padding: 45px 0 25px;
+}
+
+.app-footer a {
+    color: white;
+    text-decoration: none;
+}
+
+.app-footer a:hover {
+    color: #65ddf5;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 991px) {
+    .hero-modern-section {
+        padding: 70px 0;
+    }
+
+    .hero-modern-title {
+        font-size: 42px;
+    }
+
+    .hero-quick-card {
+        margin-top: 15px;
+    }
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 576px) {
+    .landing-navbar {
+        padding: 10px 0;
+    }
+
+    .hero-modern-section {
+        padding: 55px 0 50px;
+    }
+
+    .hero-modern-title {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    .hero-modern-desc {
+        font-size: 13px;
+    }
+
+    .hero-quick-card {
+        padding: 19px !important;
+        border-radius: 19px !important;
+    }
+
+    .hero-stat-glass {
+        padding: 12px !important;
+    }
+
+    .explore-section,
+    .tentang-section {
+        padding: 50px 0 !important;
+    }
+
+    .explore-feature-card {
+        padding: 18px !important;
+    }
+
+    .posyandu-landing-card .card-body {
+        padding: 18px 10px;
+    }
+}
