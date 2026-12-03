@@ -120,6 +120,13 @@ if ($resG) {
 </head>
 <body class="landing-body">
 
+<div class="official-top-strip">
+  <div class="container d-flex justify-content-between align-items-center">
+    <span><i class="fa-solid fa-shield-halved me-1"></i> Portal layanan Desa Tropodo</span>
+    <span class="official-strip-right"><i class="fa-solid fa-circle me-1"></i> Informasi pelayanan aktif</span>
+  </div>
+</div>
+
 <div class="hero-splash-screen" id="heroSplashScreen" role="status" aria-label="Memuat Posyandu Tropodo">
   <div class="hero-splash-logo">
     <img src="assets/img/logo-sidoarjo.png" alt="Lambang Kabupaten Sidoarjo">
@@ -132,9 +139,12 @@ if ($resG) {
 
 <nav class="navbar navbar-expand-lg landing-navbar sticky-top">
   <div class="container">
-    <a class="navbar-brand app-brand fw-bold" href="index.php" style="color: #0f172a !important; font-size: 1.02rem;">
+    <a class="navbar-brand app-brand fw-bold official-brand" href="index.php" style="color: #0f172a !important; font-size: 1.02rem;">
       <img class="app-brand-logo" src="assets/img/logo-sidoarjo.png" alt="Lambang Kabupaten Sidoarjo">
-      <span>Posyandu Tropodo</span>
+      <span>
+        <strong>Posyandu Tropodo</strong>
+        <small>Sistem Informasi Kesehatan Desa</small>
+      </span>
     </a>
     <div class="d-flex align-items-center gap-2 order-lg-3 ms-lg-3">
       <a href="login.php" class="nav-login-icon" title="Masuk ke Sistem" aria-label="Masuk ke Sistem">
@@ -164,11 +174,11 @@ if ($resG) {
       <div class="col-lg-7 hero-new-copy">
         <div class="hero-pill-badge">
           <span class="hero-pill-dot"></span>
-          <span>Satu layanan untuk semua keluarga</span>
+          <span>Portal Informasi Posyandu Tropodo</span>
         </div>
         <h1 class="hero-modern-title">
-          Tumbuh sehat,<br>
-          <span class="hero-highlight">bersama Posyandu Tropodo.</span>
+          Pusat Informasi<br>
+          <span class="hero-highlight">Kesehatan Keluarga Tropodo</span>
         </h1>
         <p class="hero-modern-desc">
           Temukan jadwal pemeriksaan, layanan kesehatan keluarga, dan informasi setiap wilayah Posyandu dalam satu tampilan yang mudah digunakan.
@@ -226,44 +236,17 @@ if ($resG) {
 
       <!-- Kanan: Card Glass Layanan Cepat -->
       <div class="col-lg-5 hero-new-panel-wrap">
-        <div class="hero-service-board" aria-label="Ringkasan layanan Posyandu">
-          <div class="service-board-orbit orbit-one"></div>
-          <div class="service-board-orbit orbit-two"></div>
-          <div class="service-board-head">
-            <div>
-              <span>PUSAT INFORMASI</span>
-              <strong>Posyandu Tropodo</strong>
-            </div>
-            <div class="service-board-live"><i class="fa-solid fa-circle"></i> Siaga</div>
+        <div class="hero-feature-panel" aria-label="Informasi layanan Posyandu">
+          <div class="hero-feature-photo">
+            <img src="assets/img/tropodo-community.jpg" alt="Pelayanan masyarakat Posyandu Tropodo">
+            <div class="hero-feature-badge"><i class="fa-solid fa-house-medical me-1"></i> POSYANDU</div>
           </div>
-
-          <div class="service-board-main">
-            <div class="service-board-main-icon">
-              <i class="fa-solid fa-location-dot"></i>
-            </div>
+          <div class="hero-feature-caption">
+            <div class="hero-feature-icon"><i class="fa-solid fa-heart-pulse"></i></div>
             <div>
-              <span>Wilayah terpadu</span>
-              <strong>8 Posyandu</strong>
-              <small>Melayani keluarga Desa Tropodo</small>
+              <strong>Layanan Posyandu Terpadu</strong>
+              <span>Pemantauan balita, ibu hamil, dan lansia di Desa Tropodo</span>
             </div>
-          </div>
-
-          <div class="service-board-menu">
-            <a href="#jadwal">
-              <i class="fa-regular fa-calendar-days"></i>
-              <span><strong>Jadwal</strong><small><?= $totalJadwalMendatang ?> agenda aktif</small></span>
-              <b><i class="fa-solid fa-arrow-right"></i></b>
-            </a>
-            <a href="#posyandu">
-              <i class="fa-solid fa-house-medical"></i>
-              <span><strong>Data wilayah</strong><small>Pilih salah satu posyandu</small></span>
-              <b><i class="fa-solid fa-arrow-right"></i></b>
-            </a>
-            <a href="#kategori">
-              <i class="fa-solid fa-hand-holding-heart"></i>
-              <span><strong>Layanan sehat</strong><small>Balita, bumil &amp; lansia</small></span>
-              <b><i class="fa-solid fa-arrow-right"></i></b>
-            </a>
           </div>
         </div>
       </div>
