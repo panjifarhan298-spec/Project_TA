@@ -98,7 +98,7 @@ require_once 'includes/navbar.php';
             <i class="fa-solid fa-baby"></i>
           </div>
         </div>
-        <div class="stat-number-large mb-1" style="color: #123B70; font-size: 2.1rem; font-weight: 700;"><?= $totalBalita ?></div>
+        <div class="stat-number-large mb-1" style="color: #8E4A64; font-size: 2.1rem; font-weight: 700;"><?= $totalBalita ?></div>
         <div class="text-success small fw-semibold mt-2 d-flex align-items-center gap-1">
           <i class="fa-solid fa-circle-check"></i> <span>Data terpantau aktif</span>
         </div>
@@ -114,7 +114,7 @@ require_once 'includes/navbar.php';
             <i class="fa-solid fa-person-pregnant"></i>
           </div>
         </div>
-        <div class="stat-number-large mb-1" style="color: #123B70; font-size: 2.1rem; font-weight: 700;"><?= $totalBumil ?></div>
+        <div class="stat-number-large mb-1" style="color: #8E4A64; font-size: 2.1rem; font-weight: 700;"><?= $totalBumil ?></div>
         <div class="text-success small fw-semibold mt-2 d-flex align-items-center gap-1">
           <i class="fa-solid fa-circle-check"></i> <span>Data terpantau aktif</span>
         </div>
@@ -130,7 +130,7 @@ require_once 'includes/navbar.php';
             <i class="fa-solid fa-person-cane"></i>
           </div>
         </div>
-        <div class="stat-number-large mb-1" style="color: #123B70; font-size: 2.1rem; font-weight: 700;"><?= $totalLansia ?></div>
+        <div class="stat-number-large mb-1" style="color: #8E4A64; font-size: 2.1rem; font-weight: 700;"><?= $totalLansia ?></div>
         <div class="text-success small fw-semibold mt-2 d-flex align-items-center gap-1">
           <i class="fa-solid fa-circle-check"></i> <span>Data terpantau aktif</span>
         </div>
@@ -146,7 +146,7 @@ require_once 'includes/navbar.php';
             <i class="fa-solid fa-child-reaching"></i>
           </div>
         </div>
-        <div class="stat-number-large mb-1" style="color: #123B70; font-size: 2.1rem; font-weight: 700;"><?= $totalPemeriksaanBalita ?></div>
+        <div class="stat-number-large mb-1" style="color: #8E4A64; font-size: 2.1rem; font-weight: 700;"><?= $totalPemeriksaanBalita ?></div>
         <div class="text-success small fw-semibold mt-2 d-flex align-items-center gap-1">
           <i class="fa-solid fa-circle-check"></i> <span>Riwayat pengukuran balita</span>
         </div>
@@ -162,7 +162,7 @@ require_once 'includes/navbar.php';
             <i class="fa-solid fa-person-pregnant"></i>
           </div>
         </div>
-        <div class="stat-number-large mb-1" style="color: #123B70; font-size: 2.1rem; font-weight: 700;"><?= $totalPemeriksaanBumil ?></div>
+        <div class="stat-number-large mb-1" style="color: #8E4A64; font-size: 2.1rem; font-weight: 700;"><?= $totalPemeriksaanBumil ?></div>
         <div class="text-success small fw-semibold mt-2 d-flex align-items-center gap-1">
           <i class="fa-solid fa-circle-check"></i> <span>Data dengan tanggal pemeriksaan</span>
         </div>
@@ -178,7 +178,7 @@ require_once 'includes/navbar.php';
             <i class="fa-solid fa-person-cane"></i>
           </div>
         </div>
-        <div class="stat-number-large mb-1" style="color: #123B70; font-size: 2.1rem; font-weight: 700;"><?= $totalPemeriksaanLansia ?></div>
+        <div class="stat-number-large mb-1" style="color: #8E4A64; font-size: 2.1rem; font-weight: 700;"><?= $totalPemeriksaanLansia ?></div>
         <div class="text-success small fw-semibold mt-2 d-flex align-items-center gap-1">
           <i class="fa-solid fa-circle-check"></i> <span>Data dengan tanggal pemeriksaan</span>
         </div>
@@ -192,8 +192,8 @@ require_once 'includes/navbar.php';
     <div class="col-12 col-lg-8">
       <div class="chart-card bg-white p-4 rounded-3 shadow-sm border h-100">
         <div class="d-flex align-items-center gap-2 mb-1">
-          <i class="fa-solid fa-chart-pie" style="color: #60A5FA; font-size: 1.15rem;"></i>
-          <h5 class="fw-bold mb-0" style="color: #123B70;">Statistik Data Warga</h5>
+          <i class="fa-solid fa-chart-pie" style="color: #F49FB5; font-size: 1.15rem;"></i>
+          <h5 class="fw-bold mb-0" style="color: #8E4A64;">Statistik Data Warga</h5>
         </div>
         <p class="text-muted small mb-4">Jumlah warga dan pemeriksaan Balita, Ibu Hamil, serta Lansia di Posyandu Tropodo.</p>
         <canvas id="chartStatistikWarga" height="230"></canvas>
@@ -205,7 +205,7 @@ require_once 'includes/navbar.php';
       <div class="chart-card bg-white p-4 rounded-3 shadow-sm border h-100">
         <div class="d-flex align-items-center gap-2 mb-3">
           <span class="fs-5" style="color: #F59E0B;">⚡</span>
-          <h5 class="fw-bold mb-0" style="color: #123B70;">Akses Cepat</h5>
+          <h5 class="fw-bold mb-0" style="color: #8E4A64;">Akses Cepat</h5>
         </div>
 
         <div class="d-flex flex-column gap-3 mt-4">
@@ -243,11 +243,11 @@ new Chart(ctx, {
       label: 'Jumlah Warga / Pemeriksaan',
       data: [<?= $totalBalita ?>, <?= $totalBumil ?>, <?= $totalLansia ?>, <?= $totalPemeriksaanBalita ?>, <?= $totalPemeriksaanBumil ?>, <?= $totalPemeriksaanLansia ?>],
       backgroundColor: [
-        '#60A5FA', // Biru muda
+        '#F49FB5', // Biru muda
         '#10B981', // Hijau
         '#F59E0B', // Kuning/Amber
-        '#06B6D4', // Cyan
-        '#059669', // Hijau tua
+        '#F8A5BF', // Cyan
+        '#B7657F', // Hijau tua
         '#D97706'  // Oranye tua
       ],
       borderRadius: 8,

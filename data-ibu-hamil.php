@@ -53,7 +53,7 @@ require_once 'includes/navbar.php';
 <main class="container-fluid px-3 px-lg-4 py-4">
   <div class="page-heading mb-4 d-flex flex-wrap justify-content-between align-items-end gap-2">
     <div>
-      <h4 class="fw-bold mb-0" style="color: #123B70;"><i class="fa-solid fa-person-pregnant me-2" style="color: #60A5FA;"></i>Data Ibu Hamil</h4>
+      <h4 class="fw-bold mb-0" style="color: #8E4A64;"><i class="fa-solid fa-person-pregnant me-2" style="color: #F49FB5;"></i>Data Ibu Hamil</h4>
       <p class="text-muted small mb-0">Pengelolaan data kehamilan, lingkar lengan (LiLA), lingkar kepala, dan pemeriksaan Posyandu</p>
     </div>
     <div class="d-flex gap-2 flex-wrap">
@@ -179,7 +179,7 @@ require_once 'includes/navbar.php';
             <tr>
               <td colspan="17" class="text-center text-muted py-4">
                 <i class="fa-solid fa-inbox fa-2x mb-2 d-block opacity-50"></i>
-                Belum ada data ibu hamil. <a href="tambah-ibu-hamil.php" class="fw-semibold" style="color: #60A5FA;">Tambah data baru</a>
+                Belum ada data ibu hamil. <a href="tambah-ibu-hamil.php" class="fw-semibold" style="color: #F49FB5;">Tambah data baru</a>
               </td>
             </tr>
           <?php endif; ?>
@@ -193,7 +193,7 @@ require_once 'includes/navbar.php';
               <td><?= $no++ ?></td>
               <td><span class="badge bg-light text-dark fw-bold border">IH-<?= str_pad($b['id'], 3, '0', STR_PAD_LEFT) ?></span></td>
               <td class="fw-semibold text-nowrap"><?= bersih($b['nik']) ?></td>
-              <td class="fw-bold text-nowrap" style="color: #123B70;"><?= bersih($b['nama']) ?></td>
+              <td class="fw-bold text-nowrap" style="color: #8E4A64;"><?= bersih($b['nama']) ?></td>
               <td class="text-nowrap"><?= $tglLahir ? date('d-m-Y', strtotime($tglLahir)) : '-' ?></td>
               <td><?= $umurDisplay ?> thn</td>
               <td class="small" style="max-width: 150px;"><?= bersih($b['alamat'] ?? '-') ?></td>
@@ -205,7 +205,7 @@ require_once 'includes/navbar.php';
                   -
                 <?php endif; ?>
               </td>
-              <td class="text-nowrap fw-semibold" style="color: #059669;"><?= !empty($b['hpl']) ? date('d-m-Y', strtotime($b['hpl'])) : '-' ?></td>
+              <td class="text-nowrap fw-semibold" style="color: #B7657F;"><?= !empty($b['hpl']) ? date('d-m-Y', strtotime($b['hpl'])) : '-' ?></td>
               <td><?= !empty($b['berat_badan'] ?? $b['berat']) ? ($b['berat_badan'] ?? $b['berat']) . ' kg' : '-' ?></td>
               <td><?= !empty($b['lingkar_kepala']) ? $b['lingkar_kepala'] . ' cm' : '-' ?></td>
               <td><?= !empty($b['lingkar_lengan']) ? $b['lingkar_lengan'] . ' cm' : '-' ?></td>

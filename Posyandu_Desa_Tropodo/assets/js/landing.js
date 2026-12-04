@@ -37,7 +37,7 @@ container.innerHTML = posyanduList.map((item, index) => `
                     <i class="fa-solid ${icons[index]}"></i>
                 </div>
 
-                <h6 class="fw-bold mb-1" style="color:#123B70;">
+                <h6 class="fw-bold mb-1" style="color:#8E4A64;">
                     ${item.nama}
                 </h6>
 
@@ -57,7 +57,7 @@ container.innerHTML = posyanduList.map((item, index) => `
                     <a href="#batasan" class="btn btn-data-link btn-data-lansia" onclick="event.stopPropagation()">Lansia</a>
                 </div>
 
-                <p class="small mt-2 mb-0 fw-semibold" style="color:#60A5FA;">
+                <p class="small mt-2 mb-0 fw-semibold" style="color:#F49FB5;">
                     <i class="fa-solid fa-chart-simple me-1"></i>Lihat Detail
                 </p>
 

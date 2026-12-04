@@ -13,10 +13,10 @@ if ($isAdminUser) {
 <section class="dashboard-shortcuts mb-4" aria-labelledby="shortcut-title">
   <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-      <h5 id="shortcut-title" class="fw-bold mb-1" style="color: #123B70;">Menu Layanan & Akses Cepat</h5>
+      <h5 id="shortcut-title" class="fw-bold mb-1" style="color: #8E4A64;">Menu Layanan & Akses Cepat</h5>
       <p class="text-muted small mb-0">Navigasi langsung ke fitur utama sistem informasi Posyandu.</p>
     </div>
-    <i class="fa-solid fa-grip" style="color: #60A5FA; font-size: 1.25rem;"></i>
+    <i class="fa-solid fa-grip" style="color: #F49FB5; font-size: 1.25rem;"></i>
   </div>
   <div class="row g-3">
     <?php foreach ($dashboardShortcuts as $shortcut): ?>

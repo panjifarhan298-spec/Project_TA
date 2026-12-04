@@ -16,7 +16,7 @@ require_once 'includes/navbar.php';
 <main class="container-fluid px-3 px-lg-4 py-4">
   <div class="page-heading mb-4 d-flex justify-content-between align-items-center">
     <div>
-      <h4 class="fw-bold mb-0" style="color: #123B70;"><i class="fa-solid fa-person-cane me-2" style="color: #60A5FA;"></i>Tambah Data Lansia</h4>
+      <h4 class="fw-bold mb-0" style="color: #8E4A64;"><i class="fa-solid fa-person-cane me-2" style="color: #F49FB5;"></i>Tambah Data Lansia</h4>
       <p class="text-muted small mb-0">Isi formulir data pemeriksaan lansia dan riwayat penyakit kronis</p>
     </div>
     <a href="data-lansia.php" class="btn btn-light"><i class="fa-solid fa-arrow-left me-1"></i> Kembali</a>

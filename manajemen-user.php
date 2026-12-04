@@ -27,7 +27,7 @@ require_once 'includes/navbar.php';
 <main class="container-fluid px-3 px-lg-4 py-4">
   <div class="page-heading mb-4 d-flex flex-wrap justify-content-between align-items-end gap-2">
     <div>
-      <h4 class="fw-bold mb-1" style="color: #123B70;"><i class="fa-solid fa-users-gear me-2" style="color: #60A5FA;"></i>Manajemen Pengguna</h4>
+      <h4 class="fw-bold mb-1" style="color: #8E4A64;"><i class="fa-solid fa-users-gear me-2" style="color: #F49FB5;"></i>Manajemen Pengguna</h4>
       <p class="text-muted small mb-0">Kelola akun Bidan dan Petugas Posyandu yang bertugas mencatat dan melayani data warga.</p>
     </div>
     <a href="tambah-user.php" class="btn btn-primary-blue btn-3d"><i class="fa-solid fa-user-plus me-1"></i> Tambah Pengguna</a>
@@ -86,7 +86,7 @@ require_once 'includes/navbar.php';
       <div class="col-12">
         <div class="chart-card text-center py-5">
           <i class="fa-solid fa-user-xmark fa-3x text-muted mb-3 opacity-50"></i>
-          <h6 class="fw-bold" style="color: #123B70;">Belum Ada Akun Bidan / Petugas</h6>
+          <h6 class="fw-bold" style="color: #8E4A64;">Belum Ada Akun Bidan / Petugas</h6>
           <p class="text-muted small mb-3">Klik tombol di bawah untuk menambahkan akun pengguna baru.</p>
           <a href="tambah-user.php" class="btn btn-primary-blue btn-3d"><i class="fa-solid fa-user-plus me-1"></i> Tambah Pengguna</a>
         </div>
@@ -96,9 +96,9 @@ require_once 'includes/navbar.php';
     <?php foreach ($daftarUser as $u): 
       $role = $u['role'];
       if ($role === 'bidan') {
-          $avatarBg = '#FCE7F3';
-          $avatarColor = '#9D174D';
-          $badgeStyle = 'background:#FCE7F3; color:#9D174D; border: 1px solid rgba(157,23,77,0.2);';
+          $avatarBg = '#FDE8EF';
+          $avatarColor = '#8E4A64';
+          $badgeStyle = 'background:#FDE8EF; color:#8E4A64; border: 1px solid rgba(157,23,77,0.2);';
           $roleIcon = 'fa-user-doctor';
           $roleLabel = 'Bidan';
       } else {
@@ -118,7 +118,7 @@ require_once 'includes/navbar.php';
                   <i class="fa-solid <?= $roleIcon ?>"></i>
                 </div>
                 <div>
-                  <h6 class="fw-bold mb-0 text-truncate" style="color: #123B70; max-width: 190px;"><?= bersih($u['nama']) ?></h6>
+                  <h6 class="fw-bold mb-0 text-truncate" style="color: #8E4A64; max-width: 190px;"><?= bersih($u['nama']) ?></h6>
                   <span class="badge" style="<?= $badgeStyle ?> font-size: 0.72rem;">
                     <i class="fa-solid <?= $roleIcon ?> me-1"></i><?= $roleLabel ?>
                   </span>

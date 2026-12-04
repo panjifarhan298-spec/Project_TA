@@ -15,7 +15,7 @@ require_once 'includes/navbar.php';
     <div>
       <div class="d-flex align-items-center gap-2 mb-1">
         <a href="manajemen-user.php" class="btn btn-sm btn-light" aria-label="Kembali ke manajemen user"><i class="fa-solid fa-arrow-left"></i></a>
-        <h4 class="fw-bold mb-0" style="color: #123B70;">Tambah Pengguna Baru</h4>
+        <h4 class="fw-bold mb-0" style="color: #8E4A64;">Tambah Pengguna Baru</h4>
       </div>
       <p class="text-muted small mb-0">Buat akun pengguna baru dengan pilihan hak akses Bidan atau Petugas.</p>
     </div>
@@ -38,9 +38,9 @@ require_once 'includes/navbar.php';
     <div class="col-lg-7">
       <div class="chart-card">
         <div class="d-flex align-items-center gap-3 mb-4">
-          <div class="user-avatar" style="background: #E0EFFE; color: #123B70;"><i class="fa-solid fa-user-plus"></i></div>
+          <div class="user-avatar" style="background: #FDE7EE; color: #8E4A64;"><i class="fa-solid fa-user-plus"></i></div>
           <div>
-            <h6 class="fw-bold mb-1" style="color: #123B70;">Data Akun Baru</h6>
+            <h6 class="fw-bold mb-1" style="color: #8E4A64;">Data Akun Baru</h6>
             <p class="small text-muted mb-0">Pastikan username unik dan belum pernah didaftarkan.</p>
           </div>
         </div>
@@ -82,7 +82,7 @@ require_once 'includes/navbar.php';
     </div>
     <div class="col-lg-5">
       <div class="chart-card h-100">
-        <h6 class="fw-bold mb-3" style="color: #123B70;"><i class="fa-solid fa-shield-halved me-1" style="color: #60A5FA;"></i> Pembagian Role Pengguna</h6>
+        <h6 class="fw-bold mb-3" style="color: #8E4A64;"><i class="fa-solid fa-shield-halved me-1" style="color: #F49FB5;"></i> Pembagian Role Pengguna</h6>
         <div class="small text-muted d-flex flex-column gap-3">
           <div class="p-2 rounded bg-light border-start border-3 border-danger">
             <strong class="text-danger d-block mb-1"><i class="fa-solid fa-user-doctor me-1"></i> 1. Bidan</strong>
