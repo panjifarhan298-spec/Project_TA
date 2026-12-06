@@ -5060,3 +5060,63 @@ body.landing-body {
         transform: none;
     }
 }
+
+/* ===== High-Contrast Hero Typography on Peach & Soft Pink Theme ===== */
+.hero-modern-section .hero-pill-badge {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(142, 74, 100, 0.22);
+    border-left: 4px solid #8E4A64;
+    color: #5C1D38;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(142, 74, 100, 0.14);
+}
+.hero-modern-section .hero-pill-dot {
+    background: #8E4A64;
+    box-shadow: 0 0 0 4px rgba(142, 74, 100, 0.16);
+}
+.hero-modern-section .hero-modern-title {
+    color: #3D1026;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.hero-modern-section .hero-highlight {
+    color: #123B70;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.hero-modern-section .hero-modern-desc {
+    color: #42192E;
+    font-weight: 500;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.hero-modern-section .btn-hero-white {
+    background: #ffffff;
+    color: #123B70;
+    border: 1px solid rgba(18, 59, 112, 0.14);
+    box-shadow: 0 10px 24px rgba(142, 74, 100, 0.18);
+}
+.hero-modern-section .btn-hero-white:hover {
+    background: #123B70;
+    color: #ffffff;
+}
+.hero-modern-section .hero-stat-glass {
+    background: rgba(255, 255, 255, 0.93);
+    border: 1px solid rgba(142, 74, 100, 0.18);
+    box-shadow: 0 10px 24px rgba(142, 74, 100, 0.12);
+}
+.hero-modern-section .hero-stat-value {
+    color: #3D1026;
+}
+.hero-modern-section .hero-stat-label {
+    color: #6B324B;
+    font-weight: 600;
+}
+.hero-modern-section .hero-stat-top i {
+    color: #8E4A64 !important;
+}
+.hero-feature-panel .hero-feature-caption strong {
+    color: #3D1026;
+}
+.hero-feature-panel .hero-feature-caption span,
+.public-summary-card p,
+.explore-card-desc {
+    color: #475569;
+}
