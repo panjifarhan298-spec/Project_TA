@@ -187,9 +187,38 @@ if (isset($_GET['error']) && $_GET['error'] === 'akses_ditolak') {
       padding: 32px 24px;
     }
   }
+  /* Palet peach, rose dan biru senada dengan halaman beranda. */
+  body.login-page-body {
+    background: linear-gradient(120deg, #fff4ef 0%, #fce5ed 55%, #f4b5c8 100%);
+  }
+  body.login-page-body .login-split-card {
+    border-color: rgba(207, 102, 142, .22);
+    box-shadow: 0 20px 45px rgba(91, 42, 68, .14), 0 4px 12px rgba(215, 111, 152, .1);
+  }
+  body.login-page-body .login-left-banner {
+    background: linear-gradient(145deg, #174a78 0%, #55304b 50%, #e879a9 100%);
+  }
+  body.login-page-body .form-control-custom {
+    border-color: rgba(215, 111, 152, .35);
+    background: #fff8f8;
+  }
+  body.login-page-body .form-control-custom:focus {
+    border-color: #d76f98;
+    box-shadow: 0 0 0 3px rgba(215, 111, 152, .2);
+  }
+  body.login-page-body .btn-login-pill {
+    background: linear-gradient(120deg, #f1adbf 0%, #d76f98 100%);
+    box-shadow: 0 6px 18px rgba(184, 79, 118, .23);
+  }
+  body.login-page-body .btn-login-pill:hover {
+    background: linear-gradient(120deg, #e99ab2 0%, #c45780 100%);
+    box-shadow: 0 10px 24px rgba(184, 79, 118, .28);
+  }
+  body.login-page-body [style*="color: #60A5FA" i] { color: #c45780 !important; }
+  body.login-page-body [style*="color: #123B70" i] { color: #174a78 !important; }
 </style>
 </head>
-<body>
+<body class="login-page-body">
 
 <div class="login-split-card">
   <!-- Kolom Kiri: Banner Gradien Biru Sidoarjo Sesuai Gambar 2 -->

@@ -118,139 +118,79 @@ if ($resG) {
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="assets/css/style.css?v=<?= file_exists(__DIR__ . '/assets/css/style.css') ? filemtime(__DIR__ . '/assets/css/style.css') : time() ?>">
 </head>
-<body class="landing-body">
+<body class="landing-body landing-reference">
 
-<div class="hero-splash-screen" id="heroSplashScreen" role="status" aria-label="Memuat Posyandu Tropodo">
-  <div class="hero-splash-logo">
-    <img src="assets/img/logo-sidoarjo.png" alt="Lambang Kabupaten Sidoarjo">
-  </div>
-  <div class="hero-splash-brand">Posyandu Tropodo</div>
-  <div class="hero-splash-place">Sistem Informasi Posyandu Tropodo</div>
-  <div class="hero-splash-loading"><span></span><span></span><span></span></div>
-  <div class="hero-splash-progress" aria-hidden="true"><span></span></div>
-</div>
-
-<nav class="navbar navbar-expand-lg landing-navbar sticky-top">
-  <div class="container">
-    <a class="navbar-brand app-brand fw-bold" href="index.php" style="color: #0f172a !important; font-size: 1.02rem;">
-      <img class="app-brand-logo" src="assets/img/logo-sidoarjo.png" alt="Lambang Kabupaten Sidoarjo">
-      <span>Posyandu Tropodo</span>
+<nav class="navbar navbar-expand-lg landing-navbar sticky-top reference-navbar">
+  <div class="container reference-container">
+    <a class="navbar-brand reference-brand" href="index.php">
+      <img src="assets/img/logo-sidoarjo.png" alt="Lambang Kabupaten Sidoarjo">
+      <span><strong>Posyandu Tropodo</strong><small>Sistem Informasi Kesehatan Desa</small></span>
     </a>
-    <div class="d-flex align-items-center gap-2 order-lg-3 ms-lg-3">
-      <a href="login.php" class="nav-login-icon" title="Masuk ke Sistem" aria-label="Masuk ke Sistem">
-        <i class="fa-solid fa-lock"></i>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLanding" aria-controls="navLanding" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-    </div>
-    <div class="collapse navbar-collapse order-lg-2" id="navLanding">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
-        <li class="nav-item"><a class="nav-link nav-pill-active" href="#beranda">Beranda</a></li>
-        <li class="nav-item"><a class="nav-link" href="#tentang">Profil</a></li>
-        <li class="nav-item"><a class="nav-link" href="#jadwal">Jadwal</a></li>
-        <li class="nav-item"><a class="nav-link" href="#kategori">Layanan</a></li>
-        <li class="nav-item"><a class="nav-link" href="#posyandu">8 Posyandu</a></li>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLanding" aria-controls="navLanding" aria-expanded="false" aria-label="Buka navigasi">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navLanding">
+      <ul class="navbar-nav ms-auto align-items-lg-center reference-nav-links">
+        <li class="nav-item"><a class="nav-link reference-nav-active" href="#beranda">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#jadwal">Jadwal Kegiatan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kategori">Panduan</a></li>
+        <li class="nav-item"><a class="nav-link reference-search" href="#posyandu" aria-label="Cari Posyandu" title="Cari Posyandu"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+        <li class="nav-item"><a href="login.php" class="btn reference-login"><i class="fa-solid fa-right-to-bracket me-2"></i>Masuk Sistem</a></li>
       </ul>
     </div>
   </div>
 </nav>
 
-<!-- ================= HERO MODERN GLASS ================= -->
-<header id="beranda" class="hero-modern-section">
-  <div class="container position-relative" style="z-index: 2;">
-    <div class="row align-items-center g-4 g-xl-5 hero-new-layout">
-      <!-- Kiri: Sambutan, CTA, & 4 Stat Glass Cards -->
-      <div class="col-lg-7 hero-new-copy">
-        <div class="hero-pill-badge">
-          <span class="hero-pill-dot"></span>
-          <span>Satu layanan untuk semua keluarga</span>
+<header id="beranda" class="reference-hero">
+  <div class="container reference-container reference-hero-inner">
+    <div class="reference-hero-copy">
+      <div class="reference-eyebrow">Informasi Kesehatan Keluarga Desa Tropodo</div>
+      <h1>Selamat datang di <span>Posyandu Desa Tropodo.</span></h1>
+      <p>Temukan jadwal layanan, pantau perkembangan kesehatan keluarga, dan kenali wilayah Posyandu Tropodo melalui satu layanan yang sederhana.</p>
+      <a href="#kategori" class="btn reference-cta"><i class="fa-solid fa-calendar-check me-2"></i>Jelajahi Layanan</a>
+    </div>
+    <div class="reference-hero-visual">
+      <div class="reference-photo-card">
+        <div class="reference-photo-wrap">
+          <img src="assets/img/tropodo-community.jpg" alt="Kegiatan layanan Posyandu bersama warga Desa Tropodo">
+          <span class="reference-photo-tag"><i class="fa-solid fa-house-medical me-1"></i>Posyandu</span>
         </div>
-        <h1 class="hero-modern-title">
-          Tumbuh sehat,<br>
-          <span class="hero-highlight">bersama Posyandu Tropodo.</span>
-        </h1>
-        <p class="hero-modern-desc">
-          Temukan jadwal pemeriksaan, layanan kesehatan keluarga, dan informasi setiap wilayah Posyandu dalam satu tampilan yang mudah digunakan.
-        </p>
-
-        <div class="d-flex flex-wrap gap-3">
-          <a href="#jadwal" class="btn btn-hero-white">
-            <i class="fa-regular fa-calendar me-2"></i>Lihat Jadwal
-          </a>
-          <a href="#posyandu" class="btn btn-hero-glass">
-            <i class="fa-solid fa-magnifying-glass me-2"></i>Cari Data Posyandu
-          </a>
-        </div>
-
-        <!-- 4 Kartu Statistik Live -->
-        <div class="row g-2 g-sm-3 mt-4 pt-2">
-          <div class="col-6 col-sm-3">
-            <div class="hero-stat-glass">
-              <div class="hero-stat-top">
-                <i class="fa-solid fa-child-reaching" style="color: #38bdf8;"></i>
-                <span class="hero-stat-value"><?= $totalBalita ?></span>
-              </div>
-              <div class="hero-stat-label">Balita terdaftar</div>
-            </div>
-          </div>
-          <div class="col-6 col-sm-3">
-            <div class="hero-stat-glass">
-              <div class="hero-stat-top">
-                <i class="fa-solid fa-person-pregnant" style="color: #4ade80;"></i>
-                <span class="hero-stat-value"><?= $totalBumil ?></span>
-              </div>
-              <div class="hero-stat-label">Ibu &amp; hamil</div>
-            </div>
-          </div>
-          <div class="col-6 col-sm-3">
-            <div class="hero-stat-glass">
-              <div class="hero-stat-top">
-                <i class="fa-solid fa-person-cane" style="color: #facc15;"></i>
-                <span class="hero-stat-value"><?= $totalLansia ?></span>
-              </div>
-              <div class="hero-stat-label">Lansia terdaftar</div>
-            </div>
-          </div>
-          <div class="col-6 col-sm-3">
-            <div class="hero-stat-glass">
-              <div class="hero-stat-top">
-                <i class="fa-regular fa-calendar-check" style="color: #7dd3fc;"></i>
-                <span class="hero-stat-value"><?= $totalJadwalMendatang ?></span>
-              </div>
-              <div class="hero-stat-label">Jadwal mendatang</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Kanan: Card Glass Layanan Cepat -->
-      <div class="col-lg-5 hero-new-panel-wrap">
-        <div class="hero-quick-card hero-community-card hero-day-panel">
-          <div class="day-panel-top">
-            <span class="hero-quick-eyebrow">Ringkasan layanan</span>
-            <span class="day-panel-status"><i class="fa-solid fa-circle"></i> Aktif</span>
-          </div>
-          <h2 class="hero-quick-title">Jelajahi Posyandu Tropodo</h2>
-
-          <div class="day-panel-focus">
-            <div class="day-panel-focus-icon"><i class="fa-solid fa-map-location-dot"></i></div>
-            <div>
-              <strong>8 wilayah pelayanan</strong>
-              <span>Temukan data dan jadwal terdekat</span>
-            </div>
-          </div>
-
-          <div class="day-panel-links">
-            <a href="#jadwal"><i class="fa-regular fa-calendar-days"></i><span>Jadwal</span><b><?= $totalJadwalMendatang ?></b></a>
-            <a href="#posyandu"><i class="fa-solid fa-location-dot"></i><span>Wilayah</span><b>8</b></a>
-            <a href="#kategori"><i class="fa-solid fa-heart-pulse"></i><span>Layanan</span><b>3</b></a>
-          </div>
+        <div class="reference-photo-caption">
+          <span class="reference-caption-icon"><i class="fa-solid fa-heart-pulse"></i></span>
+          <span><strong>Layanan Posyandu Terpadu</strong><small>Pemantauan balita, ibu hamil, dan lansia di Desa Tropodo</small></span>
         </div>
       </div>
     </div>
   </div>
 </header>
+
+<section class="reference-stats" aria-label="Ringkasan data Posyandu Tropodo">
+  <div class="container reference-container">
+    <div class="reference-stat-grid">
+      <article class="reference-stat-card reference-stat-territory">
+        <div class="reference-stat-heading"><span>Data Wilayah</span><i class="fa-solid fa-location-dot"></i></div>
+        <div class="reference-territory-values"><div><small>Jumlah Posyandu</small><strong><?= count($posyanduList) ?></strong></div><div><small>Wilayah Aktif</small><strong><?= count($posyanduList) ?></strong></div></div>
+        <p>Klasifikasi data berdasarkan wilayah pelayanan Desa Tropodo.</p>
+      </article>
+      <article class="reference-stat-card">
+        <div class="reference-stat-heading"><span>Total Data Balita</span><i class="fa-solid fa-people-group"></i></div>
+        <strong class="reference-stat-number"><?= $totalBalita ?></strong><p>Terdaftar di sistem informasi Posyandu.</p>
+      </article>
+      <article class="reference-stat-card">
+        <div class="reference-stat-heading"><span>Total Ibu Hamil</span><i class="fa-solid fa-circle-check"></i></div>
+        <strong class="reference-stat-number"><?= $totalBumil ?></strong><p>Data pemantauan ibu hamil aktif.</p>
+      </article>
+      <article class="reference-stat-card">
+        <div class="reference-stat-heading"><span>Total Data Lansia</span><i class="fa-solid fa-person-cane"></i></div>
+        <strong class="reference-stat-number"><?= $totalLansia ?></strong><p>Data pemeriksaan lansia terdaftar.</p>
+      </article>
+      <article class="reference-stat-card">
+        <div class="reference-stat-heading"><span>Jadwal Pelayanan</span><i class="fa-regular fa-clock"></i></div>
+        <strong class="reference-stat-number"><?= $totalJadwalMendatang ?></strong><p>Agenda pemeriksaan mendatang.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- ================= JELAJAHI LAYANAN ================= -->
 <section id="jelajahi" class="explore-section">
