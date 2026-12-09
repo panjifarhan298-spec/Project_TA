@@ -10,10 +10,12 @@ if ($id <= 0) {
     exit;
 }
 
-$stmt = mysqli_prepare($koneksi, "SELECT b.*, p.nama AS nama_posyandu FROM balita b JOIN posyandu p ON p.id = b.posyandu_id WHERE b.id = ?");
+$stmt = mysqli_prepare($koneksi, "SELECT b.*, p.nama AS nama_posyandu FROM balita b JOIN posyandu p ON p.id = b.posyandu_id WHERE b.id = ? AND b.kategori='balita'");
 mysqli_stmt_bind_param($stmt, "i", $id);
 mysqli_stmt_execute($stmt);
 $balita = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+if ($balita && !validasiAksesPosyandu($balita['posyandu_id'])) { header('Location: data-balita.php?error=akses_ditolak'); exit; }
 
 if (!$balita) {
     header("Location: data-balita.php");
@@ -83,7 +85,8 @@ require_once 'includes/navbar.php';
           <div class="col-6"><span class="text-muted">Nama Ayah</span><div class="fw-semibold"><?= bersih($balita["nama_ayah"] ?? "-") ?></div></div>
           <div class="col-6"><span class="text-muted">Nama Ibu</span><div class="fw-semibold"><?= bersih($balita["nama_ibu"] ?? "-") ?></div></div>
           <div class="col-6"><span class="text-muted">Posyandu</span><div class="fw-semibold"><?= bersih($balita['nama_posyandu']) ?></div></div>
-          <div class="col-6"><span class="text-muted">Status</span><div class="fw-semibold"><?= bersih($balita['status']) ?></div></div>
+          <div class="col-6"><span class="text-muted">Status Gizi</span><div class="fw-semibold"><?= bersih($balita['status']) ?></div></div>
+          <div class="col-6"><span class="text-muted">Status Balita</span><div class="fw-semibold"><?= bersih($balita['status_peserta'] ?? 'Aktif') ?></div></div>
           <div class="col-6"><span class="text-muted">Berat Terakhir</span><div class="fw-semibold"><?= $balita['berat'] ?> Kg</div></div>
           <div class="col-6"><span class="text-muted">Tinggi Terakhir</span><div class="fw-semibold"><?= $balita['tinggi'] ?> Cm</div></div>
         </div>

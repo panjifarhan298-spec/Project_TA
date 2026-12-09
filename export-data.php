@@ -10,6 +10,11 @@ if (!isset($labels[$kategori])) $kategori = 'balita';
 
 $cari = trim($_GET['cari'] ?? '');
 $pid = (int)($_GET['posyandu_id'] ?? 0);
+if (isPetugas()) {
+    $assigned = getAssignedPosyanduId();
+    if (!$assigned) { http_response_code(403); exit('Akun Petugas belum memiliki penugasan Posyandu.'); }
+    $pid = (int)$assigned;
+}
 
 header('Content-Type: application/vnd.ms-excel; charset=utf-8');
 header('Content-Disposition: attachment; filename="rekap-' . $kategori . '-' . date('Ymd-His') . '.xls"');
@@ -32,8 +37,8 @@ if ($kategori === 'lansia') {
     }
 
     echo "<table border='1'>
-    <tr><th colspan='13' style='background:#8E4A64; color:#FFFFFF; font-size:14pt;'>REKAP DATA LANSIA - POSYANDU TROPODO</th></tr>
-    <tr style='background:#FDE7EE; font-weight:bold;'>
+    <tr><th colspan='13' style='background:#123B70; color:#FFFFFF; font-size:14pt;'>REKAP DATA LANSIA - POSYANDU TROPODO</th></tr>
+    <tr style='background:#E0EFFE; font-weight:bold;'>
       <th>No</th><th>ID Lansia</th><th>NIK</th><th>Nama Lansia</th><th>Jenis Kelamin</th><th>Tanggal Lahir</th><th>Umur (Thn)</th><th>Alamat</th><th>No. Telepon</th><th>Berat (Kg)</th><th>Penyakit Kronis</th><th>Tekanan Darah</th><th>Tgl Pemeriksaan</th><th>Posyandu</th>
     </tr>";
     $no = 1;
@@ -77,8 +82,8 @@ if ($kategori === 'lansia') {
     }
 
     echo "<table border='1'>
-    <tr><th colspan='15' style='background:#8E4A64; color:#FFFFFF; font-size:14pt;'>REKAP DATA IBU HAMIL - POSYANDU TROPODO</th></tr>
-    <tr style='background:#FDE7EE; font-weight:bold;'>
+    <tr><th colspan='15' style='background:#123B70; color:#FFFFFF; font-size:14pt;'>REKAP DATA IBU HAMIL - POSYANDU TROPODO</th></tr>
+    <tr style='background:#E0EFFE; font-weight:bold;'>
       <th>No</th><th>ID Ibu Hamil</th><th>NIK</th><th>Nama Ibu Hamil</th><th>Tanggal Lahir</th><th>Umur (Thn)</th><th>Alamat</th><th>No. Telepon</th><th>Usia Kehamilan (Mgg)</th><th>HPL</th><th>Berat (Kg)</th><th>L. Kepala (Cm)</th><th>L. Lengan / LiLA (Cm)</th><th>Tekanan Darah</th><th>Tgl Pemeriksaan</th><th>Posyandu</th>
     </tr>";
     $no = 1;
@@ -116,8 +121,8 @@ if ($kategori === 'lansia') {
     $res = mysqli_query($koneksi, $sql);
 
     echo "<table border='1'>
-    <tr><th colspan='13' style='background:#8E4A64; color:#FFFFFF; font-size:14pt;'>REKAP DATA BALITA - POSYANDU TROPODO</th></tr>
-    <tr style='background:#FDE7EE; font-weight:bold;'>
+    <tr><th colspan='13' style='background:#123B70; color:#FFFFFF; font-size:14pt;'>REKAP DATA BALITA - POSYANDU TROPODO</th></tr>
+    <tr style='background:#E0EFFE; font-weight:bold;'>
       <th>No</th><th>ID Balita</th><th>NIK</th><th>Nama Balita</th><th>Jenis Kelamin</th><th>Tanggal Lahir</th><th>Umur (Bln)</th><th>Nama Ayah</th><th>Nama Ibu</th><th>Alamat</th><th>Berat (Kg)</th><th>Tinggi (Cm)</th><th>Status Gizi</th><th>Posyandu</th>
     </tr>";
     $no = 1;

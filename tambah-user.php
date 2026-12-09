@@ -4,6 +4,7 @@ require_once 'config/koneksi.php';
 require_once 'includes/functions.php';
 cekRole('admin');
 $error = $_GET['error'] ?? '';
+$countPetugas = (int)(mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM users WHERE role='petugas'"))['total'] ?? 0);
 
 $pageTitle = "Tambah Pengguna Baru";
 require_once 'includes/header.php';
@@ -15,9 +16,9 @@ require_once 'includes/navbar.php';
     <div>
       <div class="d-flex align-items-center gap-2 mb-1">
         <a href="manajemen-user.php" class="btn btn-sm btn-light" aria-label="Kembali ke manajemen user"><i class="fa-solid fa-arrow-left"></i></a>
-        <h4 class="fw-bold mb-0" style="color: #8E4A64;">Tambah Pengguna Baru</h4>
+        <h4 class="fw-bold mb-0" style="color: #123B70;">Tambah Pengguna Baru</h4>
       </div>
-      <p class="text-muted small mb-0">Buat akun pengguna baru dengan pilihan hak akses Bidan atau Petugas.</p>
+      <p class="text-muted small mb-0">Buat akun Bidan atau Petugas. Setiap akun Petugas ditugaskan ke satu Posyandu.</p>
     </div>
   </div>
 
@@ -28,6 +29,8 @@ require_once 'includes/navbar.php';
       <?php elseif ($error === 'username'): ?>Username harus berisi 3–50 karakter berupa huruf, angka, titik, garis bawah, atau tanda hubung.
       <?php elseif ($error === 'password'): ?>Password minimal 6 karakter dan konfirmasi password harus sama.
       <?php elseif ($error === 'role'): ?>Silakan pilih role user yang valid.
+      <?php elseif ($error === 'posyandu'): ?>Petugas wajib ditugaskan ke satu Posyandu yang belum memiliki petugas.
+      <?php elseif ($error === 'batas_petugas'): ?>Sudah terdapat 8 akun Petugas. Satu akun untuk setiap Posyandu.
       <?php else: ?>Data user tidak dapat disimpan. Periksa kembali isian form.
       <?php endif; ?>
       <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
@@ -38,9 +41,9 @@ require_once 'includes/navbar.php';
     <div class="col-lg-7">
       <div class="chart-card">
         <div class="d-flex align-items-center gap-3 mb-4">
-          <div class="user-avatar" style="background: #FDE7EE; color: #8E4A64;"><i class="fa-solid fa-user-plus"></i></div>
+          <div class="user-avatar" style="background: #E0EFFE; color: #123B70;"><i class="fa-solid fa-user-plus"></i></div>
           <div>
-            <h6 class="fw-bold mb-1" style="color: #8E4A64;">Data Akun Baru</h6>
+            <h6 class="fw-bold mb-1" style="color: #123B70;">Data Akun Baru</h6>
             <p class="small text-muted mb-0">Pastikan username unik dan belum pernah didaftarkan.</p>
           </div>
         </div>
@@ -58,10 +61,22 @@ require_once 'includes/navbar.php';
           <div class="mb-3">
             <label for="role" class="form-label small fw-semibold">Role / Hak Akses <span class="text-danger">*</span></label>
             <select id="role" name="role" class="form-select" required>
-              <option value="petugas" selected>Petugas (Kader / Petugas Lapangan)</option>
-              <option value="bidan">Bidan (Tenaga Kesehatan / Bidan Desa)</option>
+              <option value="petugas" <?= $countPetugas >= 8 ? 'disabled' : 'selected' ?>>Petugas (Kader / Petugas Lapangan)<?= $countPetugas >= 8 ? ' — 8 slot sudah terisi' : '' ?></option>
+              <option value="bidan" <?= $countPetugas >= 8 ? 'selected' : '' ?>>Bidan (Tenaga Kesehatan / Bidan Desa)</option>
             </select>
             <div class="form-text">Pilih salah satu dari 2 role: Bidan atau Petugas.</div>
+          </div>
+          <div class="mb-3" id="pilihanPosyandu">
+            <label for="posyandu_id" class="form-label small fw-semibold">Posyandu untuk Petugas</label>
+            <select id="posyandu_id" name="posyandu_id" class="form-select">
+              <option value="">-- Pilih Posyandu --</option>
+              <?php
+              $resPos = mysqli_query($koneksi, "SELECT p.id, p.nama FROM posyandu p LEFT JOIN users u ON u.posyandu_id=p.id AND u.role='petugas' WHERE u.id IS NULL ORDER BY p.id");
+              while ($p = mysqli_fetch_assoc($resPos)): ?>
+                <option value="<?= (int)$p['id'] ?>"><?= bersih($p['nama']) ?></option>
+              <?php endwhile; ?>
+            </select>
+            <div class="form-text">Satu Posyandu hanya dapat ditugaskan kepada satu akun Petugas; jumlah maksimum delapan akun.</div>
           </div>
           <div class="row g-3">
             <div class="col-md-6">
@@ -82,7 +97,7 @@ require_once 'includes/navbar.php';
     </div>
     <div class="col-lg-5">
       <div class="chart-card h-100">
-        <h6 class="fw-bold mb-3" style="color: #8E4A64;"><i class="fa-solid fa-shield-halved me-1" style="color: #F49FB5;"></i> Pembagian Role Pengguna</h6>
+        <h6 class="fw-bold mb-3" style="color: #123B70;"><i class="fa-solid fa-shield-halved me-1" style="color: #60A5FA;"></i> Pembagian Role Pengguna</h6>
         <div class="small text-muted d-flex flex-column gap-3">
           <div class="p-2 rounded bg-light border-start border-3 border-danger">
             <strong class="text-danger d-block mb-1"><i class="fa-solid fa-user-doctor me-1"></i> 1. Bidan</strong>
@@ -97,4 +112,15 @@ require_once 'includes/navbar.php';
     </div>
   </div>
 </main>
+<script>
+const roleField = document.getElementById('role');
+const posyanduField = document.getElementById('posyandu_id');
+function togglePetugasPosyandu() {
+  const isPetugas = roleField.value === 'petugas';
+  document.getElementById('pilihanPosyandu').classList.toggle('d-none', !isPetugas);
+  posyanduField.required = isPetugas;
+}
+roleField.addEventListener('change', togglePetugasPosyandu);
+togglePetugasPosyandu();
+</script>
 <?php require_once 'includes/footer.php'; ?>

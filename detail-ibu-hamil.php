@@ -25,6 +25,8 @@ if ($tabelAda) {
     $data = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 }
 
+if ($data && !validasiAksesPosyandu($data['posyandu_id'])) { header('Location: data-ibu-hamil.php?error=akses_ditolak'); exit; }
+
 if (!$data) {
     header('Location: data-ibu-hamil.php');
     exit;
@@ -55,7 +57,7 @@ require_once 'includes/navbar.php';
 <main class="container-fluid px-3 px-lg-4 py-4">
   <div class="page-heading mb-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
     <div>
-      <h4 class="fw-bold mb-0" style="color:#8E4A64;"><i class="fa-solid fa-person-pregnant me-2" style="color:#F49FB5;"></i>Detail Ibu Hamil</h4>
+      <h4 class="fw-bold mb-0" style="color:#123B70;"><i class="fa-solid fa-person-pregnant me-2" style="color:#60A5FA;"></i>Detail Ibu Hamil</h4>
       <p class="text-muted small mb-0">Informasi lengkap dan riwayat pemeriksaan</p>
     </div>
     <a href="data-ibu-hamil.php" class="btn btn-light"><i class="fa-solid fa-arrow-left me-1"></i> Kembali</a>
@@ -95,6 +97,7 @@ require_once 'includes/navbar.php';
           <div class="col-sm-6"><span class="text-muted">Alamat</span><div class="fw-semibold"><?= bersih($data['alamat'] ?? '-') ?></div></div>
           <div class="col-sm-6"><span class="text-muted">No. Telepon</span><div class="fw-semibold"><?= bersih($data['no_telepon'] ?? '-') ?></div></div>
           <div class="col-sm-6"><span class="text-muted">Posyandu</span><div class="fw-semibold"><?= bersih($data['nama_posyandu']) ?></div></div>
+          <div class="col-sm-6"><span class="text-muted">Status Kehamilan</span><div class="fw-semibold"><?= bersih($data['status_peserta'] ?? 'Aktif') === 'Sudah Tidak Hamil' ? 'Sudah Tidak Hamil' : 'Masih Hamil' ?></div></div>
           <div class="col-sm-6"><span class="text-muted">HPL</span><div class="fw-semibold"><?= !empty($data['hpl']) ? date('d-m-Y', strtotime($data['hpl'])) : '-' ?></div></div>
           <div class="col-sm-6"><span class="text-muted">Usia Kehamilan Terakhir</span><div class="fw-semibold"><?= !empty($data['usia_kehamilan']) ? (int)$data['usia_kehamilan'] . ' minggu' : '-' ?></div></div>
           <div class="col-sm-6"><span class="text-muted">Berat Badan Terakhir</span><div class="fw-semibold"><?= $beratTerakhir !== null && $beratTerakhir !== '' ? bersih($beratTerakhir) . ' kg' : '-' ?></div></div>
@@ -114,11 +117,15 @@ require_once 'includes/navbar.php';
         <input type="hidden" name="id" value="<?= (int)$data['id'] ?>">
         <div class="col-md-4">
           <label class="form-label small fw-semibold">Tanggal Pemeriksaan</label>
-          <input type="date" name="tanggal_periksa" class="form-control" value="<?= date('Y-m-d') ?>" required>
+          <input type="date" id="tanggal_periksa" name="tanggal_periksa" class="form-control" value="<?= date('Y-m-d') ?>" required>
         </div>
         <div class="col-md-4">
           <label class="form-label small fw-semibold">Usia Kehamilan (minggu)</label>
-          <input type="number" name="usia_kehamilan" class="form-control" min="1" max="45">
+          <input type="number" id="usia_kehamilan" name="usia_kehamilan" class="form-control" min="1" max="45">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-semibold">Perkiraan HPL</label>
+          <input type="date" id="hpl_preview" class="form-control" readonly>
         </div>
         <div class="col-md-4">
           <label class="form-label small fw-semibold">Berat Badan (kg)</label>
@@ -167,4 +174,22 @@ require_once 'includes/navbar.php';
     </div>
   <?php endif; ?>
 </main>
+<script>
+function hitungHPLPemeriksaan() {
+  const usia = parseInt(document.getElementById('usia_kehamilan')?.value || '', 10);
+  const tanggal = document.getElementById('tanggal_periksa')?.value;
+  const hpl = document.getElementById('hpl_preview');
+  if (!hpl) return;
+  if (!Number.isInteger(usia) || usia < 1 || usia > 45 || !tanggal) { hpl.value = ''; return; }
+  const perkiraan = new Date(tanggal + 'T00:00:00');
+  perkiraan.setDate(perkiraan.getDate() + (40 - usia) * 7);
+  const yyyy = perkiraan.getFullYear();
+  const mm = String(perkiraan.getMonth() + 1).padStart(2, '0');
+  const dd = String(perkiraan.getDate()).padStart(2, '0');
+  hpl.value = `${yyyy}-${mm}-${dd}`;
+}
+document.getElementById('usia_kehamilan')?.addEventListener('input', hitungHPLPemeriksaan);
+document.getElementById('tanggal_periksa')?.addEventListener('change', hitungHPLPemeriksaan);
+hitungHPLPemeriksaan();
+</script>
 <?php require_once 'includes/footer.php'; ?>

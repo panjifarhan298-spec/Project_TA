@@ -93,31 +93,32 @@ function isPetugas() {
  * Ambil ID Posyandu yang ditugaskan untuk pengguna (khususnya Bidan)
  */
 function getAssignedPosyanduId() {
-    if (!isset($_SESSION['user_id'])) {
+    if (!isset($_SESSION['user_id'])) return null;
+    if (!in_array($_SESSION['role'] ?? '', ['bidan', 'petugas'], true)) return null;
+
+    global $koneksi;
+    if (isset($koneksi) && $koneksi instanceof mysqli) {
+        $uid = (int)$_SESSION['user_id'];
+        $q = mysqli_query($koneksi, "SELECT posyandu_id FROM users WHERE id = $uid LIMIT 1");
+        if ($q && ($row = mysqli_fetch_assoc($q)) && !empty($row['posyandu_id'])) {
+            $_SESSION['posyandu_id'] = (int)$row['posyandu_id'];
+            return (int)$row['posyandu_id'];
+        }
+    }
+
+    // Petugas wajib memiliki penugasan eksplisit di database; jangan gunakan fallback nama akun.
+    if (isPetugas()) {
+        $_SESSION['posyandu_id'] = null;
         return null;
     }
-    if (isset($_SESSION['posyandu_id']) && (int)$_SESSION['posyandu_id'] > 0) {
-        return (int)$_SESSION['posyandu_id'];
+
+    // Fallback hanya untuk akun Bidan lama yang memakai pola bidan1..8.
+    $prefix = 'bidan';
+    if (isset($_SESSION['username']) && preg_match('/^' . $prefix . '([1-8])$/i', $_SESSION['username'], $matches)) {
+        $_SESSION['posyandu_id'] = (int)$matches[1];
+        return (int)$matches[1];
     }
-    // Jika role bidan, cek ke database atau mapping username bidan1..bidan8
-    if (isset($_SESSION['role']) && $_SESSION['role'] === 'bidan') {
-        global $koneksi;
-        if (isset($koneksi) && $koneksi instanceof mysqli) {
-            $uid = (int)$_SESSION['user_id'];
-            $q = mysqli_query($koneksi, "SELECT posyandu_id FROM users WHERE id = $uid LIMIT 1");
-            if ($q && $row = mysqli_fetch_assoc($q)) {
-                if (!empty($row['posyandu_id'])) {
-                    $_SESSION['posyandu_id'] = (int)$row['posyandu_id'];
-                    return (int)$row['posyandu_id'];
-                }
-            }
-        }
-        if (isset($_SESSION['username']) && preg_match('/^bidan([1-8])$/i', $_SESSION['username'], $matches)) {
-            $pid = (int)$matches[1];
-            $_SESSION['posyandu_id'] = $pid;
-            return $pid;
-        }
-    }
+    $_SESSION['posyandu_id'] = null;
     return null;
 }
 
@@ -138,6 +139,10 @@ function getAssignedPosyanduNama() {
 function validasiAksesPosyandu($posyanduId) {
     if (isAdmin()) {
         return true;
+    }
+    if (isPetugas()) {
+        $assigned = getAssignedPosyanduId();
+        return $assigned !== null && (int)$assigned === (int)$posyanduId;
     }
     if (isBidan()) {
         $assigned = getAssignedPosyanduId();

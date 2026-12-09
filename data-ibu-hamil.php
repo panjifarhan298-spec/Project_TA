@@ -6,10 +6,11 @@ cekRoleAdminAtauBidan();
 if (empty($_SESSION['csrf_token'])) $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 $csrfToken = $_SESSION['csrf_token'];
 
-$posyanduFilter = (int)($_GET['posyandu_id'] ?? 0);
+$posyanduFilter = isPetugas() ? (int)(getAssignedPosyanduId() ?? 0) : (int)($_GET['posyandu_id'] ?? 0);
+if (isPetugas() && $posyanduFilter <= 0) { header('Location: login.php?error=akses_ditolak'); exit; }
 $cari = trim($_GET['cari'] ?? '');
 $daftarPosyandu = [];
-$resP = mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
+$resP = isPetugas() ? mysqli_query($koneksi, "SELECT id, nama FROM posyandu WHERE id=" . $posyanduFilter) : mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
 while ($row = mysqli_fetch_assoc($resP)) $daftarPosyandu[] = $row;
 
 $cekTabel = mysqli_query($koneksi, "SHOW TABLES LIKE 'ibu_hamil'");
@@ -51,9 +52,10 @@ require_once 'includes/header.php';
 require_once 'includes/navbar.php';
 ?>
 <main class="container-fluid px-3 px-lg-4 py-4">
+  <?php if (($_GET['error'] ?? '') === 'akses_ditolak'): ?><div class="alert alert-warning">Akses hanya tersedia untuk Posyandu yang ditugaskan kepada akun Petugas ini.</div><?php endif; ?>
   <div class="page-heading mb-4 d-flex flex-wrap justify-content-between align-items-end gap-2">
     <div>
-      <h4 class="fw-bold mb-0" style="color: #8E4A64;"><i class="fa-solid fa-person-pregnant me-2" style="color: #F49FB5;"></i>Data Ibu Hamil</h4>
+      <h4 class="fw-bold mb-0" style="color: #123B70;"><i class="fa-solid fa-person-pregnant me-2" style="color: #60A5FA;"></i>Data Ibu Hamil</h4>
       <p class="text-muted small mb-0">Pengelolaan data kehamilan, lingkar lengan (LiLA), lingkar kepala, dan pemeriksaan Posyandu</p>
     </div>
     <div class="d-flex gap-2 flex-wrap">
@@ -134,7 +136,7 @@ require_once 'includes/navbar.php';
       </div>
       <div class="col-md-3">
         <select name="posyandu_id" class="form-select">
-          <option value="0">Semua Posyandu</option>
+          <?php if (!isPetugas()): ?><option value="0">Semua Posyandu</option><?php endif; ?>
           <?php foreach ($daftarPosyandu as $p): ?>
             <option value="<?= $p['id'] ?>" <?= $posyanduFilter == $p['id'] ? 'selected' : '' ?>><?= bersih($p['nama']) ?></option>
           <?php endforeach; ?>
@@ -165,6 +167,7 @@ require_once 'includes/navbar.php';
             <th>No. Telepon</th>
             <th>Usia Hamil</th>
             <th>HPL</th>
+            <th>Status Kehamilan</th>
             <th>Berat</th>
             <th>L. Kepala</th>
             <th>L. Lengan (LiLA)</th>
@@ -177,9 +180,9 @@ require_once 'includes/navbar.php';
         <tbody>
           <?php if (empty($daftarData)): ?>
             <tr>
-              <td colspan="17" class="text-center text-muted py-4">
+              <td colspan="18" class="text-center text-muted py-4">
                 <i class="fa-solid fa-inbox fa-2x mb-2 d-block opacity-50"></i>
-                Belum ada data ibu hamil. <a href="tambah-ibu-hamil.php" class="fw-semibold" style="color: #F49FB5;">Tambah data baru</a>
+                Belum ada data ibu hamil. <a href="tambah-ibu-hamil.php" class="fw-semibold" style="color: #60A5FA;">Tambah data baru</a>
               </td>
             </tr>
           <?php endif; ?>
@@ -193,7 +196,7 @@ require_once 'includes/navbar.php';
               <td><?= $no++ ?></td>
               <td><span class="badge bg-light text-dark fw-bold border">IH-<?= str_pad($b['id'], 3, '0', STR_PAD_LEFT) ?></span></td>
               <td class="fw-semibold text-nowrap"><?= bersih($b['nik']) ?></td>
-              <td class="fw-bold text-nowrap" style="color: #8E4A64;"><?= bersih($b['nama']) ?></td>
+              <td class="fw-bold text-nowrap" style="color: #123B70;"><?= bersih($b['nama']) ?></td>
               <td class="text-nowrap"><?= $tglLahir ? date('d-m-Y', strtotime($tglLahir)) : '-' ?></td>
               <td><?= $umurDisplay ?> thn</td>
               <td class="small" style="max-width: 150px;"><?= bersih($b['alamat'] ?? '-') ?></td>
@@ -205,7 +208,8 @@ require_once 'includes/navbar.php';
                   -
                 <?php endif; ?>
               </td>
-              <td class="text-nowrap fw-semibold" style="color: #B7657F;"><?= !empty($b['hpl']) ? date('d-m-Y', strtotime($b['hpl'])) : '-' ?></td>
+              <td class="text-nowrap fw-semibold" style="color: #059669;"><?= !empty($b['hpl']) ? date('d-m-Y', strtotime($b['hpl'])) : '-' ?></td>
+              <td><span class="badge <?= ($b['status_peserta'] ?? 'Aktif') === 'Sudah Tidak Hamil' ? 'bg-secondary' : 'bg-success' ?>"><?= ($b['status_peserta'] ?? 'Aktif') === 'Sudah Tidak Hamil' ? 'Sudah Tidak Hamil' : 'Masih Hamil' ?></span></td>
               <td><?= !empty($b['berat_badan'] ?? $b['berat']) ? ($b['berat_badan'] ?? $b['berat']) . ' kg' : '-' ?></td>
               <td><?= !empty($b['lingkar_kepala']) ? $b['lingkar_kepala'] . ' cm' : '-' ?></td>
               <td><?= !empty($b['lingkar_lengan']) ? $b['lingkar_lengan'] . ' cm' : '-' ?></td>

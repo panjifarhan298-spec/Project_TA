@@ -14,6 +14,12 @@ if ($id <= 0) {
     exit;
 }
 $detailUrl = '../detail-ibu-hamil.php?id=' . $id;
+$checkOwned = mysqli_prepare($koneksi, "SELECT posyandu_id FROM ibu_hamil WHERE id=? LIMIT 1");
+mysqli_stmt_bind_param($checkOwned, 'i', $id);
+mysqli_stmt_execute($checkOwned);
+$owned = mysqli_fetch_assoc(mysqli_stmt_get_result($checkOwned));
+if (!$owned || !validasiAksesPosyandu($owned['posyandu_id'])) { header('Location: ../data-ibu-hamil.php?error=akses_ditolak'); exit; }
+
 
 $cekTabel = mysqli_query($koneksi, "SHOW TABLES LIKE 'pemeriksaan_ibu_hamil'");
 if (!$cekTabel || mysqli_num_rows($cekTabel) === 0) {
@@ -114,15 +120,17 @@ $kepalaTerbaru = $terbaru['lingkar_kepala'] === null ? null : (float)$terbaru['l
 $lenganTerbaru = $terbaru['lingkar_lengan'] === null ? null : (float)$terbaru['lingkar_lengan'];
 $tekananTerbaru = $terbaru['tekanan_darah'];
 $tanggalTerbaru = $terbaru['tanggal_periksa'];
+$hplTerbaru = null;
+if ($usiaTerbaru !== null) { $hplDate = DateTime::createFromFormat('!Y-m-d', $tanggalTerbaru); if ($hplDate) { $hplDate->modify('+' . ((40 - $usiaTerbaru) * 7) . ' days'); $hplTerbaru = $hplDate->format('Y-m-d'); } }
 
-$stmtUpdate = mysqli_prepare($koneksi, "UPDATE ibu_hamil SET usia_kehamilan=COALESCE(?, usia_kehamilan), berat_badan=COALESCE(?, berat_badan), lingkar_kepala=COALESCE(?, lingkar_kepala), lingkar_lengan=COALESCE(?, lingkar_lengan), tekanan_darah=COALESCE(?, tekanan_darah), tanggal_periksa=?, updated_at=NOW() WHERE id=?");
+$stmtUpdate = mysqli_prepare($koneksi, "UPDATE ibu_hamil SET usia_kehamilan=COALESCE(?, usia_kehamilan), hpl=COALESCE(?, hpl), berat_badan=COALESCE(?, berat_badan), lingkar_kepala=COALESCE(?, lingkar_kepala), lingkar_lengan=COALESCE(?, lingkar_lengan), tekanan_darah=COALESCE(?, tekanan_darah), tanggal_periksa=?, updated_at=NOW() WHERE id=?");
 if (!$stmtUpdate) {
     mysqli_rollback($koneksi);
     error_log('Gagal menyiapkan pembaruan data terakhir Ibu Hamil: ' . mysqli_error($koneksi));
     header('Location: ' . $detailUrl . '&error=simpan');
     exit;
 }
-mysqli_stmt_bind_param($stmtUpdate, 'idddssi', $usiaTerbaru, $beratTerbaru, $kepalaTerbaru, $lenganTerbaru, $tekananTerbaru, $tanggalTerbaru, $id);
+mysqli_stmt_bind_param($stmtUpdate, 'isdddssi', $usiaTerbaru, $hplTerbaru, $beratTerbaru, $kepalaTerbaru, $lenganTerbaru, $tekananTerbaru, $tanggalTerbaru, $id);
 if (!mysqli_stmt_execute($stmtUpdate)) {
     mysqli_rollback($koneksi);
     error_log('Gagal memperbarui data terakhir Ibu Hamil: ' . mysqli_stmt_error($stmtUpdate));

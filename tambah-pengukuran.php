@@ -7,7 +7,9 @@ cekRoleAdminAtauBidan();
 $idBalitaTerpilih = (int)($_GET['id_balita'] ?? 0);
 
 $daftarBalita = [];
-$resB = mysqli_query($koneksi, "SELECT b.id, b.nama, p.nama AS nama_posyandu FROM balita b JOIN posyandu p ON p.id = b.posyandu_id ORDER BY b.nama ASC");
+$pidPetugas = isPetugas() ? (int)(getAssignedPosyanduId() ?? 0) : 0;
+$wherePetugas = isPetugas() ? " WHERE b.posyandu_id=" . $pidPetugas . " AND b.kategori='balita'" : " WHERE b.kategori='balita'";
+$resB = mysqli_query($koneksi, "SELECT b.id, b.nama, p.nama AS nama_posyandu FROM balita b JOIN posyandu p ON p.id = b.posyandu_id" . $wherePetugas . " ORDER BY b.nama ASC");
 while ($row = mysqli_fetch_assoc($resB)) $daftarBalita[] = $row;
 
 $pageTitle = "Tambah Pengukuran";

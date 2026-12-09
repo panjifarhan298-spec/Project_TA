@@ -6,15 +6,15 @@ Website ini adalah Sistem Informasi Posyandu berbasis **PHP Native, MySQL/MariaD
 
 Sistem menyediakan tepat **8 Posyandu Tropodo**, data Balita, Ibu Hamil, dan Lansia terpisah berdasarkan Posyandu, dashboard Admin dan Bidan, pencarian serta filter data, detail dan edit data, upload foto, impor data CSV untuk ketiga kategori, serta riwayat pengukuran Balita dan riwayat pemeriksaan Ibu Hamil/Lansia yang tersimpan per kunjungan. Template CSV dan panduan kolom tersedia melalui tombol **Import CSV** pada masing-masing halaman data. Impor hanya memproses file dengan baris valid, maksimal 1.000 baris dan 5 MB.
 
-Terdapat tiga role: **Admin**, **Bidan**, dan **Petugas**. Admin dapat mengelola seluruh data serta akun pengguna. Bidan dapat mengelola data operasional dan layanan. Petugas hanya dapat mengakses data Balita, Ibu Hamil, dan Lansia beserta detail, tambah/edit, impor/ekspor, serta pemeriksaan terkait; modul lain dan penghapusan data tidak tersedia untuk Petugas.
+Terdapat tiga role: **Admin**, **Bidan**, dan **Petugas**. Admin dapat mengelola seluruh data serta akun pengguna. Bidan dapat mengelola data operasional dan layanan. Delapan akun Petugas disediakan, masing-masing hanya dapat mengakses satu Posyandu untuk data Balita, Ibu Hamil, dan Lansia beserta detail, tambah/edit, impor/ekspor, serta pemeriksaan terkait. Modul lain dan penghapusan data tidak tersedia untuk Petugas.
 
 ## Instalasi melalui XAMPP
 
 Pertama, aktifkan modul **Apache** dan **MySQL** pada XAMPP. Salin folder `Posyandu_Desa_Tropodo` ke `C:\xampp\htdocs\`. Pastikan folder `assets/upload/` memiliki izin tulis untuk menyimpan foto balita.
 
-Selanjutnya, buka `http://localhost/phpmyadmin`, buat atau pilih database `posyandu_tropodo`, kemudian pilih menu **Import** dan unggah file `database/posyandu_tropodo.sql`. File SQL tersebut membuat empat tabel (`users`, `posyandu`, `balita`, dan `pengukuran`) serta mengisi tepat delapan Posyandu default. Setelah itu, jalankan sekali `http://localhost/Posyandu_Desa_Tropodo/database/run_migration.php` untuk menyiapkan tabel kategori warga dan riwayat pemeriksaan.
+Selanjutnya, buka `http://localhost/phpmyadmin`, buat atau pilih database `posyandu_tropodo`, kemudian pilih menu **Import** dan unggah file `database/posyandu_tropodo.sql`. File SQL tersebut membuat empat tabel (`users`, `posyandu`, `balita`, dan `pengukuran`) serta mengisi tepat delapan Posyandu default. Setelah itu, jalankan sekali `http://localhost/Posyandu_Desa_Tropodo/database/run_migration.php`. Migrasi ini menyiapkan tabel kategori dan riwayat pemeriksaan, kolom HPL serta status peserta, dan delapan akun Petugas. Migrasi aman dijalankan ulang.
 
-Setelah import selesai, buka sekali `http://localhost/Posyandu_Desa_Tropodo/database/install_users.php`. Script tersebut membuat akun default menggunakan `password_hash()`. Demi keamanan, hapus atau pindahkan file `database/install_users.php` setelah akun berhasil dibuat.
+Setelah migrasi selesai, buka sekali `http://localhost/Posyandu_Desa_Tropodo/database/install_users.php`. Script tersebut membuat akun default Admin dan Bidan menggunakan `password_hash()`. Demi keamanan, hapus atau pindahkan file `database/install_users.php` setelah akun berhasil dibuat.
 
 ## Hosting aplikasi PHP
 
@@ -28,8 +28,9 @@ Workflow `.github/workflows/pages.yml` secara terpisah memublikasikan halaman in
 |---|---|---|---|
 | Admin | `admin` | `admin123` | Akses penuh dashboard, balita, pengukuran, grafik, Posyandu, dan user Bidan |
 | Bidan | `bidan` | `bidan123` | Dashboard operasional, balita, pengukuran, grafik, dan delapan Posyandu |
+| Petugas 1–8 | `petugas1` sampai `petugas8` | `petugas123` | Satu akun hanya dapat mengakses satu Posyandu |
 
-Segera ganti password setelah login pertama. Password tidak disimpan dalam plaintext; proses login menggunakan `password_verify()` dan pembuatan akun menggunakan `password_hash()`.
+Migrasi memasangkan `petugas1` sampai `petugas8` dengan Posyandu Tropodo 1 sampai 8. Segera ganti semua password awal setelah login. Password tidak disimpan dalam plaintext; proses login menggunakan `password_verify()` dan pembuatan akun menggunakan `password_hash()`.
 
 ## Struktur folder
 

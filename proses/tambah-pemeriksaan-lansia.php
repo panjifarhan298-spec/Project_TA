@@ -14,6 +14,12 @@ if ($id <= 0) {
     exit;
 }
 $detailUrl = '../detail-lansia.php?id=' . $id;
+$checkOwned = mysqli_prepare($koneksi, "SELECT posyandu_id FROM lansia WHERE id=? LIMIT 1");
+mysqli_stmt_bind_param($checkOwned, 'i', $id);
+mysqli_stmt_execute($checkOwned);
+$owned = mysqli_fetch_assoc(mysqli_stmt_get_result($checkOwned));
+if (!$owned || !validasiAksesPosyandu($owned['posyandu_id'])) { header('Location: ../data-lansia.php?error=akses_ditolak'); exit; }
+
 
 $cekTabel = mysqli_query($koneksi, "SHOW TABLES LIKE 'pemeriksaan_lansia'");
 if (!$cekTabel || mysqli_num_rows($cekTabel) === 0) {

@@ -6,11 +6,12 @@ cekRoleAdminAtauBidan();
 if (empty($_SESSION['csrf_token'])) $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 $csrfToken = $_SESSION['csrf_token'];
 
-$posyanduFilter = (int)($_GET['posyandu_id'] ?? 0);
+$posyanduFilter = isPetugas() ? (int)(getAssignedPosyanduId() ?? 0) : (int)($_GET['posyandu_id'] ?? 0);
+if (isPetugas() && $posyanduFilter <= 0) { header('Location: login.php?error=akses_ditolak'); exit; }
 $cari = trim($_GET['cari'] ?? '');
 $statusFilter = trim($_GET['status'] ?? '');
 $daftarPosyandu = [];
-$resP = mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
+$resP = isPetugas() ? mysqli_query($koneksi, "SELECT id, nama FROM posyandu WHERE id=" . $posyanduFilter) : mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
 while ($row = mysqli_fetch_assoc($resP)) $daftarPosyandu[] = $row;
 
 $sql = "SELECT b.*, p.nama AS nama_posyandu FROM balita b JOIN posyandu p ON p.id=b.posyandu_id WHERE b.kategori='balita'";
@@ -57,9 +58,10 @@ require_once 'includes/header.php';
 require_once 'includes/navbar.php';
 ?>
 <main class="container-fluid px-3 px-lg-4 py-4">
+  <?php if (($_GET['error'] ?? '') === 'akses_ditolak'): ?><div class="alert alert-warning">Akses hanya tersedia untuk Posyandu yang ditugaskan kepada akun Petugas ini.</div><?php endif; ?>
   <div class="page-heading mb-4 d-flex flex-wrap justify-content-between align-items-end gap-2">
     <div>
-      <h4 class="fw-bold mb-0"><i class="fa-solid fa-child-reaching me-2" style="color: #F49FB5;"></i>Data Balita</h4>
+      <h4 class="fw-bold mb-0"><i class="fa-solid fa-child-reaching me-2" style="color: #60A5FA;"></i>Data Balita</h4>
       <p class="text-muted small mb-0">Pengelolaan data pertumbuhan dan gizi balita Posyandu Tropodo</p>
     </div>
     <div class="d-flex gap-2 flex-wrap">
@@ -144,7 +146,7 @@ require_once 'includes/navbar.php';
       </div>
       <div class="col-md-3">
         <select name="posyandu_id" class="form-select">
-          <option value="0">Semua Posyandu</option>
+          <?php if (!isPetugas()): ?><option value="0">Semua Posyandu</option><?php endif; ?>
           <?php foreach ($daftarPosyandu as $p): ?>
             <option value="<?= $p['id'] ?>" <?= $posyanduFilter == $p['id'] ? 'selected' : '' ?>><?= bersih($p['nama']) ?></option>
           <?php endforeach; ?>
@@ -185,6 +187,7 @@ require_once 'includes/navbar.php';
             <th>Berat</th>
             <th>Tinggi</th>
             <th>Status Gizi</th>
+            <th>Status Balita</th>
             <th>Tgl Periksa</th>
             <th>Posyandu</th>
             <th class="text-center" style="min-width: 120px;">Aksi</th>
@@ -193,9 +196,9 @@ require_once 'includes/navbar.php';
         <tbody>
           <?php if (empty($daftarData)): ?>
             <tr>
-              <td colspan="15" class="text-center text-muted py-4">
+              <td colspan="16" class="text-center text-muted py-4">
                 <i class="fa-solid fa-inbox fa-2x mb-2 d-block opacity-50"></i>
-                Belum ada data balita. <a href="tambah-balita.php" class="fw-semibold" style="color: #F49FB5;">Tambah data baru</a>
+                Belum ada data balita. <a href="tambah-balita.php" class="fw-semibold" style="color: #60A5FA;">Tambah data baru</a>
               </td>
             </tr>
           <?php endif; ?>
@@ -212,8 +215,8 @@ require_once 'includes/navbar.php';
               <td><?= $no++ ?></td>
               <td><span class="badge bg-light text-dark fw-bold border">B-<?= str_pad($b['id'], 3, '0', STR_PAD_LEFT) ?></span></td>
               <td class="fw-semibold text-nowrap"><?= bersih($b['nik']) ?></td>
-              <td class="fw-bold text-nowrap" style="color: #8E4A64;"><?= bersih($b['nama']) ?></td>
-              <td><?= $b['jk'] === 'L' ? '<span class="badge" style="background:#FDE7EE; color:#8E4A64;">L</span>' : '<span class="badge" style="background:#FDE8EF; color:#8E4A64;">P</span>' ?></td>
+              <td class="fw-bold text-nowrap" style="color: #123B70;"><?= bersih($b['nama']) ?></td>
+              <td><?= $b['jk'] === 'L' ? '<span class="badge" style="background:#E0EFFE; color:#123B70;">L</span>' : '<span class="badge" style="background:#FCE7F3; color:#9D174D;">P</span>' ?></td>
               <td class="text-nowrap"><?= date('d-m-Y', strtotime($b['ttl'])) ?></td>
               <td class="text-nowrap"><?= formatUmur($umurBulan) ?></td>
               <td class="small text-nowrap"><?= $ortuStr ?></td>
@@ -221,6 +224,7 @@ require_once 'includes/navbar.php';
               <td><?= $b['berat'] ?> kg</td>
               <td><?= $b['tinggi'] ?> cm</td>
               <td><span class="<?= badgeStatus($b['status']) ?>"><?= bersih($b['status']) ?></span></td>
+              <td><span class="badge <?= ($b['status_peserta'] ?? 'Aktif') === 'Sudah Remaja' ? 'bg-warning text-dark' : 'bg-success' ?>"><?= bersih($b['status_peserta'] ?? 'Aktif') ?></span></td>
               <td class="text-nowrap"><?= !empty($b['tanggal_periksa']) ? date('d-m-Y', strtotime($b['tanggal_periksa'])) : date('d-m-Y', strtotime($b['created_at'])) ?></td>
               <td class="text-nowrap"><span class="badge bg-secondary bg-opacity-10 text-dark"><?= bersih($b['nama_posyandu']) ?></span></td>
               <td class="text-center text-nowrap">

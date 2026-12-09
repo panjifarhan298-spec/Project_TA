@@ -1,7 +1,7 @@
 <?php
 /**
  * Navigasi Sidebar & Header - Posyandu System
- * Disesuaikan persis dengan layout Image 1 dengan palet warna Biru Muda (#F49FB5), Biru Tua (#8E4A64), dan Putih (#FFFFFF).
+ * Disesuaikan persis dengan layout Image 1 dengan palet warna Biru Muda (#60A5FA), Biru Tua (#123B70), dan Putih (#FFFFFF).
  */
 $aktif = basename($_SERVER['PHP_SELF']);
 $userRole = $_SESSION['role'] ?? 'petugas';
@@ -41,7 +41,7 @@ if ($userRole === 'admin') {
     <div class="sidebar-head">
       <a class="sidebar-brand" href="<?= $dashboardUrl ?>">
         <span class="sidebar-brand-icon"><img src="assets/img/logo-sidoarjo.png" alt="Lambang Kabupaten Sidoarjo"></span>
-        <span class="sidebar-brand-text" style="font-size: 0.8rem; line-height: 1.25;">POSYANDU TROPODO<small style="color: #F49FB5; font-weight: 700; letter-spacing: 0.5px;">Role: <?= $roleTitle ?></small></span>
+        <span class="sidebar-brand-text" style="font-size: 0.8rem; line-height: 1.25;">POSYANDU TROPODO<small style="color: #60A5FA; font-weight: 700; letter-spacing: 0.5px;">Role: <?= $roleTitle ?></small></span>
       </a>
       <button class="sidebar-close d-lg-none" type="button" id="sidebarClose" aria-label="Tutup menu">
         <i class="fa-solid fa-xmark"></i>
@@ -122,13 +122,13 @@ if ($userRole === 'admin') {
     <!-- Topbar Panel Sesuai Gambar 1 -->
     <div class="top-panel-card mx-3 mx-lg-4 mt-3 mt-lg-4 mb-3 d-flex align-items-center justify-content-between p-3 bg-white rounded-3 shadow-sm border">
       <div class="d-flex align-items-center gap-2">
-        <div class="panel-icon text-primary"><i class="fa-solid fa-user-shield fa-lg" style="color: #F49FB5;"></i></div>
-        <h5 class="fw-bold mb-0" style="color: #8E4A64; font-size: 1.05rem;"><?= $panelTitle ?></h5>
+        <div class="panel-icon text-primary"><i class="fa-solid fa-user-shield fa-lg" style="color: #60A5FA;"></i></div>
+        <h5 class="fw-bold mb-0" style="color: #123B70; font-size: 1.05rem;"><?= $panelTitle ?></h5>
       </div>
       <div class="d-flex align-items-center gap-2">
-        <div class="user-pill-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #8E4A64; color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;">
+        <div class="user-pill-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #123B70; color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;">
           <?= strtolower(substr($_SESSION['username'] ?? 'a', 0, 1)) ?>
         </div>
-        <span class="fw-semibold small" style="color: #8E4A64;"><?= bersih($_SESSION['username'] ?? 'admin') ?></span>
+        <span class="fw-semibold small" style="color: #123B70;"><?= bersih($_SESSION['username'] ?? 'admin') ?></span>
       </div>
     </div>

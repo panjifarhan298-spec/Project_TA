@@ -22,11 +22,23 @@ $ayah       = trim($_POST['nama_ayah'] ?? '');
 $ibu        = trim($_POST['nama_ibu'] ?? '');
 $alamat     = trim($_POST['alamat'] ?? '');
 $statusUser = trim($_POST['status'] ?? '');
+$statusPeserta = trim($_POST['status_peserta'] ?? 'Aktif');
+if (!in_array($statusPeserta, ['Aktif', 'Sudah Remaja'], true)) $statusPeserta = 'Aktif';
 $tglPeriksa = trim($_POST['tanggal_periksa'] ?? '') ?: date('Y-m-d');
 
 if ($id <= 0 || $nama === '' || $nik === '' || $ttl === '' || !in_array($jk, ['L', 'P'], true) || $pid <= 0) {
     header("Location: ../edit-balita.php?id=$id&error=validasi");
     exit;
+}
+
+if (isPetugas()) {
+    $assigned = getAssignedPosyanduId();
+    $checkOwned = mysqli_prepare($koneksi, "SELECT posyandu_id FROM balita WHERE id=? LIMIT 1");
+    mysqli_stmt_bind_param($checkOwned, 'i', $id);
+    mysqli_stmt_execute($checkOwned);
+    $owned = mysqli_fetch_assoc(mysqli_stmt_get_result($checkOwned));
+    if (!$assigned || !$owned || !validasiAksesPosyandu($owned['posyandu_id'])) { header('Location: ../data-balita.php?error=akses_ditolak'); exit; }
+    $pid = (int)$assigned;
 }
 
 $s = mysqli_prepare($koneksi, 'SELECT foto FROM balita WHERE id=?');
@@ -42,11 +54,11 @@ $cekCol = mysqli_query($koneksi, "SHOW COLUMNS FROM balita LIKE 'alamat'");
 $hasAlamat = mysqli_num_rows($cekCol) > 0;
 
 if ($hasAlamat) {
-    $s = mysqli_prepare($koneksi, 'UPDATE balita SET posyandu_id=?, kategori=?, nama=?, nama_ayah=?, nama_ibu=?, alamat=?, nik=?, ttl=?, umur=?, jk=?, foto=?, berat=?, tinggi=?, status=?, tanggal_periksa=?, updated_at=NOW() WHERE id=?');
-    mysqli_stmt_bind_param($s, 'isssssssissddssi', $pid, $kategori, $nama, $ayah, $ibu, $alamat, $nik, $ttl, $umur, $jk, $foto, $berat, $tinggi, $status, $tglPeriksa, $id);
+    $s = mysqli_prepare($koneksi, 'UPDATE balita SET posyandu_id=?, kategori=?, nama=?, nama_ayah=?, nama_ibu=?, alamat=?, nik=?, ttl=?, umur=?, jk=?, foto=?, berat=?, tinggi=?, status=?, status_peserta=?, tanggal_periksa=?, updated_at=NOW() WHERE id=?');
+    mysqli_stmt_bind_param($s, 'isssssssissddsssi', $pid, $kategori, $nama, $ayah, $ibu, $alamat, $nik, $ttl, $umur, $jk, $foto, $berat, $tinggi, $status, $statusPeserta, $tglPeriksa, $id);
 } else {
-    $s = mysqli_prepare($koneksi, 'UPDATE balita SET posyandu_id=?, kategori=?, nama=?, nama_ayah=?, nama_ibu=?, nik=?, ttl=?, umur=?, jk=?, foto=?, berat=?, tinggi=?, status=?, updated_at=NOW() WHERE id=?');
-    mysqli_stmt_bind_param($s, 'issssssissddsi', $pid, $kategori, $nama, $ayah, $ibu, $nik, $ttl, $umur, $jk, $foto, $berat, $tinggi, $status, $id);
+    $s = mysqli_prepare($koneksi, 'UPDATE balita SET posyandu_id=?, kategori=?, nama=?, nama_ayah=?, nama_ibu=?, nik=?, ttl=?, umur=?, jk=?, foto=?, berat=?, tinggi=?, status=?, status_peserta=?, updated_at=NOW() WHERE id=?');
+    mysqli_stmt_bind_param($s, 'issssssissddssi', $pid, $kategori, $nama, $ayah, $ibu, $nik, $ttl, $umur, $jk, $foto, $berat, $tinggi, $status, $statusPeserta, $id);
 }
 
 mysqli_stmt_execute($s);

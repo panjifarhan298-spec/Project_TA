@@ -57,6 +57,7 @@ foreach ($posyanduList as $pItem) {
 $jadwalList = [];
 $jadwalPerPosyandu = [];
 $totalJadwalMendatang = 0;
+$hariIniDate = date('Y-m-d');
 $cekTabelJadwal = mysqli_query($koneksi, "SHOW TABLES LIKE 'jadwal_posyandu'");
 $hasJadwalTbl = $cekTabelJadwal && mysqli_num_rows($cekTabelJadwal) > 0;
 if ($hasJadwalTbl) {
@@ -70,7 +71,9 @@ if ($hasJadwalTbl) {
             $pid = (int)$rowJ['posyandu_id'];
             $rowJ['nama_posyandu'] = 'Posyandu Kemuning Tropodo ' . $pid;
             $jadwalList[] = $rowJ;
-            $totalJadwalMendatang++;
+            if ($rowJ['tanggal'] >= $hariIniDate) {
+                $totalJadwalMendatang++;
+            }
             if (!isset($jadwalPerPosyandu[$pid])) {
                 $jadwalPerPosyandu[$pid] = [];
             }
@@ -117,13 +120,6 @@ if ($resG) {
 </head>
 <body class="landing-body">
 
-<div class="official-top-strip">
-  <div class="container d-flex justify-content-between align-items-center">
-    <span><i class="fa-solid fa-shield-halved me-1"></i> Portal layanan Desa Tropodo</span>
-    <span class="official-strip-right"><i class="fa-solid fa-circle me-1"></i> Informasi pelayanan aktif</span>
-  </div>
-</div>
-
 <div class="hero-splash-screen" id="heroSplashScreen" role="status" aria-label="Memuat Posyandu Tropodo">
   <div class="hero-splash-logo">
     <img src="assets/img/logo-sidoarjo.png" alt="Lambang Kabupaten Sidoarjo">
@@ -136,16 +132,14 @@ if ($resG) {
 
 <nav class="navbar navbar-expand-lg landing-navbar sticky-top">
   <div class="container">
-    <a class="navbar-brand app-brand fw-bold official-brand" href="index.php" style="color: #0f172a !important; font-size: 1.02rem;">
+    <a class="navbar-brand app-brand fw-bold" href="index.php" style="color: #0f172a !important; font-size: 1.02rem;">
       <img class="app-brand-logo" src="assets/img/logo-sidoarjo.png" alt="Lambang Kabupaten Sidoarjo">
-      <span>
-        <strong>Posyandu Tropodo</strong>
-        <small>Sistem Informasi Kesehatan Desa</small>
-      </span>
+      <span>Posyandu Tropodo</span>
     </a>
     <div class="d-flex align-items-center gap-2 order-lg-3 ms-lg-3">
-      <a href="#posyandu" class="nav-search-action" title="Cari Posyandu"><i class="fa-solid fa-magnifying-glass me-2"></i><span>Cari Posyandu</span></a>
-      <a href="login.php" class="nav-login-button"><i class="fa-solid fa-right-to-bracket me-2"></i><span>Masuk Sistem</span></a>
+      <a href="login.php" class="nav-login-icon" title="Masuk ke Sistem" aria-label="Masuk ke Sistem">
+        <i class="fa-solid fa-lock"></i>
+      </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLanding" aria-controls="navLanding" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -153,8 +147,10 @@ if ($resG) {
     <div class="collapse navbar-collapse order-lg-2" id="navLanding">
       <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
         <li class="nav-item"><a class="nav-link nav-pill-active" href="#beranda">Beranda</a></li>
-        <li class="nav-item"><a class="nav-link" href="#jadwal">Jadwal Kegiatan <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></li>
-        <li class="nav-item"><a class="nav-link" href="#posyandu">Panduan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tentang">Profil</a></li>
+        <li class="nav-item"><a class="nav-link" href="#jadwal">Jadwal</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kategori">Layanan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#posyandu">8 Posyandu</a></li>
       </ul>
     </div>
   </div>
@@ -168,19 +164,22 @@ if ($resG) {
       <div class="col-lg-7 hero-new-copy">
         <div class="hero-pill-badge">
           <span class="hero-pill-dot"></span>
-          <span>Informasi kesehatan keluarga Desa Tropodo</span>
+          <span>Satu layanan untuk semua keluarga</span>
         </div>
         <h1 class="hero-modern-title">
-          Selamat datang di<br>
-          <span class="hero-highlight">Posyandu Desa Tropodo.</span>
+          Tumbuh sehat,<br>
+          <span class="hero-highlight">bersama Posyandu Tropodo.</span>
         </h1>
         <p class="hero-modern-desc">
-          Temukan jadwal layanan, pantau perkembangan kesehatan keluarga, dan kenali wilayah Posyandu Tropodo melalui satu layanan yang sederhana.
+          Temukan jadwal pemeriksaan, layanan kesehatan keluarga, dan informasi setiap wilayah Posyandu dalam satu tampilan yang mudah digunakan.
         </p>
 
         <div class="d-flex flex-wrap gap-3">
           <a href="#jadwal" class="btn btn-hero-white">
-            <i class="fa-solid fa-calendar-check me-2"></i>Jelajahi Layanan
+            <i class="fa-regular fa-calendar me-2"></i>Lihat Jadwal
+          </a>
+          <a href="#posyandu" class="btn btn-hero-glass">
+            <i class="fa-solid fa-magnifying-glass me-2"></i>Cari Data Posyandu
           </a>
         </div>
 
@@ -227,73 +226,31 @@ if ($resG) {
 
       <!-- Kanan: Card Glass Layanan Cepat -->
       <div class="col-lg-5 hero-new-panel-wrap">
-        <div class="hero-feature-panel" aria-label="Informasi layanan Posyandu">
-          <div class="hero-feature-photo">
-            <img src="assets/img/posyandu-tropodo-aktual.jpeg?v=<?= filemtime(__DIR__ . '/assets/img/posyandu-tropodo-aktual.jpeg') ?>" alt="Kegiatan Posyandu Kemuning Tropodo bersama warga" loading="eager" fetchpriority="high">
-            <div class="hero-feature-badge"><i class="fa-solid fa-house-medical me-1"></i> POSYANDU</div>
+        <div class="hero-quick-card hero-community-card hero-day-panel">
+          <div class="day-panel-top">
+            <span class="hero-quick-eyebrow">Ringkasan layanan</span>
+            <span class="day-panel-status"><i class="fa-solid fa-circle"></i> Aktif</span>
           </div>
-          <div class="hero-feature-caption">
-            <div class="hero-feature-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h2 class="hero-quick-title">Jelajahi Posyandu Tropodo</h2>
+
+          <div class="day-panel-focus">
+            <div class="day-panel-focus-icon"><i class="fa-solid fa-map-location-dot"></i></div>
             <div>
-              <strong>Layanan Posyandu Terpadu</strong>
-              <span>Pemantauan balita, ibu hamil, dan lansia di Desa Tropodo</span>
+              <strong>8 wilayah pelayanan</strong>
+              <span>Temukan data dan jadwal terdekat</span>
             </div>
+          </div>
+
+          <div class="day-panel-links">
+            <a href="#jadwal"><i class="fa-regular fa-calendar-days"></i><span>Jadwal</span><b><?= $totalJadwalMendatang ?></b></a>
+            <a href="#posyandu"><i class="fa-solid fa-location-dot"></i><span>Wilayah</span><b>8</b></a>
+            <a href="#kategori"><i class="fa-solid fa-heart-pulse"></i><span>Layanan</span><b>3</b></a>
           </div>
         </div>
       </div>
     </div>
   </div>
 </header>
-
-<section class="public-summary-wrap" aria-label="Ringkasan data Posyandu">
-  <div class="container">
-    <div class="public-summary-grid">
-      <article class="public-summary-card public-summary-primary">
-        <div class="public-summary-card-head">
-          <span>DATA WILAYAH</span>
-          <i class="fa-solid fa-location-dot"></i>
-        </div>
-        <div class="public-summary-numbers">
-          <div><small>Jumlah Posyandu</small><strong>8</strong></div>
-          <div><small>Wilayah Aktif</small><strong>8</strong></div>
-        </div>
-        <p>Klasifikasi data berdasarkan wilayah pelayanan Desa Tropodo.</p>
-      </article>
-      <article class="public-summary-card">
-        <div class="public-summary-card-head">
-          <span>TOTAL DATA BALITA</span>
-          <i class="fa-solid fa-children"></i>
-        </div>
-        <strong class="public-summary-value"><?= $totalBalita ?></strong>
-        <p>Terdaftar di sistem informasi Posyandu.</p>
-      </article>
-      <article class="public-summary-card">
-        <div class="public-summary-card-head">
-          <span>TOTAL IBU HAMIL</span>
-          <i class="fa-solid fa-circle-check"></i>
-        </div>
-        <strong class="public-summary-value"><?= $totalBumil ?></strong>
-        <p>Data pemantauan ibu hamil aktif.</p>
-      </article>
-      <article class="public-summary-card">
-        <div class="public-summary-card-head">
-          <span>TOTAL DATA LANSIA</span>
-          <i class="fa-solid fa-person-cane"></i>
-        </div>
-        <strong class="public-summary-value"><?= $totalLansia ?></strong>
-        <p>Data pemeriksaan lansia terdaftar.</p>
-      </article>
-      <article class="public-summary-card">
-        <div class="public-summary-card-head">
-          <span>JADWAL PELAYANAN</span>
-          <i class="fa-regular fa-clock"></i>
-        </div>
-        <strong class="public-summary-value"><?= $totalJadwalMendatang ?></strong>
-        <p>Agenda pemeriksaan mendatang.</p>
-      </article>
-    </div>
-  </div>
-</section>
 
 <!-- ================= JELAJAHI LAYANAN ================= -->
 <section id="jelajahi" class="explore-section">
@@ -352,27 +309,27 @@ if ($resG) {
   <div class="container">
     <div class="text-center mb-4">
       <span class="section-badge">Tiga Kategori Utama</span>
-      <h3 class="fw-bold mt-2" style="color: #8E4A64;">Layanan Terpisah & Terfokus</h3>
+      <h3 class="fw-bold mt-2" style="color: #123B70;">Layanan Terpisah & Terfokus</h3>
       <p class="text-muted">Pemisahan data mandiri untuk mendukung pencatatan kesehatan yang akurat dan terorganisir.</p>
     </div>
     <div class="row g-4">
       <!-- Card Balita -->
       <div class="col-md-4">
         <div class="stat-card stat-card-balita h-100 text-center p-4">
-          <div class="stat-icon mb-3 mx-auto" style="width: 60px; height: 60px; font-size: 1.5rem; background: linear-gradient(135deg, #F49FB5, #8E4A64);">
+          <div class="stat-icon mb-3 mx-auto" style="width: 60px; height: 60px; font-size: 1.5rem; background: linear-gradient(135deg, #60A5FA, #123B70);">
             <i class="fa-solid fa-child-reaching"></i>
           </div>
-          <h5 class="fw-bold mb-2" style="color: #8E4A64;">Data Balita</h5>
+          <h5 class="fw-bold mb-2" style="color: #123B70;">Data Balita</h5>
           <p class="text-muted small mb-0">Pemantauan berat badan, tinggi badan, status gizi (Normal, Berisiko, Stunting), serta grafik pertumbuhan balita.</p>
         </div>
       </div>
       <!-- Card Ibu Hamil -->
       <div class="col-md-4">
         <div class="stat-card stat-card-bumil h-100 text-center p-4">
-          <div class="stat-icon mb-3 mx-auto" style="width: 60px; height: 60px; font-size: 1.5rem; background: linear-gradient(135deg, #EC88B0, #1D4ED8);">
+          <div class="stat-icon mb-3 mx-auto" style="width: 60px; height: 60px; font-size: 1.5rem; background: linear-gradient(135deg, #3B82F6, #1D4ED8);">
             <i class="fa-solid fa-person-pregnant"></i>
           </div>
-          <h5 class="fw-bold mb-2" style="color: #8E4A64;">Data Ibu Hamil</h5>
+          <h5 class="fw-bold mb-2" style="color: #123B70;">Data Ibu Hamil</h5>
           <p class="text-muted small mb-0">Pencatatan usia kehamilan, perkiraan lahir (HPL), tekanan darah, dan pemeriksaan rutin ibu hamil.</p>
         </div>
       </div>
@@ -382,7 +339,7 @@ if ($resG) {
           <div class="stat-icon mb-3 mx-auto" style="width: 60px; height: 60px; font-size: 1.5rem; background: linear-gradient(135deg, #93C5FD, #1E40AF);">
             <i class="fa-solid fa-person-cane"></i>
           </div>
-          <h5 class="fw-bold mb-2" style="color: #8E4A64;">Data Lansia</h5>
+          <h5 class="fw-bold mb-2" style="color: #123B70;">Data Lansia</h5>
           <p class="text-muted small mb-0">Monitoring tekanan darah, berat & tinggi badan, serta riwayat pemeriksaan kesehatan lansia secara berkala.</p>
         </div>
       </div>
@@ -391,11 +348,11 @@ if ($resG) {
 </section>
 
 <!-- ================= JADWAL PELAYANAN POSYANDU ================= -->
-<section id="jadwal" class="py-5" style="background: #FFF6F8;">
+<section id="jadwal" class="py-5" style="background: #F0F7FF;">
   <div class="container">
     <div class="text-center mb-4">
       <span class="section-badge"><i class="fa-regular fa-calendar-check me-1"></i> Informasi Agenda</span>
-      <h3 class="fw-bold mt-2" style="color: #8E4A64;">Jadwal Pelayanan Posyandu</h3>
+      <h3 class="fw-bold mt-2" style="color: #123B70;">Jadwal Pelayanan Posyandu</h3>
       <p class="text-muted mx-auto" style="max-width: 680px;">
         Informasi jadwal pemeriksaan dan pelayanan kesehatan rutin bagi Balita, Ibu Hamil, dan Lansia di seluruh 8 Posyandu Tropodo.
       </p>
@@ -446,18 +403,18 @@ if ($resG) {
                data-posyandu="<?= $pid ?>"
                data-text="<?= strtolower(bersih($j['nama_posyandu'] . ' ' . $j['lokasi'] . ' ' . $j['keterangan'] . ' ' . $j['alamat_posyandu'])) ?>">
             <div class="card schedule-public-card h-100 border-0 shadow-sm position-relative overflow-hidden">
-              <div class="schedule-card-accent" style="height: 4px; background: linear-gradient(90deg, #F49FB5, #8E4A64);"></div>
+              <div class="schedule-card-accent" style="height: 4px; background: linear-gradient(90deg, #60A5FA, #123B70);"></div>
               <div class="card-body p-3.5 p-md-4 d-flex flex-column">
                 
                 <!-- Header Tanggal & Status Badge -->
                 <div class="d-flex justify-content-between align-items-start mb-3">
                   <div class="d-flex align-items-center gap-2.5">
-                    <div class="schedule-calendar-badge text-center rounded-3 p-2 text-white" style="background: linear-gradient(135deg, #8E4A64, #EC88B0); min-width: 54px;">
+                    <div class="schedule-calendar-badge text-center rounded-3 p-2 text-white" style="background: linear-gradient(135deg, #123B70, #3B82F6); min-width: 54px;">
                       <div class="fw-bold fs-4 lh-1"><?= $tglAngka ?></div>
                       <div class="small text-uppercase fw-semibold" style="font-size: 0.65rem; opacity: 0.95;"><?= $blnSingkat ?></div>
                     </div>
                     <div class="ms-1">
-                      <span class="badge rounded-pill px-2 py-0.5 mb-1" style="background: #FDE7EE; color: #8E4A64; font-size: 0.72rem;">
+                      <span class="badge rounded-pill px-2 py-0.5 mb-1" style="background: #E0EFFE; color: #123B70; font-size: 0.72rem;">
                         <i class="fa-regular fa-calendar me-1"></i><?= $namaHari ?>
                       </span>
                       <div class="small fw-semibold text-muted"><?= $tglIndoTeks ?></div>
@@ -472,21 +429,21 @@ if ($resG) {
                       Selesai
                     </span>
                   <?php else: ?>
-                    <span class="badge rounded-pill px-2.5 py-1 small" style="background: #FCE7EF; color: #1D4ED8;">
+                    <span class="badge rounded-pill px-2.5 py-1 small" style="background: #DBEAFE; color: #1D4ED8;">
                       <i class="fa-regular fa-clock me-1"></i> Akan Datang
                     </span>
                   <?php endif; ?>
                 </div>
 
                 <!-- Nama Posyandu -->
-                <h5 class="fw-bold mb-2" style="color: #8E4A64; font-size: 1.05rem;">
+                <h5 class="fw-bold mb-2" style="color: #123B70; font-size: 1.05rem;">
                   <?= bersih($j['nama_posyandu']) ?>
                 </h5>
 
                 <!-- Meta Jam & Lokasi -->
                 <div class="schedule-meta-list small text-muted mb-3 d-grid gap-2">
                   <div class="d-flex align-items-center gap-2">
-                    <span style="width: 28px; height: 28px; background: #FDE7EE; color: #EC88B0; display: flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0;">
+                    <span style="width: 28px; height: 28px; background: #E0EFFE; color: #3B82F6; display: flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0;">
                       <i class="fa-regular fa-clock"></i>
                     </span>
                     <span>
@@ -503,7 +460,7 @@ if ($resG) {
 
                 <!-- Keterangan -->
                 <?php if (!empty($j['keterangan'])): ?>
-                  <div class="p-2.5 rounded-3 mb-3 small flex-grow-1" style="background: #F8FAFC; border-left: 3px solid #F49FB5;">
+                  <div class="p-2.5 rounded-3 mb-3 small flex-grow-1" style="background: #F8FAFC; border-left: 3px solid #60A5FA;">
                     <div class="text-muted" style="line-height: 1.45;">
                       <i class="fa-solid fa-clipboard-check text-primary me-1"></i>
                       <?= bersih($j['keterangan']) ?>
@@ -516,6 +473,10 @@ if ($resG) {
                 <!-- Footer Kartu -->
                 <div class="pt-2 border-top d-flex justify-content-between align-items-center mt-auto">
                   <span class="small text-muted" style="font-size: 0.75rem;"><i class="fa-solid fa-user-doctor text-success me-1"></i>Bidan Terjadwal</span>
+                  <button type="button" class="btn btn-sm btn-link text-decoration-none fw-semibold p-0" style="color: #3B82F6;"
+                          data-bs-toggle="modal" data-bs-target="#modalPosyandu<?= $pid ?>">
+                    Lihat Detail <i class="fa-solid fa-chevron-right ms-1" style="font-size: 0.75rem;"></i>
+                  </button>
                 </div>
 
               </div>
@@ -552,7 +513,7 @@ if ($resG) {
   <div class="container">
     <div class="text-center mb-4">
       <span class="section-badge">Wilayah Pelayanan</span>
-      <h3 class="fw-bold mt-2" style="color: #8E4A64;">8 Posyandu Aktif di Tropodo</h3>
+      <h3 class="fw-bold mt-2" style="color: #123B70;">8 Posyandu Aktif di Tropodo</h3>
       <p class="text-muted">Klik pada kartu Posyandu untuk melihat ringkasan statistik dan grafik pertumbuhan wilayah.</p>
     </div>
     <div class="row g-3 g-lg-4">
@@ -567,7 +528,7 @@ if ($resG) {
               <div class="posyandu-icon mb-2">
                 <i class="fa-solid <?= $ikonList[$i % count($ikonList)] ?>"></i>
               </div>
-              <h6 class="fw-bold mb-1" style="color: #8E4A64;"><?= bersih($p['nama']) ?></h6>
+              <h6 class="fw-bold mb-1" style="color: #123B70;"><?= bersih($p['nama']) ?></h6>
               <p class="small text-muted mb-2"><?= bersih($p['alamat']) ?></p>
               <div class="posyandu-category-counts" aria-label="Ringkasan data">
                 <span class="badge-status badge-normal"><i class="fa-solid fa-child-reaching me-1"></i><?= (int)$p['total'] ?> Balita</span>
@@ -579,11 +540,11 @@ if ($resG) {
                 $tglUnixNj = strtotime($nj['tanggal']);
                 $tglIndoNj = date('d', $tglUnixNj) . ' ' . $listBulanIndo[(int)date('n', $tglUnixNj) - 1] . ' ' . date('Y', $tglUnixNj);
               ?>
-                <div class="posyandu-next-schedule mt-2 pt-2 border-top text-center" style="font-size: 0.74rem; color: #8E4A64;">
+                <div class="posyandu-next-schedule mt-2 pt-2 border-top text-center" style="font-size: 0.74rem; color: #123B70;">
                   <i class="fa-regular fa-calendar-days text-primary me-1"></i> Jadwal: <strong><?= $tglIndoNj ?></strong>
                 </div>
               <?php endif; ?>
-              <p class="small mt-2 mb-0 fw-semibold" style="color: #F49FB5;"><i class="fa-solid fa-chart-simple me-1"></i>Lihat Detail</p>
+              <p class="small mt-2 mb-0 fw-semibold" style="color: #60A5FA;"><i class="fa-solid fa-chart-simple me-1"></i>Lihat Detail</p>
             </div>
           </div>
         </div>
@@ -604,8 +565,8 @@ if ($resG) {
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content posyandu-modal-content">
       <div class="modal-header">
-        <h5 class="modal-title fw-bold" style="color: #8E4A64;">
-          <i class="fa-solid fa-house-medical me-2" style="color: #F49FB5;"></i> <?= bersih($p['nama']) ?>
+        <h5 class="modal-title fw-bold" style="color: #123B70;">
+          <i class="fa-solid fa-house-medical me-2" style="color: #60A5FA;"></i> <?= bersih($p['nama']) ?>
         </h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
@@ -615,7 +576,7 @@ if ($resG) {
         <div class="row g-2 mb-3 text-center">
           <div class="col-3">
             <div class="mini-stat">
-              <div class="fw-bold fs-5" style="color: #8E4A64;"><?= (int)$p['total'] ?></div>
+              <div class="fw-bold fs-5" style="color: #123B70;"><?= (int)$p['total'] ?></div>
               <div class="small text-muted">Total Balita</div>
             </div>
           </div>
@@ -640,7 +601,7 @@ if ($resG) {
         </div>
 
         <?php if (!empty($grafikPosyandu[$p['id']]['label'])): ?>
-          <h6 class="fw-bold mb-2 mt-3" style="color: #8E4A64;">Grafik Pertumbuhan Balita (Rata-rata)</h6>
+          <h6 class="fw-bold mb-2 mt-3" style="color: #123B70;">Grafik Pertumbuhan Balita (Rata-rata)</h6>
           <canvas id="modalChart<?= $p['id'] ?>" height="160"></canvas>
         <?php else: ?>
           <div class="text-center text-muted py-3 small mt-3">
@@ -649,8 +610,8 @@ if ($resG) {
         <?php endif; ?>
 
         <!-- Jadwal Pelayanan Terdekat di Posyandu ini -->
-        <div class="mt-3 p-3 rounded-3" style="background: #FFF6F8; border: 1px solid #BFDBFE;">
-          <h6 class="fw-bold mb-2" style="color: #8E4A64; font-size: 0.9rem;">
+        <div class="mt-3 p-3 rounded-3" style="background: #F0F7FF; border: 1px solid #BFDBFE;">
+          <h6 class="fw-bold mb-2" style="color: #123B70; font-size: 0.9rem;">
             <i class="fa-regular fa-calendar-check me-2 text-primary"></i>Jadwal Pelayanan Terdekat
           </h6>
           <?php if (!empty($jadwalPerPosyandu[$p['id']])): 
@@ -659,7 +620,7 @@ if ($resG) {
             <div>
               <div class="fw-semibold text-dark small">
                 <i class="fa-regular fa-calendar me-1 text-primary"></i> <?= formatTanggalIndo($nextJadwal['tanggal'], true) ?>
-                <span class="badge rounded-pill ms-2" style="background: #FCE7EF; color: #1D4ED8;"><i class="fa-regular fa-clock me-1"></i><?= date('H:i', strtotime($nextJadwal['waktu_mulai'])) ?> - <?= $nextJadwal['waktu_selesai'] ? date('H:i', strtotime($nextJadwal['waktu_selesai'])) : 'Selesai' ?> WIB</span>
+                <span class="badge rounded-pill ms-2" style="background: #DBEAFE; color: #1D4ED8;"><i class="fa-regular fa-clock me-1"></i><?= date('H:i', strtotime($nextJadwal['waktu_mulai'])) ?> - <?= $nextJadwal['waktu_selesai'] ? date('H:i', strtotime($nextJadwal['waktu_selesai'])) : 'Selesai' ?> WIB</span>
               </div>
               <div class="small text-muted mt-1">
                 <i class="fa-solid fa-location-dot text-danger me-1"></i> <?= bersih($nextJadwal['lokasi'] ?: $nextJadwal['alamat_posyandu']) ?>
@@ -692,7 +653,7 @@ if ($resG) {
     <div class="row align-items-center g-4">
       <div class="col-md-6">
         <span class="section-badge">Tentang Posyandu</span>
-        <h3 class="fw-bold mt-2" style="color: #8E4A64;">Sistem Informasi Posyandu Tropodo</h3>
+        <h3 class="fw-bold mt-2" style="color: #123B70;">Sistem Informasi Posyandu Tropodo</h3>
         <p class="text-muted">Aplikasi ini hadir untuk membantu para kader dan bidan desa dalam memantau kesehatan seluruh warga dari berbagai generasi secara terintegrasi:</p>
         <ul class="list-unstyled tentang-list">
           <li><i class="fa-solid fa-circle-check text-primary"></i> <strong>Data Balita:</strong> Pemantauan status gizi dan deteksi dini risiko stunting.</li>
@@ -739,8 +700,8 @@ document.querySelectorAll('[id^="modalPosyandu"]').forEach(function(modalEl) {
       data: {
         labels: data.label,
         datasets: [
-          { label: 'Berat (kg)', data: data.berat, yAxisID: 'yBerat', borderColor: '#F49FB5', backgroundColor: 'rgba(96,165,250,0.12)', tension: 0.35, fill: false },
-          { label: 'Tinggi (cm)', data: data.tinggi, yAxisID: 'yTinggi', borderColor: '#8E4A64', backgroundColor: 'rgba(18,59,112,0.12)', tension: 0.35, fill: false }
+          { label: 'Berat (kg)', data: data.berat, yAxisID: 'yBerat', borderColor: '#60A5FA', backgroundColor: 'rgba(96,165,250,0.12)', tension: 0.35, fill: false },
+          { label: 'Tinggi (cm)', data: data.tinggi, yAxisID: 'yTinggi', borderColor: '#123B70', backgroundColor: 'rgba(18,59,112,0.12)', tension: 0.35, fill: false }
         ]
       },
       options: {

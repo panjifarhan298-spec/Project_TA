@@ -7,6 +7,14 @@ cekRoleAdminAtauBidan();
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header("Location: ../riwayat-pengukuran.php"); exit; }
 
 $idBalita   = (int)($_POST['id_balita'] ?? 0);
+$checkBalita = mysqli_prepare($koneksi, "SELECT ttl, posyandu_id FROM balita WHERE id=? AND kategori='balita' LIMIT 1");
+mysqli_stmt_bind_param($checkBalita, 'i', $idBalita);
+mysqli_stmt_execute($checkBalita);
+$balita = mysqli_fetch_assoc(mysqli_stmt_get_result($checkBalita));
+if (!$balita || (isPetugas() && !validasiAksesPosyandu($balita['posyandu_id']))) {
+    header('Location: ../riwayat-pengukuran.php?error=akses_ditolak');
+    exit;
+}
 $tanggal    = trim($_POST['tanggal'] ?? '');
 $berat      = (float)($_POST['berat'] ?? 0);
 $tinggi     = (float)($_POST['tinggi'] ?? 0);
@@ -23,11 +31,7 @@ $stmt = mysqli_prepare($koneksi, "INSERT INTO pengukuran (id_balita, tanggal, be
 mysqli_stmt_bind_param($stmt, "isdds", $idBalita, $tanggal, $berat, $tinggi, $keterangan);
 mysqli_stmt_execute($stmt);
 
-// Ambil data balita untuk hitung ulang status & umur terbaru
-$stmtB = mysqli_prepare($koneksi, "SELECT ttl FROM balita WHERE id = ?");
-mysqli_stmt_bind_param($stmtB, "i", $idBalita);
-mysqli_stmt_execute($stmtB);
-$balita = mysqli_fetch_assoc(mysqli_stmt_get_result($stmtB));
+// Gunakan data Balita yang sudah divalidasi sebelum penyimpanan.
 
 if ($balita) {
     $umurBulan = hitungUmurBulan($balita['ttl']);

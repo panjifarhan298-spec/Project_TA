@@ -29,7 +29,7 @@ if (isset($_GET['error']) && $_GET['error'] === 'akses_ditolak') {
   * { box-sizing: border-box; }
   body {
     font-family: 'Poppins', sans-serif;
-    background: #FFF6F8;
+    background: #F0F7FF;
     min-height: 100vh;
     margin: 0;
     display: flex;
@@ -50,7 +50,7 @@ if (isset($_GET['error']) && $_GET['error'] === 'akses_ditolak') {
   }
   .login-left-banner {
     flex: 0 0 44%;
-    background: linear-gradient(145deg, #8E4A64 0%, #1A4D8F 45%, #F49FB5 100%);
+    background: linear-gradient(145deg, #123B70 0%, #1A4D8F 45%, #60A5FA 100%);
     color: #FFFFFF;
     padding: 38px 30px;
     display: flex;
@@ -113,7 +113,7 @@ if (isset($_GET['error']) && $_GET['error'] === 'akses_ditolak') {
   }
   .form-control-custom:focus {
     background: #FFFFFF;
-    border-color: #F49FB5;
+    border-color: #60A5FA;
     box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
   }
   .input-group-custom {
@@ -143,7 +143,7 @@ if (isset($_GET['error']) && $_GET['error'] === 'akses_ditolak') {
     z-index: 5;
   }
   .btn-login-pill {
-    background: linear-gradient(135deg, #8E4A64 0%, #F49FB5 100%);
+    background: linear-gradient(135deg, #123B70 0%, #60A5FA 100%);
     color: #FFFFFF;
     font-weight: 700;
     border-radius: 99px;
@@ -218,10 +218,10 @@ if (isset($_GET['error']) && $_GET['error'] === 'akses_ditolak') {
   <!-- Kolom Kanan: Form Login Sesuai Gambar 2 -->
   <div class="login-right-form">
     <div class="mb-4">
-      <span class="d-block fw-bold small text-uppercase mb-1" style="color: #F49FB5; letter-spacing: 0.8px; font-size: 0.75rem;">
+      <span class="d-block fw-bold small text-uppercase mb-1" style="color: #60A5FA; letter-spacing: 0.8px; font-size: 0.75rem;">
         SELAMAT DATANG KEMBALI
       </span>
-      <h3 class="fw-bold mb-1" style="color: #8E4A64; font-size: 1.7rem;">Masuk ke akun Anda</h3>
+      <h3 class="fw-bold mb-1" style="color: #123B70; font-size: 1.7rem;">Masuk ke akun Anda</h3>
       <p class="text-muted small mb-0" style="font-size: 0.82rem;">Gunakan username dan password untuk melanjutkan.</p>
     </div>
 
