@@ -8,11 +8,12 @@ $cari = trim($_GET['cari'] ?? '');
 
 $sql = "SELECT pk.*, b.nama AS nama_balita, p.nama AS nama_posyandu
         FROM pengukuran pk
-        JOIN balita b ON b.id = pk.id_balita
+        JOIN balita b ON b.id = pk.id_balita AND b.kategori='balita'
         JOIN posyandu p ON p.id = b.posyandu_id";
+if (isPetugas()) $sql .= " WHERE b.posyandu_id=" . (int)(getAssignedPosyanduId() ?? 0);
 $params = []; $types = "";
 if ($cari !== '') {
-    $sql .= " WHERE b.nama LIKE ?";
+    $sql .= (strpos($sql, ' WHERE ') !== false ? " AND " : " WHERE ") . "b.nama LIKE ?";
     $params[] = "%$cari%";
     $types .= "s";
 }

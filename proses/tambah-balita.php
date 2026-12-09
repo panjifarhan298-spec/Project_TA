@@ -17,6 +17,7 @@ $nik         = trim($_POST['nik'] ?? '');
 $ttl         = trim($_POST['ttl'] ?? '');
 $jk          = trim($_POST['jk'] ?? '');
 $posyanduId  = (int)($_POST['posyandu_id'] ?? 0);
+if (isPetugas()) { $assigned = getAssignedPosyanduId(); if (!$assigned) { header('Location: ../login.php?error=akses_ditolak'); exit; } $posyanduId = (int)$assigned; }
 $berat       = (float)($_POST['berat'] ?? 0);
 $tinggi      = (float)($_POST['tinggi'] ?? 0);
 $ayah        = trim($_POST['nama_ayah'] ?? '');

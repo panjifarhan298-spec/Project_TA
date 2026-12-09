@@ -16,6 +16,8 @@ if (!isset($halaman[$kategori])) {
     exit('Kategori impor tidak valid.');
 }
 $redirect = $halaman[$kategori];
+$assignedPosyandu = isPetugas() ? getAssignedPosyanduId() : null;
+if (isPetugas() && !$assignedPosyandu) { http_response_code(403); exit('Akun Petugas belum memiliki penugasan Posyandu.'); }
 
 function importSelesai($kategori, $hasil, $redirect) {
     $_SESSION['import_result'] = ['kategori' => $kategori] + $hasil;
@@ -145,6 +147,7 @@ while (($values = fgetcsv($handle, null, $delimiter)) !== false) {
     $lineErrors = [];
     $posyanduId = filter_var($row['posyandu_id'], FILTER_VALIDATE_INT);
     if (!$posyanduId || !isset($posyanduIds[$posyanduId])) $lineErrors[] = 'ID Posyandu tidak ditemukan';
+    if (isPetugas() && (int)$posyanduId !== (int)$assignedPosyandu) $lineErrors[] = 'Petugas hanya dapat mengimpor data untuk Posyandu penugasannya';
     $nik = $row['nik'];
     if ($nik === '' || strlen($nik) > 20) $lineErrors[] = 'NIK wajib diisi (maksimal 20 karakter)';
     if ($row['nama'] === '' || preg_match('/^.{1,100}$/u', $row['nama']) !== 1) $lineErrors[] = 'Nama wajib diisi (maksimal 100 karakter)';
@@ -181,10 +184,14 @@ while (($values = fgetcsv($handle, null, $delimiter)) !== false) {
             $data[$field] = $number;
         }
         $usia = $row['usia_kehamilan'] === '' ? null : filter_var($row['usia_kehamilan'], FILTER_VALIDATE_INT);
-        if ($row['usia_kehamilan'] !== '' && ($usia === false || $usia < 0 || $usia > 45)) $lineErrors[] = 'Usia kehamilan harus antara 0 dan 45 minggu';
+        if ($row['usia_kehamilan'] !== '' && ($usia === false || $usia < 1 || $usia > 45)) $lineErrors[] = 'Usia kehamilan harus antara 1 dan 45 minggu';
         $data['usia_kehamilan'] = $usia;
         $hpl = importTanggal($row['hpl']);
         if ($hpl === false) $lineErrors[] = 'HPL tidak valid';
+        if ($usia !== null && $usia !== false && $usia >= 1 && $usia <= 45) {
+            $dasarHPL = DateTime::createFromFormat('!Y-m-d', $tanggalPeriksa);
+            if ($dasarHPL) { $dasarHPL->modify('+' . ((40 - $usia) * 7) . ' days'); $hpl = $dasarHPL->format('Y-m-d'); }
+        }
         $data['hpl'] = $hpl;
         $data['alamat'] = $row['alamat'];
         $data['no_telepon'] = $row['no_telepon'];

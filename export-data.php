@@ -10,6 +10,11 @@ if (!isset($labels[$kategori])) $kategori = 'balita';
 
 $cari = trim($_GET['cari'] ?? '');
 $pid = (int)($_GET['posyandu_id'] ?? 0);
+if (isPetugas()) {
+    $assigned = getAssignedPosyanduId();
+    if (!$assigned) { http_response_code(403); exit('Akun Petugas belum memiliki penugasan Posyandu.'); }
+    $pid = (int)$assigned;
+}
 
 header('Content-Type: application/vnd.ms-excel; charset=utf-8');
 header('Content-Disposition: attachment; filename="rekap-' . $kategori . '-' . date('Ymd-His') . '.xls"');

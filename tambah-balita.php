@@ -5,7 +5,7 @@ require_once 'includes/functions.php';
 cekRoleAdminAtauBidan();
 
 $daftarPosyandu = [];
-$resP = mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
+$resP = isPetugas() ? mysqli_query($koneksi, "SELECT id, nama FROM posyandu WHERE id=" . (int)(getAssignedPosyanduId() ?? 0)) : mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
 while ($row = mysqli_fetch_assoc($resP)) $daftarPosyandu[] = $row;
 
 $error = $_GET['error'] ?? '';

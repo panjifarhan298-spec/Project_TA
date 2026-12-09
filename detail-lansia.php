@@ -25,6 +25,8 @@ if ($tabelAda) {
     $data = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 }
 
+if ($data && !validasiAksesPosyandu($data['posyandu_id'])) { header('Location: data-lansia.php?error=akses_ditolak'); exit; }
+
 if (!$data) {
     header('Location: data-lansia.php');
     exit;
@@ -94,6 +96,7 @@ require_once 'includes/navbar.php';
           <div class="col-sm-6"><span class="text-muted">Jenis Kelamin</span><div class="fw-semibold"><?= ($data['jenis_kelamin'] ?? $data['jk'] ?? '') === 'L' ? 'Laki-laki' : 'Perempuan' ?></div></div>
           <div class="col-sm-6"><span class="text-muted">Tanggal Lahir / Umur</span><div class="fw-semibold"><?= $tglLahir ? date('d-m-Y', strtotime($tglLahir)) : '-' ?> / <?= $umur ?> tahun</div></div>
           <div class="col-sm-6"><span class="text-muted">Posyandu</span><div class="fw-semibold"><?= bersih($data['nama_posyandu']) ?></div></div>
+          <div class="col-sm-6"><span class="text-muted">Status Lansia</span><div class="fw-semibold"><?= bersih($data['status_peserta'] ?? 'Aktif') ?></div></div>
           <div class="col-sm-6"><span class="text-muted">Alamat</span><div class="fw-semibold"><?= bersih($data['alamat'] ?? '-') ?></div></div>
           <div class="col-sm-6"><span class="text-muted">No. Telepon</span><div class="fw-semibold"><?= bersih($data['no_telepon'] ?? '-') ?></div></div>
           <div class="col-sm-6"><span class="text-muted">Penyakit Kronis</span><div class="fw-semibold"><?= bersih($data['penyakit_kronis'] ?? 'Tidak Ada') ?></div></div>

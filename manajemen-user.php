@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once 'includes/auth.php';
 require_once 'config/koneksi.php';
 require_once 'includes/functions.php';
@@ -11,7 +11,7 @@ $countPetugas = (int)(mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT COUNT(*)
 
 // Ambil daftar pengguna non-admin (mengecualikan admin)
 $daftarUser = [];
-$res = mysqli_query($koneksi, "SELECT id, username, nama, role, created_at FROM users WHERE role != 'admin' ORDER BY FIELD(role, 'bidan', 'petugas'), nama ASC");
+$res = mysqli_query($koneksi, "SELECT u.id, u.username, u.nama, u.role, u.posyandu_id, u.created_at, p.nama AS nama_posyandu FROM users u LEFT JOIN posyandu p ON p.id=u.posyandu_id WHERE u.role != 'admin' ORDER BY FIELD(u.role, 'bidan', 'petugas'), u.nama ASC");
 while ($row = mysqli_fetch_assoc($res)) {
     $daftarUser[] = $row;
 }
@@ -127,7 +127,7 @@ require_once 'includes/navbar.php';
               <a href="proses/hapus-user.php?id=<?= $u['id'] ?>" onclick="return confirm('Apakah Anda yakin ingin menghapus akun <?= htmlspecialchars(addslashes($u['nama'])) ?>?');" class="btn btn-sm btn-outline-danger btn-hapus" title="Hapus Pengguna"><i class="fa-solid fa-trash"></i></a>
             </div>
 
-            <p class="small text-muted mb-3">Username: <strong><?= bersih($u['username']) ?></strong> &bull; Dibuat: <?= date('d M Y', strtotime($u['created_at'])) ?></p>
+            <p class="small text-muted mb-3">Username: <strong><?= bersih($u['username']) ?></strong><?php if ($u['role'] === 'petugas'): ?> &bull; Posyandu: <strong><?= bersih($u['nama_posyandu'] ?? 'Belum ditugaskan') ?></strong><?php endif; ?> &bull; Dibuat: <?= date('d M Y', strtotime($u['created_at'])) ?></p>
           </div>
 
           <form action="proses/ubah-password.php" method="POST" class="row g-2 mt-2 pt-2 border-top">

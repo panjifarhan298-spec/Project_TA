@@ -26,13 +26,15 @@ if ($tabelAda) {
     $data = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 }
 
+if ($data && !validasiAksesPosyandu($data['posyandu_id'])) { header('Location: data-ibu-hamil.php?error=akses_ditolak'); exit; }
+
 if (!$data) {
     header('Location: data-ibu-hamil.php');
     exit;
 }
 
 $daftarPosyandu = [];
-$resP = mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
+$resP = isPetugas() ? mysqli_query($koneksi, "SELECT id, nama FROM posyandu WHERE id=" . (int)(getAssignedPosyanduId() ?? 0)) : mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
 while ($row = mysqli_fetch_assoc($resP)) $daftarPosyandu[] = $row;
 
 $pageTitle = 'Edit Ibu Hamil';
@@ -91,19 +93,26 @@ require_once 'includes/navbar.php';
         <input type="text" name="alamat" class="form-control" value="<?= bersih($data['alamat'] ?? '') ?>">
       </div>
 
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Status Ibu</label>
+        <select name="status_peserta" class="form-select">
+          <option value="Aktif" <?= ($data['status_peserta'] ?? 'Aktif') === 'Aktif' ? 'selected' : '' ?>>Masih Hamil</option>
+          <option value="Sudah Tidak Hamil" <?= ($data['status_peserta'] ?? '') === 'Sudah Tidak Hamil' ? 'selected' : '' ?>>Sudah Tidak Hamil</option>
+        </select>
+      </div>
       <div class="col-12"><hr class="my-1 text-muted"></div>
       <div class="col-12"><h6 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-person-breastfeeding me-1"></i> Data Kehamilan & Pengukuran Fisik</h6></div>
 
       <div class="col-md-3">
         <label class="form-label small fw-semibold">Usia Kehamilan (Minggu)</label>
         <div class="input-group">
-          <input type="number" min="1" max="45" name="usia_kehamilan" class="form-control" value="<?= $data['usia_kehamilan'] ?? '' ?>">
+          <input type="number" min="1" max="45" id="usia_kehamilan" name="usia_kehamilan" class="form-control" value="<?= $data['usia_kehamilan'] ?? '' ?>">
           <span class="input-group-text">minggu</span>
         </div>
       </div>
       <div class="col-md-3">
         <label class="form-label small fw-semibold">HPL (Hari Perkiraan Lahir)</label>
-        <input type="date" name="hpl" class="form-control" value="<?= $data['hpl'] ?? '' ?>">
+        <input type="date" id="hpl" name="hpl" class="form-control" readonly value="<?= $data['hpl'] ?? '' ?>">
       </div>
       <div class="col-md-3">
         <label class="form-label small fw-semibold">Berat Badan (Kg)</label>
@@ -131,11 +140,11 @@ require_once 'includes/navbar.php';
           <input type="number" step="0.1" min="0" name="lingkar_lengan" class="form-control" value="<?= $data['lingkar_lengan'] ?? '' ?>" placeholder="Contoh: 24.5">
           <span class="input-group-text">cm</span>
         </div>
-        <div class="form-text">Batas normal LiLA bumil &ge; 23.5 cm</div>
+        <div class="form-text">Batas normal LiLA bumil &ge; 23.5 cm. HPL dihitung otomatis dari usia kehamilan dan tanggal pemeriksaan.</div>
       </div>
       <div class="col-md-4">
         <label class="form-label small fw-semibold">Tanggal Pemeriksaan</label>
-        <input type="date" name="tanggal_periksa" class="form-control" value="<?= $data['tanggal_periksa'] ?? date('Y-m-d') ?>">
+        <input type="date" id="tanggal_periksa" name="tanggal_periksa" class="form-control" value="<?= $data['tanggal_periksa'] ?? date('Y-m-d') ?>">
       </div>
 
       <div class="col-12 d-flex gap-2 justify-content-end mt-4">
@@ -147,6 +156,23 @@ require_once 'includes/navbar.php';
 </main>
 
 <script>
+function hitungHPL() {
+  const usia = parseInt(document.getElementById('usia_kehamilan')?.value || '', 10);
+  const tglPeriksa = document.getElementById('tanggal_periksa')?.value;
+  const hpl = document.getElementById('hpl');
+  if (!hpl) return;
+  if (!Number.isInteger(usia) || usia < 1 || usia > 45 || !tglPeriksa) { hpl.value = ''; return; }
+  const tanggal = new Date(tglPeriksa + 'T00:00:00');
+  tanggal.setDate(tanggal.getDate() + ((40 - usia) * 7));
+  const yyyy = tanggal.getFullYear();
+  const mm = String(tanggal.getMonth() + 1).padStart(2, '0');
+  const dd = String(tanggal.getDate()).padStart(2, '0');
+  hpl.value = `${yyyy}-${mm}-${dd}`;
+}
+document.getElementById('usia_kehamilan')?.addEventListener('input', hitungHPL);
+document.getElementById('tanggal_periksa')?.addEventListener('change', hitungHPL);
+hitungHPL();
+
 function hitungUmurOtomatis(tgl) {
   if (!tgl) return;
   const lahir = new Date(tgl);

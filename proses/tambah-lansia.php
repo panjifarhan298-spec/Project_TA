@@ -21,6 +21,7 @@ $penyakitKronis  = trim($_POST['penyakit_kronis'] ?? '') ?: 'Tidak Ada';
 $tekanan         = trim($_POST['tekanan_darah'] ?? '');
 $tgl_periksa     = trim($_POST['tanggal_periksa'] ?? '') ?: date('Y-m-d');
 $posyanduId      = (int)($_POST['posyandu_id'] ?? 0);
+if (isPetugas()) { $assigned = getAssignedPosyanduId(); if (!$assigned) { header('Location: ../login.php?error=akses_ditolak'); exit; } $posyanduId = (int)$assigned; }
 
 if ($nama === '' || $nik === '' || !in_array($jk, ['L', 'P']) || $tgl_lahir === '' || $posyanduId <= 0) {
     header('Location: ../tambah-lansia.php?error=validasi');

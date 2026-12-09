@@ -26,13 +26,15 @@ if ($tabelAda) {
     $data = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 }
 
+if ($data && !validasiAksesPosyandu($data['posyandu_id'])) { header('Location: data-lansia.php?error=akses_ditolak'); exit; }
+
 if (!$data) {
     header('Location: data-lansia.php');
     exit;
 }
 
 $daftarPosyandu = [];
-$resP = mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
+$resP = isPetugas() ? mysqli_query($koneksi, "SELECT id, nama FROM posyandu WHERE id=" . (int)(getAssignedPosyanduId() ?? 0)) : mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
 while ($row = mysqli_fetch_assoc($resP)) $daftarPosyandu[] = $row;
 
 $pageTitle = 'Edit Lansia';
@@ -78,6 +80,13 @@ require_once 'includes/navbar.php';
         <input type="number" name="umur" id="umur" class="form-control" value="<?= $data['umur'] ?? 0 ?>" min="0" max="150">
       </div>
 
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Status Lansia</label>
+        <select name="status_peserta" class="form-select">
+          <option value="Aktif" <?= ($data['status_peserta'] ?? 'Aktif') === 'Aktif' ? 'selected' : '' ?>>Aktif</option>
+          <option value="Telah Meninggal" <?= ($data['status_peserta'] ?? '') === 'Telah Meninggal' ? 'selected' : '' ?>>Telah Meninggal</option>
+        </select>
+      </div>
       <div class="col-md-6">
         <label class="form-label small fw-semibold">Nomor Telepon / HP</label>
         <div class="input-group">

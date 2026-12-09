@@ -6,10 +6,11 @@ cekRoleAdminAtauBidan();
 if (empty($_SESSION['csrf_token'])) $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 $csrfToken = $_SESSION['csrf_token'];
 
-$posyanduFilter = (int)($_GET['posyandu_id'] ?? 0);
+$posyanduFilter = isPetugas() ? (int)(getAssignedPosyanduId() ?? 0) : (int)($_GET['posyandu_id'] ?? 0);
+if (isPetugas() && $posyanduFilter <= 0) { header('Location: login.php?error=akses_ditolak'); exit; }
 $cari = trim($_GET['cari'] ?? '');
 $daftarPosyandu = [];
-$resP = mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
+$resP = isPetugas() ? mysqli_query($koneksi, "SELECT id, nama FROM posyandu WHERE id=" . $posyanduFilter) : mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
 while ($row = mysqli_fetch_assoc($resP)) $daftarPosyandu[] = $row;
 
 // Cek apakah tabel lansia sudah ada
@@ -52,6 +53,7 @@ require_once 'includes/header.php';
 require_once 'includes/navbar.php';
 ?>
 <main class="container-fluid px-3 px-lg-4 py-4">
+  <?php if (($_GET['error'] ?? '') === 'akses_ditolak'): ?><div class="alert alert-warning">Akses hanya tersedia untuk Posyandu yang ditugaskan kepada akun Petugas ini.</div><?php endif; ?>
   <div class="page-heading mb-4 d-flex flex-wrap justify-content-between align-items-end gap-2">
     <div>
       <h4 class="fw-bold mb-0" style="color: #123B70;"><i class="fa-solid fa-person-cane me-2" style="color: #60A5FA;"></i>Data Lansia</h4>
@@ -135,7 +137,7 @@ require_once 'includes/navbar.php';
       </div>
       <div class="col-md-3">
         <select name="posyandu_id" class="form-select">
-          <option value="0">Semua Posyandu</option>
+          <?php if (!isPetugas()): ?><option value="0">Semua Posyandu</option><?php endif; ?>
           <?php foreach ($daftarPosyandu as $p): ?>
             <option value="<?= $p['id'] ?>" <?= $posyanduFilter == $p['id'] ? 'selected' : '' ?>><?= bersih($p['nama']) ?></option>
           <?php endforeach; ?>
@@ -168,6 +170,7 @@ require_once 'includes/navbar.php';
             <th>Berat</th>
             <th>Penyakit Kronis</th>
             <th>Tekanan Darah</th>
+            <th>Status Lansia</th>
             <th>Tgl Periksa</th>
             <th>Posyandu</th>
             <th class="text-center" style="min-width: 170px;">Aksi</th>
@@ -176,7 +179,7 @@ require_once 'includes/navbar.php';
         <tbody>
           <?php if (empty($daftarData)): ?>
             <tr>
-              <td colspan="15" class="text-center text-muted py-4">
+              <td colspan="16" class="text-center text-muted py-4">
                 <i class="fa-solid fa-inbox fa-2x mb-2 d-block opacity-50"></i>
                 Belum ada data lansia. <a href="tambah-lansia.php" class="fw-semibold" style="color: #60A5FA;">Tambah data baru</a>
               </td>
@@ -214,6 +217,7 @@ require_once 'includes/navbar.php';
                   -
                 <?php endif; ?>
               </td>
+              <td><span class="badge <?= ($b['status_peserta'] ?? 'Aktif') === 'Telah Meninggal' ? 'bg-secondary' : 'bg-success' ?>"><?= bersih($b['status_peserta'] ?? 'Aktif') ?></span></td>
               <td class="text-nowrap"><?= !empty($b['tanggal_periksa']) ? date('d-m-Y', strtotime($b['tanggal_periksa'])) : '-' ?></td>
               <td class="text-nowrap"><span class="badge bg-secondary bg-opacity-10 text-dark"><?= bersih($b['nama_posyandu']) ?></span></td>
               <td class="text-center text-nowrap">

@@ -10,10 +10,12 @@ if ($id <= 0) {
     exit; 
 }
 
-$stmt = mysqli_prepare($koneksi, "SELECT * FROM balita WHERE id = ?");
+$stmt = mysqli_prepare($koneksi, "SELECT * FROM balita WHERE id = ? AND kategori='balita'");
 mysqli_stmt_bind_param($stmt, "i", $id);
 mysqli_stmt_execute($stmt);
 $balita = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+if ($balita && !validasiAksesPosyandu($balita['posyandu_id'])) { header('Location: data-balita.php?error=akses_ditolak'); exit; }
 
 if (!$balita) { 
     header("Location: data-balita.php"); 
@@ -21,7 +23,7 @@ if (!$balita) {
 }
 
 $daftarPosyandu = [];
-$resP = mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
+$resP = isPetugas() ? mysqli_query($koneksi, "SELECT id, nama FROM posyandu WHERE id=" . (int)(getAssignedPosyanduId() ?? 0)) : mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC");
 while ($row = mysqli_fetch_assoc($resP)) $daftarPosyandu[] = $row;
 
 $pageTitle = 'Edit Data Balita';
@@ -110,6 +112,14 @@ require_once 'includes/navbar.php';
             <div class="form-text">Status otomatis terhitung saat ada pengukuran baru</div>
           </div>
 
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Status Data Balita</label>
+            <select name="status_peserta" class="form-select">
+              <option value="Aktif" <?= ($balita['status_peserta'] ?? 'Aktif') === 'Aktif' ? 'selected' : '' ?>>Aktif</option>
+              <option value="Sudah Remaja" <?= ($balita['status_peserta'] ?? '') === 'Sudah Remaja' ? 'selected' : '' ?>>Sudah Remaja</option>
+            </select>
+            <div class="form-text">Tandai jika anak sudah berusia remaja.</div>
+          </div>
           <div class="col-md-6">
             <label class="form-label small fw-semibold">Berat Badan Terakhir (Kg) <span class="text-danger">*</span></label>
             <div class="input-group">

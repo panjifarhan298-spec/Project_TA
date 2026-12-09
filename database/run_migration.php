@@ -1,20 +1,68 @@
-﻿<?php
+<?php
 /**
- * Script Otomatis Eksekusi Migrasi Database V2.1
+ * Script Otomatis Eksekusi Migrasi Database V4
  * Jalankan lewat browser: http://localhost/Posyandu_Desa_Tropodo/database/run_migration.php
  */
 require_once __DIR__ . '/../config/koneksi.php';
 
 $output = [];
-$output[] = "=== Memulai Migrasi Database Posyandu Tropodo V2.1 ===";
+$output[] = "=== Memulai Migrasi Database Posyandu Tropodo V4 ===";
+
+function ensureMigrationColumn($connection, $table, $column, $definition) {
+    $check = mysqli_query($connection, "SHOW COLUMNS FROM `$table` LIKE '$column'");
+    if ($check && mysqli_num_rows($check) === 0) {
+        @mysqli_query($connection, "ALTER TABLE `$table` ADD COLUMN `$column` $definition");
+    }
+}
 
 // 1. Update Role Users (tiga role: 'admin', 'bidan', 'petugas')
 @mysqli_query($koneksi, "ALTER TABLE users MODIFY COLUMN role ENUM('admin','bidan','petugas') NOT NULL DEFAULT 'petugas'");
 $output[] = "[OK] Role pengguna disesuaikan (mendukung 3 role: 'admin', 'bidan', dan 'petugas').";
 
+// Penugasan dan akun default Petugas: satu akun untuk masing-masing dari 8 Posyandu.
+ensureMigrationColumn($koneksi, "users", "posyandu_id", "INT NULL DEFAULT NULL AFTER role");
+$idxUsersPosyandu = mysqli_query($koneksi, "SHOW INDEX FROM users WHERE Key_name='idx_users_posyandu'");
+if ($idxUsersPosyandu && mysqli_num_rows($idxUsersPosyandu) === 0) {
+    @mysqli_query($koneksi, "CREATE INDEX idx_users_posyandu ON users(posyandu_id)");
+}
+$petugasHash = password_hash('petugas123', PASSWORD_DEFAULT);
+$resPosPetugas = mysqli_query($koneksi, "SELECT id, nama FROM posyandu ORDER BY id ASC LIMIT 8");
+if ($resPosPetugas) {
+    while ($posPetugas = mysqli_fetch_assoc($resPosPetugas)) {
+        $pidPetugas = (int)$posPetugas['id'];
+        $usernamePetugas = 'petugas' . $pidPetugas;
+        $cekAkun = mysqli_prepare($koneksi, "SELECT id FROM users WHERE username=? LIMIT 1");
+        mysqli_stmt_bind_param($cekAkun, 's', $usernamePetugas);
+        mysqli_stmt_execute($cekAkun);
+        $akunAda = mysqli_fetch_assoc(mysqli_stmt_get_result($cekAkun));
+        $cekPos = mysqli_prepare($koneksi, "SELECT id FROM users WHERE role='petugas' AND posyandu_id=? LIMIT 1");
+        mysqli_stmt_bind_param($cekPos, 'i', $pidPetugas);
+        mysqli_stmt_execute($cekPos);
+        $posSudahDitugaskan = mysqli_fetch_assoc(mysqli_stmt_get_result($cekPos));
+        if (!$posSudahDitugaskan) {
+            $unassigned = mysqli_query($koneksi, "SELECT id FROM users WHERE role='petugas' AND posyandu_id IS NULL ORDER BY id ASC LIMIT 1");
+            $userKosong = $unassigned ? mysqli_fetch_assoc($unassigned) : null;
+            if ($userKosong) {
+                $idPetugas = (int)$userKosong['id'];
+                $assign = mysqli_prepare($koneksi, "UPDATE users SET posyandu_id=? WHERE id=?");
+                mysqli_stmt_bind_param($assign, 'ii', $pidPetugas, $idPetugas);
+                mysqli_stmt_execute($assign);
+            } elseif (!$akunAda) {
+                $namaPetugas = 'Petugas ' . $posPetugas['nama'];
+                $rolePetugas = 'petugas';
+                $insPetugas = mysqli_prepare($koneksi, "INSERT INTO users (username, password, nama, role, posyandu_id, created_at) VALUES (?, ?, ?, ?, ?, NOW())");
+                mysqli_stmt_bind_param($insPetugas, 'ssssi', $usernamePetugas, $petugasHash, $namaPetugas, $rolePetugas, $pidPetugas);
+                mysqli_stmt_execute($insPetugas);
+            }
+        }
+    }
+}
+$output[] = "[OK] Akun petugas1..petugas8 diperiksa (password awal: petugas123).";
+
 // 2. Kolom tambahan di balita
 @mysqli_query($koneksi, "ALTER TABLE balita ADD COLUMN IF NOT EXISTS alamat TEXT DEFAULT NULL AFTER nama_ibu");
 @mysqli_query($koneksi, "ALTER TABLE balita ADD COLUMN IF NOT EXISTS tanggal_periksa DATE DEFAULT NULL AFTER status");
+ensureMigrationColumn($koneksi, "balita", "status_peserta", "VARCHAR(30) NOT NULL DEFAULT 'Aktif' AFTER tanggal_periksa");
 $output[] = "[OK] Kolom tabel balita siap.";
 
 // 3. Tabel lansia (dengan penyakit_kronis)
@@ -41,6 +89,7 @@ $qLansia = "CREATE TABLE IF NOT EXISTS lansia (
 ) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci";
 @mysqli_query($koneksi, $qLansia);
 @mysqli_query($koneksi, "ALTER TABLE lansia ADD COLUMN IF NOT EXISTS penyakit_kronis VARCHAR(150) DEFAULT 'Tidak Ada' AFTER berat_badan");
+ensureMigrationColumn($koneksi, "lansia", "status_peserta", "VARCHAR(30) NOT NULL DEFAULT 'Aktif' AFTER tanggal_periksa");
 $output[] = "[OK] Tabel lansia (dengan kolom penyakit kronis) siap.";
 
 // 4. Tabel ibu_hamil (dengan lingkar_kepala & lingkar_lengan)
@@ -70,6 +119,7 @@ $qBumil = "CREATE TABLE IF NOT EXISTS ibu_hamil (
 @mysqli_query($koneksi, $qBumil);
 @mysqli_query($koneksi, "ALTER TABLE ibu_hamil ADD COLUMN IF NOT EXISTS lingkar_kepala DECIMAL(5,2) DEFAULT NULL AFTER berat_badan");
 @mysqli_query($koneksi, "ALTER TABLE ibu_hamil ADD COLUMN IF NOT EXISTS lingkar_lengan DECIMAL(5,2) DEFAULT NULL AFTER lingkar_kepala");
+ensureMigrationColumn($koneksi, "ibu_hamil", "status_peserta", "VARCHAR(30) NOT NULL DEFAULT 'Aktif' AFTER tanggal_periksa");
 $output[] = "[OK] Tabel ibu_hamil (dengan kolom lingkar kepala & lingkar lengan) siap.";
 
 // 5. Tabel riwayat pemeriksaan Ibu Hamil dan Lansia
@@ -151,7 +201,7 @@ $output[] = "=== Migrasi Selesai dengan Sukses! ===";
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Migrasi Database V2.1 - Posyandu Tropodo</title>
+<title>Migrasi Database V4 - Posyandu Tropodo</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -164,8 +214,8 @@ $output[] = "=== Migrasi Selesai dengan Sukses! ===";
 </head>
 <body>
 <div class="card-migrasi">
-  <h4 class="fw-bold mb-1" style="color: #123B70;">Migrasi Database Posyandu V2.1</h4>
-  <p class="text-muted small mb-3">Pembaruan kolom <strong>lingkar kepala</strong>, <strong>lingkar lengan</strong>, <strong>penyakit kronis</strong>, dan role <strong>petugas</strong>.</p>
+  <h4 class="fw-bold mb-1" style="color: #123B70;">Migrasi Database Posyandu V4</h4>
+  <p class="text-muted small mb-3">Pembaruan kolom <strong>lingkar kepala</strong>, <strong>lingkar lengan</strong>, <strong>penyakit kronis</strong>, role <strong>petugas</strong>, HPL otomatis, dan status peserta.</p>
   <pre><?= htmlspecialchars(implode("\n", $output)) ?></pre>
   <div class="mt-3 text-end">
     <a href="../dashboard-admin.php" class="btn-dashboard">Buka Dashboard &rarr;</a>
