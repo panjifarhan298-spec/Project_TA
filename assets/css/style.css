@@ -3064,6 +3064,7 @@ body.internal-body,
   background: linear-gradient(135deg, #f1adbf, #d76f98) !important;
 }
 .internal-body .app-footer { color: #786c78; }
+<<<<<<< HEAD
 
 
 /* ========================================================================
@@ -3230,3 +3231,5 @@ body.internal-body,
 .landing-reference .text-primary,
 .landing-reference .link-primary { color: var(--ref-primary-dark) !important; }
 .landing-reference .btn-primary { --bs-btn-bg: #d66b9d; --bs-btn-border-color: #d66b9d; --bs-btn-hover-bg: #b65384; --bs-btn-hover-border-color: #b65384; }
+=======
+>>>>>>> 50bcd794b052a2cad8848b44aff9b6714b4cbbc4
