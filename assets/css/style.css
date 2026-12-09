@@ -3064,7 +3064,6 @@ body.internal-body,
   background: linear-gradient(135deg, #f1adbf, #d76f98) !important;
 }
 .internal-body .app-footer { color: #786c78; }
-<<<<<<< HEAD
 
 
 /* ========================================================================
@@ -3231,5 +3230,64 @@ body.internal-body,
 .landing-reference .text-primary,
 .landing-reference .link-primary { color: var(--ref-primary-dark) !important; }
 .landing-reference .btn-primary { --bs-btn-bg: #d66b9d; --bs-btn-border-color: #d66b9d; --bs-btn-hover-bg: #b65384; --bs-btn-hover-border-color: #b65384; }
-=======
->>>>>>> 50bcd794b052a2cad8848b44aff9b6714b4cbbc4
+
+
+/* ========================================================================
+   FINAL SOFT PINK OVERRIDES
+   Menyamakan beranda HTML statis, beranda PHP, dan halaman internal.
+   Hanya mengubah tampilan; tidak mengubah fungsi atau data aplikasi.
+   ======================================================================== */
+:root {
+  --blue-primary: #e879a9;
+  --blue-dark: #7c3f68;
+  --blue-mid: #9d5277;
+  --blue-light: #fdebf3;
+  --blue-wash: #fff4f8;
+  --blue-accent: #d66b9d;
+  --pink: #e879a9;
+  --pink-dark: #7c3f68;
+  --pink-light: #fdebf3;
+  --pink-wash: #fff4f8;
+  --purple: #d66b9d;
+  --purple-light: #f8c9dc;
+  --blue: #e879a9;
+  --line: rgba(214, 107, 157, .2);
+  --bs-primary: #d66b9d;
+  --bs-primary-rgb: 214, 107, 157;
+  --bs-link-color: #b65384;
+  --bs-link-hover-color: #9d416f;
+}
+.landing-body { background: #fff8fb !important; }
+.landing-navbar { border-bottom: 1px solid #f4dce7; }
+.landing-navbar .nav-link { color: #7c3f68 !important; }
+.landing-navbar .nav-link:hover { color: #b65384 !important; }
+.hero-section { background: linear-gradient(120deg, #f9dce8 0%, #eeb6cf 52%, #d987ae 100%) !important; }
+.hero-icon { color: #fff4f8 !important; }
+.hero-title, .hero-subtitle { text-shadow: 0 2px 12px rgba(124,63,104,.14); }
+.section-badge { background: #fdebf3 !important; color: #7c3f68 !important; }
+.stat-card { border-color: #f2d7e3 !important; box-shadow: 0 8px 24px rgba(157,82,119,.09) !important; }
+.stat-card::after { background: rgba(232,121,169,.12) !important; }
+.stat-card-balita .stat-icon,
+.stat-card-bumil .stat-icon,
+.stat-card-lansia .stat-icon,
+.stat-icon { background: linear-gradient(135deg,#f2b9d0,#c96f9d) !important; color: #fff !important; }
+.btn-outline-blue { color: #a64f7b !important; border-color: #d98caf !important; }
+.btn-outline-blue:hover { background: #d66b9d !important; color: #fff !important; }
+.landing-reference .btn-primary,
+.landing-body .btn-primary { --bs-btn-bg: #d66b9d; --bs-btn-border-color: #d66b9d; --bs-btn-hover-bg: #b65384; --bs-btn-hover-border-color: #b65384; }
+.landing-body #posyandu { background: #fff1f6 !important; }
+.landing-body .tentang-section { background: #fff8fb !important; }
+.internal-body {
+  --blue-primary: #e879a9; --blue-dark: #7c3f68; --blue-mid: #9d5277;
+  --blue-light: #fdebf3; --blue-wash: #fff4f8; --blue-accent: #d66b9d;
+  --pink: #e879a9; --pink-dark: #7c3f68; --pink-light: #fdebf3;
+  --pink-wash: #fff4f8; --purple: #d66b9d; --purple-light: #f8c9dc;
+  --blue: #e879a9; --bs-primary: #d66b9d; --bs-primary-rgb: 214,107,157;
+}
+.internal-body .app-sidebar, .internal-body .sidebar {
+  background: linear-gradient(180deg,#7c3f68 0%,#4f2d49 100%) !important;
+}
+.internal-body .btn-primary, .login-page-body .btn-primary {
+  --bs-btn-bg: #d66b9d; --bs-btn-border-color: #d66b9d;
+  --bs-btn-hover-bg: #b65384; --bs-btn-hover-border-color: #b65384;
+}

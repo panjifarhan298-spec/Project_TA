@@ -120,7 +120,6 @@ if ($resG) {
 </head>
 <body class="landing-body landing-reference">
 
-<<<<<<< HEAD
 <!-- Splash screen beranda: hanya lapisan visual, otomatis menghilang setelah halaman siap -->
 <div class="hero-splash-screen" id="heroSplashScreen" role="status" aria-label="Memuat Posyandu Tropodo">
   <div class="hero-splash-logo"><img src="assets/img/logo-sidoarjo.png" alt="Lambang Kabupaten Sidoarjo"></div>
@@ -130,8 +129,6 @@ if ($resG) {
   <div class="hero-splash-progress" aria-hidden="true"><span></span></div>
 </div>
 
-=======
->>>>>>> 50bcd794b052a2cad8848b44aff9b6714b4cbbc4
 <nav class="navbar navbar-expand-lg landing-navbar sticky-top reference-navbar">
   <div class="container reference-container">
     <a class="navbar-brand reference-brand" href="index.php">
