@@ -3,7 +3,7 @@
 $host   = 'localhost';
 $user   = 'w12db_posyandu';
 $pass   = '!@#$%^&*()_+';
-$dbname = 'w12posyandu_tropodo_baru';
+$dbname = 'w12posyandu_tropodo';
 
 $koneksi = mysqli_connect($host, $user, $pass, $dbname);
 
